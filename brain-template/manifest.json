@@ -3,7 +3,7 @@
   "version": "1.0",
   "created": "2026-12-05T14:50:32",
   "source": "project-brain-starter (handoff 2026-12-05)",
-  "files": 73,
+  "files": 76,
   "entries": [
     {
       "path": ".gitattributes",
@@ -77,8 +77,8 @@
     },
     {
       "path": ".projekt-brain/index.yaml",
-      "bytes": 108,
-      "sha256": "16c86f2414b92480c45a14335d4f63aa66ebe3d78d1f4f0fcfcfb8116190c566"
+      "bytes": 1632,
+      "sha256": "01ead574e69a7a717e40265426aa96a33a61b0066c5d87b9d1ef97985b59c8d3"
     },
     {
       "path": ".projekt-brain/log.yaml",
@@ -277,8 +277,8 @@
     },
     {
       "path": ".projekt-brain/tools/brain-lock.py",
-      "bytes": 9729,
-      "sha256": "818188359717a7f4e6fd9ebcb22ecedc2e17335455d6707a4e6ae4d9ac93a57a"
+      "bytes": 10009,
+      "sha256": "60df1240432075982448187040450bec110fde50839050d85baa90eda2878ecc"
     },
     {
       "path": ".projekt-brain/tools/brain-preflight.py",
@@ -297,8 +297,8 @@
     },
     {
       "path": ".projekt-brain/tools/brain-validate.py",
-      "bytes": 29546,
-      "sha256": "4c59decacf803243beb2b1b627538bb5a98c25ab256f3e252765cf9092ce24dd"
+      "bytes": 29949,
+      "sha256": "1971b0cadf197cee8f549332da6b0a70b6b9e3cc72bdc1df82b6230c5e960990"
     },
     {
       "path": ".projekt-brain/tools/requirements.txt",
@@ -367,8 +367,23 @@
     },
     {
       "path": ".projekt-brain/tools/brain-recall.py",
-      "bytes": 9334,
-      "sha256": "33c23ecd279abb48f4f19144cd529c32456a8c5a1e5b52bdfa4b304f22fd0f25"
+      "bytes": 10485,
+      "sha256": "3be2fb49c97be1e9b964a163a1472c33b4e61dd3efaa3fba66d8e14d724fd28a"
+    },
+    {
+      "path": ".projekt-brain/tools/brain-migrate.py",
+      "bytes": 8765,
+      "sha256": "267a830f845d2aca1417bfa04e6c8eb17c5234e3500bae62f3528532b6dc6c12"
+    },
+    {
+      "path": ".projekt-brain/tools/brain-messages.py",
+      "bytes": 2568,
+      "sha256": "b0126fbf52a6b35c0e8b6e802ddebcf48ed7047500b0329d5946e73383a0c3fb"
+    },
+    {
+      "path": ".projekt-brain/tools/messages.yaml",
+      "bytes": 844,
+      "sha256": "6e0df5ddd45d348694e51f199304d8ecf54d08fa36ee4dbd7231032e7e08fc71"
     }
   ]
 }

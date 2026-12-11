@@ -1,24 +1,69 @@
 format: project-brain-index
 version: '0.2'
-updated_at: '2026-12-11T21:49:23+01:00'
+updated_at: '2026-12-11T23:50:00+01:00'
 knowledge:
 - id: knowledge-regex-verification
   path: knowledge/procedures/regex-verification.yaml
+  title: RegEx-Regeln vor Anwendung verifizieren (tools/regex-check.py)
+  summary: 'Verbindliche Regel: Jede RegEx-Regel wird vor dem Einsatz mit tools/regex-check.py
+    verifiziert (compile + test + audit). Belegt durch den WP15-Systemfix, bei dem
+    unvalidierte Muster wiederholt Fehler verursachten.'
 - id: knowledge-test-acceptance-artifact
   path: knowledge/procedures/test-acceptance-artifact.yaml
+  title: Pruefbares Test-Artefakt pro Testprojekt (Report-Datei + Chat-Session)
+  summary: 'Verbindliches Abnahmekriterium: Jedes Testprojekt liefert ein pruefbares
+    Artefakt - eine Report-Datei (reports/<projekt>-verify.md) UND eine dafuer erzeuge
+    Chat-Session, in der der Nutzer die Funktionsweise kontrollieren kann.'
 - id: knowledge-media-mcp-routing
   path: knowledge/patterns/media-mcp-routing.yaml
+  title: Media-Generierungsklassen per MCP (minimax-design) routen
+  summary: Media-Generierungsklassen (video/image/audio/music/media_edit) werden per
+    MCP-Server minimax-design geliefert (generate_video/generate_image/generate_speech/generate_music/edit_media),
+    NICHT per Text-LLM und nie als 'kein Modell'. Generische Media-Router-Regeln haben
+    niedrigste Kuratierten-Prioritaet, damit domanenspezifische Regeln (cutline/openchatcut/retouch)
+    gewinnen.
 - id: k-diagram-state-2026-12-11
   path: knowledge/k-diagram-state-2026-12-11.yaml
+  title: Stand der Archify-Diagramme nach Aussen-Review (11.12.2026)
+  summary: 'Alle 7 vom Aussen-Review genannten Inkonsistenzen wurden bestaetigt und
+    in den 8 Diagrammen korrigiert und neu finalisiert (Archify-Gates validate/deliver/check/
+    browser-check = pass). Der gemessene Brain-Overhead liegt bei ca. 14-29 % der
+    illustrativen 5.000-ms-Referenzlaufzeit - deutlich unter den illustrativ angesetzten
+    38 %. Offen: brain-lock.py haengt Recovery-Log-Events nach dem top-level-Skalar
+    statt in die Liste ''events:'' an.
+
+    '
 - id: knowledge-kit-upgrade-2026-12-12
   path: knowledge/decisions/knowledge-kit-upgrade-2026-12-12.yaml
+  title: 'Brain-Kit-Ausbau: automatischer Abruf, Erfassung, Kern-Kontext, Provenienz,
+    Lock v2'
+  summary: 'Der router-hook injiziert je Prompt die besten Projekt-Brain-Treffer ([BRAIN-RECALL],
+    3 Treffer/1200 Zeichen), der stop-guard verlangt bei neuen Erkenntnissen einen
+    Record, brain.yaml traegt einen markierten core:-Block, die Suche arbeitet index-first
+    mit Gewichtung ueber ID/Alias/Tag/Titel/Summary, der Validator erzwingt Quelle
+    plus Fundstelle und Vertrauensstufen fuer Web-Quellen, und der Lock wird atomar
+    erworben und erst nach FULL PASS freigegeben.
+
+    '
+- id: knowledge-audit-2026-12-12
+  path: knowledge/audit/knowledge-audit-2026-12-12.yaml
+  title: 'Vollaudit 12.12.2026: Ergebnisse, Defekte, offene Kriterien'
+  summary: Vier Defekte behoben, Suite 157/0/0, Abruf und Erfassung im Ziel, vier
+    Kriterien offen.
 sources:
 - id: source-wp15-systemfix
   path: sources/records/source-wp15-systemfix.yaml
+  title: 'WP15-Systemfix: drei wiederkehrende Fehlerquellen dauerhaft beheben'
 - id: src-diagram-review-2026-12-11
   path: sources/records/src-diagram-review-2026-12-11.yaml
+  title: 'Aussen-Review der Archify-Diagramme: 7 Inkonsistenzen + gemessene Brain-Tool-Laufzeiten'
 - id: src-kit-upgrade-2026-12-12
   path: sources/records/src-kit-upgrade-2026-12-12.yaml
+  title: 'Nutzerauftrag: Brain-Kit-Ausbau (Abruf, Erfassung, Kern-Kontext, Provenienz,
+    Lock)'
+- id: src-audit-2026-12-12
+  path: sources/records/src-audit-2026-12-12.yaml
+  title: 'Nutzerauftrag: autonomer Vollaudit des Brain-Kits mit 12 Abnahmekriterien'
 cross_links:
   knowledge:
   - from: k-diagram-state-2026-12-11

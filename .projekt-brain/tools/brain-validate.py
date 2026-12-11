@@ -403,9 +403,20 @@ def contradiction_report(records: dict[str, dict[str, Any]], id_paths: dict[str,
                     "a": rid_a,
                     "b": rid_b,
                     "overlap": round(overlap, 2),
-                    "hint": "Pruefen und den abgeloesten Record per superseded_by/status stale markieren.",
+                    "hint": _message("contradiction_hint"),
                 })
     return findings
+
+
+def _message(name: str) -> str:
+    """German agent-facing texts live in messages.yaml (code stays English)."""
+    path = Path(__file__).resolve().parent / "brain-messages.py"
+    try:
+        from importlib.machinery import SourceFileLoader
+
+        return SourceFileLoader("brain_messages_validate", str(path)).load_module().get(name)
+    except Exception:
+        return "Check the superseded record and mark it via superseded_by/status stale."
 
 
 def validate_full(root: Path, issues: list[str]) -> None:

@@ -27,11 +27,21 @@ import subprocess
 import sys
 from pathlib import Path
 
-REWORK = (
-    "RE-WORK: Validierung fehlgeschlagen, der Lock bleibt stehen. "
-    "Records reparieren, erneut validieren; erst FULL PASS erlaubt das Release. "
-    "'Rejected' ist ein Record-Status, kein Validierungsergebnis."
-)
+def _messages():
+    """German agent-facing texts live in messages.yaml (code stays English)."""
+    path = Path(__file__).resolve().parent / "brain-messages.py"
+    try:
+        from importlib.machinery import SourceFileLoader
+
+        return SourceFileLoader("brain_messages_lock", str(path)).load_module()
+    except Exception:
+        return None
+
+
+_MESSAGES = _messages()
+REWORK = (_MESSAGES.get("rework") if _MESSAGES
+          else "RE-WORK: validation failed; repair, validate again, keep the lock.")
+
 
 
 def now_iso() -> str:

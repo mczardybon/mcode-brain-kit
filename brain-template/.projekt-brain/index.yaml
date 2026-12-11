@@ -1,14 +1,28 @@
----
 format: project-brain-index
-version: "0.2"
-updated_at: "2026-12-10T00:00:00Z"
+version: '0.2'
+updated_at: '2026-12-10T00:00:00Z'
 knowledge:
-  - id: knowledge-regex-verification
-    path: "knowledge/procedures/regex-verification.yaml"
-  - id: knowledge-test-acceptance-artifact
-    path: "knowledge/procedures/test-acceptance-artifact.yaml"
-  - id: knowledge-media-mcp-routing
-    path: "knowledge/patterns/media-mcp-routing.yaml"
+- id: knowledge-regex-verification
+  path: knowledge/procedures/regex-verification.yaml
+  title: RegEx-Regeln vor Anwendung verifizieren (tools/regex-check.py)
+  summary: 'Verbindliche Regel: Jede RegEx-Regel wird vor dem Einsatz mit tools/regex-check.py
+    verifiziert (compile + test + audit). Belegt durch den WP15-Systemfix, bei dem
+    unvalidierte Muster wiederholt Fehler verursachten.'
+- id: knowledge-test-acceptance-artifact
+  path: knowledge/procedures/test-acceptance-artifact.yaml
+  title: Pruefbares Test-Artefakt pro Testprojekt (Report-Datei + Chat-Session)
+  summary: 'Verbindliches Abnahmekriterium: Jedes Testprojekt liefert ein pruefbares
+    Artefakt - eine Report-Datei (reports/<projekt>-verify.md) UND eine dafuer erzeuge
+    Chat-Session, in der der Nutzer die Funktionsweise kontrollieren kann.'
+- id: knowledge-media-mcp-routing
+  path: knowledge/patterns/media-mcp-routing.yaml
+  title: Media-Generierungsklassen per MCP (minimax-design) routen
+  summary: Media-Generierungsklassen (video/image/audio/music/media_edit) werden per
+    MCP-Server minimax-design geliefert (generate_video/generate_image/generate_speech/generate_music/edit_media),
+    NICHT per Text-LLM und nie als 'kein Modell'. Generische Media-Router-Regeln haben
+    niedrigste Kuratierten-Prioritaet, damit domanenspezifische Regeln (cutline/openchatcut/retouch)
+    gewinnen.
 sources:
-  - id: source-wp15-systemfix
-    path: "sources/records/source-wp15-systemfix.yaml"
+- id: source-wp15-systemfix
+  path: sources/records/source-wp15-systemfix.yaml
+  title: 'WP15-Systemfix: drei wiederkehrende Fehlerquellen dauerhaft beheben'

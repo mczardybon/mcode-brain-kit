@@ -38,15 +38,41 @@ WEIGHTS = {"id": 6, "aliases": 5, "tags": 4, "title": 3, "summary": 2}
 MIN_SCORE = 3
 
 
+def _messages():
+    """German agent-facing texts live in messages.yaml (code stays English)."""
+    path = Path(__file__).resolve().parent / "brain-messages.py"
+    try:
+        from importlib.machinery import SourceFileLoader
+
+        return SourceFileLoader("brain_messages_recall", str(path)).load_module()
+    except Exception:
+        class _Fallback:
+            @staticmethod
+            def get(name, default=""):
+                return default
+
+        return _Fallback()
+
+
 def fold(text: str) -> str:
     return unicodedata.normalize("NFKC", str(text)).lower()
 
 
 def tokens(text: str) -> list[str]:
+    """Word tokens of a query; very short queries fall back to the raw string.
+
+    A single character (or a query made only of stopwords) must still be
+    searchable - the kit's own search test relies on that. The fallback keeps
+    the same scoring, so only id/tag/title matches reach the minimum score.
+    """
     out = []
     for raw in re.split(r"[^0-9A-Za-z\u00c0-\u024f]+", fold(text)):
         if len(raw) >= 3 and raw not in STOPWORDS:
             out.append(raw)
+    if not out:
+        raw_query = fold(text).strip()
+        if raw_query:
+            out.append(raw_query)
     return out
 
 
@@ -194,6 +220,14 @@ def recall(brain_root, query: str, limit: int = 3, include_archived: bool = Fals
             "source": fields.get("_rel") or "",
             "score": value,
         })
+    raw = " ".join(fold(query).split())
+    for hit in hits:
+        names = {fold(hit["id"])}
+        names.update(fold(alias) for alias in hit.get("aliases") or [])
+        names.add(fold(hit.get("title") or ""))
+        if raw and raw in names:
+            # An exact id, alias or title names the record - it ranks first.
+            hit["score"] += 100
     hits.sort(key=lambda hit: (-hit["score"], hit["id"]))
     return hits[: max(1, int(limit))]
 
@@ -228,11 +262,10 @@ def render(hits: list[dict], budget: int = 1200) -> str:
     if not hits:
         return ""
     lines = [
-        "[BRAIN-RECALL] " + str(len(hits)) + " Treffer aus dem Projekt-Brain "
-        "(automatisch gewichtet). Belegpflicht: Knowledge-ID, Source-ID, Locator."
+        "[BRAIN-RECALL] " + str(len(hits)) + " " + _messages().get("recall_header")
     ]
     lines.extend(render_line(hit) for hit in hits)
-    lines.append("Vor dem Antworten die genannte YAML-Datei und ihre Evidence oeffnen.")
+    lines.append(_messages().get("recall_footer"))
     return "\n".join(lines)
 
 
