@@ -145,14 +145,20 @@ def run(ctx: dict):
             errors.append("recall did not find the record (rc=" + str(rc) + ": " + err[:80] + ")")
             print("  [FAIL] " + errors[-1])
 
-        # --- 2: alias hit ranks the record (alias "Fertigstempel") ---
+        # --- 2: an exact alias names the record and ranks first ---
         rc, out, _ = run_recall(brain, "fertigstempel", "--json")
-        if rc == 0 and "knowledge-marker-file" in out and '"score": 5' in out:
+        first = {}
+        if rc == 0 and out.strip():
+            try:
+                first = json.loads(out)[0]
+            except Exception:
+                first = {}
+        if first.get("id") == "knowledge-marker-file" and int(first.get("score", 0)) >= 100:
             passed += 1
-            print("  [PASS] alias hit scores 5")
+            print("  [PASS] exact alias ranks first (score >= 100)")
         else:
             failed += 1
-            errors.append("alias hit missing or mis-scored")
+            errors.append("alias hit missing or not ranked first: " + str(first.get("id")))
             print("  [FAIL] " + errors[-1])
 
         # --- 3: archived and restricted are not injected ---

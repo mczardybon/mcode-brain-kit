@@ -64,6 +64,7 @@ def main():
         "test_provenance",
         "test_capture_guard",
         "test_lock_v2",
+        "test_migration",
     ]
 
     total_passed = 0

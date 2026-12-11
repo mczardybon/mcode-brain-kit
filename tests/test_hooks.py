@@ -6,6 +6,7 @@ PostToolUse, SubagentStart) and the stop-guard, verifying exit codes and
 basic behavior.
 """
 import json
+import shutil
 import os
 import subprocess
 import sys
@@ -20,11 +21,16 @@ BRAIN_GATE = LOCAL_TOOLS / "brain-gate.py"
 ROUTER_HOOK = LOCAL_TOOLS / "router-hook.py"
 STOP_GUARD = LOCAL_TOOLS / "stop-guard.py"
 
-# Use a temp state dir so hooks don't write to the real MINIMAX_HOOKS_DATA
+# Isolated run: temp state dirs AND a temp copy of the template brain, so no
+# hook ever writes into brain-template/ (acceptance: clean git status).
 _state_dir = tempfile.mkdtemp(prefix="mcode-hooks-test-state-")
+_project_dir = Path(tempfile.mkdtemp(prefix="mcode-hooks-project-")) / "project"
+_project_dir.mkdir(parents=True, exist_ok=True)
+shutil.copytree(str(TEMPLATE_DIR / ".projekt-brain"), str(_project_dir / ".projekt-brain"))
 TEST_ENV = {
     **os.environ,
     "MINIMAX_HOOKS_DATA": _state_dir,
+    "MINIMAX_SUPPLEMENT_STATE": str(Path(_state_dir) / "brain-supplement.json"),
     "BRAIN_AUTOINIT": "0",
     "BRAIN_SUPPLEMENT": "0",
 }
@@ -41,7 +47,7 @@ def run_hook(script: Path, payload: dict, timeout: int = 20) -> tuple:
             text=True,
             timeout=timeout,
             env=TEST_ENV,
-            cwd=str(TEMPLATE_DIR),
+            cwd=str(_project_dir),
         )
         return proc.returncode, proc.stdout or "", proc.stderr or ""
     except subprocess.TimeoutExpired:
@@ -55,10 +61,10 @@ def make_payload(event: str, tool_name: str = "read", **extra) -> dict:
         "hook_event_name": event,
         "event": event,
         "session_id": "test-session-001",
-        "cwd": str(TEMPLATE_DIR),
-        "project_root": str(TEMPLATE_DIR),
+        "cwd": str(_project_dir),
+        "project_root": str(_project_dir),
         "tool_name": tool_name,
-        "tool_input": {"path": str(TEMPLATE_DIR / "README.md")},
+        "tool_input": {"path": str(_project_dir / "README.md")},
         **extra,
     }
 
