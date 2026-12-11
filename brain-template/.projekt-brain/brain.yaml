@@ -1,0 +1,110 @@
+format: project-brain
+version: "0.2"
+title: Projekt-Brain
+description: >
+  A project-local, YAML-native knowledge base inside .projekt-brain.
+  It belongs exclusively to the project that contains it; agents use it
+  for work on that project only.
+scope:
+  kind: project_local
+  exclusive: true
+  rule: >
+    Content from other projects belongs in that project's own .projekt-brain.
+    This brain never serves cross-project queries.
+storage:
+  kind: project_folder
+  folder_name: .projekt-brain
+  obsidian_support: >
+    The project folder (or .projekt-brain itself) can optionally be opened in
+    Obsidian for graph navigation. YAML records are not native Obsidian notes.
+compatibility:
+  okf_compliant: false
+  reason: OKF v0.2 uses Markdown with YAML frontmatter; this is a YAML-native adaptation, not an OKF bundle.
+  mapping: agents/okf-mapping.yaml
+  schema_enforcement: Agent-reviewed conventions; no automatic validator or database is installed.
+principles:
+  - raw_sources_are_immutable
+  - knowledge_is_compiled_and_interlinked
+  - claims_require_provenance
+  - agents_may_update_knowledge_but_must_log_changes
+  - uncertain_information_must_remain_explicit
+  - content_stays_within_its_project
+  - agents_search_the_brain_first_and_manage_it_autonomously
+references:
+  llm_wiki:
+    title: Karpathy LLM Wiki
+    url: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+  open_knowledge_format:
+    title: Google Open Knowledge Format
+    version: "0.2"
+    url: https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md
+    announcement: https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing/
+layout:
+  inbox: inbox.yaml
+  sources: sources/
+  source_records: sources/records/
+  raw_snapshots: sources/raw/
+  knowledge: knowledge/
+  indexes: index.yaml
+  activity_log: log.yaml
+  schema: schema.yaml
+  agent_protocol: agents/protocol.yaml
+  codex_instructions: AGENTS.md
+  claude_instructions: CLAUDE.md
+  skill: skills/second-brain/SKILL.md
+  skill_root: skills/
+  templates: templates/
+  projections: projections/
+  projection_sync: tools/sync-projections.rb
+  search_helper: tools/brain-search.py
+  usage: usage.yaml
+  write_lock: .write-lock/
+projection_policy:
+  status: optional
+  audience: humans_only
+  source_of_truth: yaml
+  editable: false
+  requires: ruby
+  sync_mode: explicit_user_request_only
+search:
+  backend: index_first_then_grep
+  engine: yaml_keyword
+  helper: tools/brain-search.py
+  helper_requirements: python3 standard library only, no packages
+  fallback: grep or ripgrep on knowledge/ and sources/records/
+  mode: lexical_first
+  source_of_truth: YAML
+  excluded:
+    - projections/
+    - sources/raw/
+    - templates/
+    - .write-lock/
+  lifecycle: No index to build or rebuild; search reads YAML directly.
+retrieval:
+  first_read:
+    - brain.yaml
+    - index.yaml
+    - schema.yaml
+  search_order:
+    - exact_ids
+    - tags
+    - titles_and_summaries
+    - claims
+    - sources
+  cite_with:
+    - source_id
+    - knowledge_id
+    - locator
+privacy:
+  default: private
+  project_scope: This brain answers questions about the containing project only.
+  external_sharing: Never upload private records to web searches, external services, or public repositories without explicit permission.
+  credentials: Never store tokens, passwords, private keys, or other secrets.
+language_policy:
+  brain_content: de
+  code: en
+  scope: >
+    Brain-Inhalt (Records, Index, Log, Vertraege, Onboarding, README, Projektionen) ist
+    Deutsch. Code (Skripte, Bezeichner, Kommentare, Fehlermeldungen, Testnamen,
+    Konfigurations-Schluessel) ist Englisch. Ausnahme: handoff/ bleibt in der Sprache
+    des Besitzers. Die Test-Runner pruefen diese Regel (T16).

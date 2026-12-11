@@ -1,0 +1,15 @@
+---
+id: source-wp15-systemfix
+type: conversation
+title: "WP15-Systemfix: drei wiederkehrende Fehlerquellen dauerhaft beheben"
+uri: "chat:wp15-systemfix"
+status: processed
+captured_at: "2026-12-10T00:00:00Z"
+published_at: null
+privacy: private
+tags: [wp15, systemfix, router, regex, test-akzeptanz, media-mcp]
+capture:
+  kind: user_statement
+  snapshot_path: null
+  completeness: full
+  notes: "Nutzeranforderung WP15-Systemfix: (1) RegEx-Regeln vor Anwendung verifizieren, (2) pruefbares Test-Artefakt (Report-Datei + Chat-Session) pro Testprojekt, (3) Media-Generierungsklassen per MCP (minimax-design) routen statt 'kein Modell'. Systemweite Loesung: User-Level-Tools + Brain-Template + Backfill auf alle Projekte (neu und alt)."

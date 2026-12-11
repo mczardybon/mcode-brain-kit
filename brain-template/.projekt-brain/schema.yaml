@@ -1,0 +1,124 @@
+---
+format: project-brain-schema
+version: "0.3"
+enforcement: >
+  Dieses Schema beschreibt exakt das Format, das brain-validate.py und die Test-Runner
+  erzwingen. Wer ein Record anlegt, haelt sich daran; Abweichungen sind Testfehler.
+serialization:
+  - "YAML-Mapping pro Datei, keine Anker, Tags, Aliasse oder doppelten Schluessel."
+  - "Zeitstempel als gequotete ISO-8601-Strings; unbekannte Werte null, nie erfunden."
+  - "IDs sind stabile Bindestrich-Slugs: ^[A-Za-z][A-Za-z0-9_-]+$ (keine Schraegstriche)."
+record_types:
+  source:
+    path: sources/records/
+    required: [id, type, title, uri, status, captured_at, capture, privacy]
+    fields:
+      id: "source-<thema>, z. B. source-db-pool-config"
+      type: "article | book | paper | transcript | conversation | dataset | code | other"
+      title: "Menschenlesbarer Titel (Deutsch)"
+      uri: "Relativer Pfad oder URL"
+      status: "inbox | processed | superseded | rejected"
+      captured_at: "ISO-8601"
+      capture:
+        kind: "snapshot | reference | user_statement | agent_report"
+        snapshot_path: "Pfad unter sources/raw/ oder null"
+        completeness: "full | partial | unknown"
+        notes: "Was tatsaechlich gelesen wurde"
+      privacy: "private | public | restricted"
+  error_pattern:
+    path: knowledge/error/
+    required: [id, type, title, summary, status, updated_at, sources, related, tags, claims, privacy, fix_status, prevented_at]
+    fields:
+      id: "error-<muster>, z. B. error-pwsh-quoting"
+      type: "error"
+      title: "Menschenlesbarer Titel (Deutsch)"
+      summary: "Kurze Beschreibung des Fehlermusters (Deutsch)"
+      status: "active | tentative | stale | archived"
+      updated_at: "ISO-8601"
+      sources: "Liste von Source-IDs"
+      related: "Liste von Knowledge-IDs"
+      tags: "Liste"
+      claims: "Liste von Claim-Objekten"
+      privacy: "private | public | restricted"
+      fix_status: "OPEN | FIXED | RESOLVED | WONT_FIX"
+      prevented_at: "ISO-8601 (wann in Template verhindert)"
+  router_expectation:
+    path: knowledge/router/
+    required: [id, type, title, summary, status, updated_at, sources, related, tags, claims, privacy, router, task, expected, actual, match_status]
+    fields:
+      id: "router-<router>-<aufgabe>, z. B. router-skill-code-review"
+      type: "router_expectation"
+      title: "Menschenlesbarer Titel (Deutsch)"
+      summary: "Kurze Beschreibung der Router-Erwartung (Deutsch)"
+      status: "active | tentative | stale | archived"
+      updated_at: "ISO-8601"
+      sources: "Liste von Source-IDs"
+      related: "Liste von Knowledge-IDs"
+      tags: "Liste"
+      claims: "Liste von Claim-Objekten"
+      privacy: "private | public | restricted"
+      router: "skill | agent | model | mcp | plugin | project"
+      task: "Test-Task-String"
+      expected: "Erwarteter Router-Output"
+      actual: "Tatsaechlicher Router-Output"
+      match_status: "MATCH | MISMATCH | UNKNOWN"
+  knowledge:
+    path: knowledge/<kind>/
+    required: [id, type, title, summary, status, updated_at, sources, related, tags, claims, privacy]
+    fields:
+      id: "knowledge-<thema>, z. B. knowledge-db-timeout"
+      type: "concept | entity | project | decision | procedure | synthesis | question | error | solution | pattern"
+      title: "Menschenlesbarer Titel (Deutsch)"
+      summary: "Kurze, retrieval-taugliche Zusammenfassung (Deutsch)"
+      status: "active | tentative | stale | archived"
+      updated_at: "ISO-8601"
+      sources: "Liste von Source-IDs"
+      related: "Liste von Knowledge-IDs"
+      tags: "Liste"
+      claims: "Liste von Claim-Objekten (siehe unten)"
+      privacy: "private | public | restricted"
+      archive_reason: "Pflicht bei status archived"
+      supersedes: "Optional: IDs ersetzter Records"
+  claim:
+    required: [text, confidence, evidence]
+    fields:
+      text: "Atomare Aussage (Deutsch)"
+      confidence: "high | medium | low | disputed"
+      basis: "source_statement | inference | user_preference | local_observation"
+      evidence: "Liste von Source- oder Knowledge-IDs"
+      locators: "Liste {evidence, locator}; locator als datei:zeile, Pfad muss existieren"
+      contradicted_by: "Optional: IDs widersprechender Belege"
+      superseded_by: "Optional: IDs, die diese Aussage abgeloest haben"
+  activity:
+    path: log.yaml
+    required: [id, timestamp, action, actor]
+    fields:
+      action: "ingest | update | query | lint | link | supersede | archive | recovery"
+      actor: "Agent- oder Menschen-ID"
+      knowledge_refs: "Liste"
+      source_refs: "Liste"
+forgetting:
+  rule: >
+    Vergessen ist Statuswechsel, kein Loeschen. Ein archivierter Record behaelt ID, Index-
+    eintrag und Historie, gilt aber nicht mehr als aktuelle Aussage. Er verlangt
+    archive_reason; die Suche darf ihn nicht als aktuell praesentieren.
+  statuses:
+    active: "gilt aktuell"
+    tentative: "vorlaeufig, ausdruecklich unsicher"
+    stale: "veraltet, aber historisch relevant"
+    archived: "bewusst zurueckgezogen, nur Historie"
+id_convention:
+  pattern: "^[A-Za-z][A-Za-z0-9_-]+$"
+  style: >
+    Stabile Kleinschreibung mit Bindestrichen, keine Schraegstriche, Punkte oder Leerzeichen.
+    Beispiele: knowledge-coding-gui-stack, source-coding-gui-readme, e0002-db-timeout.
+    IDs sind dateinamenunabhaengig und werden ueber index.yaml aufgeloest.
+language_policy:
+  brain_content: de
+  code: en
+  enforced_by: "T16 in tools/test-brain (scans tools/)"
+  scope_of_code_rule: >
+    Code im Sinne dieser Regel sind Programme unter tools/ (Bezeichner, Kommentare,
+    Docstrings, Fehlermeldungen, Testnamen). .minimax/ ist Projektkonfiguration: die
+    Skriptlogik dort ist Englisch, der an Agenten injizierte Vertragstext ist Brain-Inhalt
+    und bleibt Deutsch.

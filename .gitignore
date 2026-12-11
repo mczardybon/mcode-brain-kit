@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+*.log.*
+
+# Backups
+*.backup-*
+*.bak-*
+*.bak-wp*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+build/
+dist/
+
+# Test artifacts
+test_results.json
+*.tmp
+_e2e_project/
+hooks_test_state/
+
+# Nested git artifacts (from template copy)
+brain-template/.git_old/
+
+# Node
+node_modules/
+
+# Test helper
+test_hook_standalone.py

@@ -1,0 +1,11 @@
+{
+  "auto": "FreeLLMAPI Auto",
+  "cline-pass/deepseek-v4-pro": "DeepSeek v4 Pro",
+  "cline-pass/deepseek-v4.1-flash": "DeepSeek v4.1 Flash",
+  "cline-pass/deepseek-v4.1-flash-1017": "DeepSeek v4.1 Flash",
+  "cline-pass/glm-5.3": "GLM 5.3",
+  "cline-pass/glm-5.3-flash": "GLM 5.3 Flash",
+  "cline-pass/qwen3.8-max": "Qwen3.8 Max",
+  "minimax-m2.5": "MiniMax M2.5",
+  "minimax-m3": "MiniMax M3"
+}

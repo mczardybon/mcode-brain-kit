@@ -1,0 +1,24 @@
+# Kopieren nach knowledge/<kind>/<slug>.yaml; Platzhalter ersetzen, dann indexieren.
+# ID-Regel: Bindestrich-Slug ohne Schraegstrich, z. B. knowledge-db-timeout.
+id: knowledge-concepts-replace-me
+type: concept
+title: "Titel des Konzepts ersetzen"
+summary: "Kurze, retrieval-taugliche Zusammenfassung ersetzen."
+status: tentative
+updated_at: "REPLACE_WITH_ISO8601_TIMESTAMP"
+generated:
+  by: "REPLACE_WITH_PRODUCER/VERSION"
+  at: "REPLACE_WITH_ISO8601_TIMESTAMP"
+privacy: private
+tags: []
+sources: [source-article-replace-me]
+related: []
+claims:
+  - text: "Atomare, belegte Aussage ersetzen."
+    basis: source_statement
+    confidence: low
+    evidence: [source-article-replace-me]
+    locators:
+      - evidence: source-article-replace-me
+        locator: "sources/raw/replace-me.md:1"
+    contradicted_by: []

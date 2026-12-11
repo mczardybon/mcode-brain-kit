@@ -1,0 +1,10 @@
+# runtime state, never knowledge
+.projekt-brain/.write-lock/
+__pycache__/
+*.pyc
+.DS_Store
+
+# the brain itself is always tracked; do not ignore it
+!.projekt-brain/
+.projekt-brain/tools/test-brain/node_modules/
+.minimax/.state/

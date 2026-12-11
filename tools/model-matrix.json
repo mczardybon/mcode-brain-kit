@@ -1,0 +1,328 @@
+{
+ "generated": "2026-12-11 08:49:04",
+ "frellmapi_auto_sanity": {
+  "ok": true,
+  "status": 200,
+  "secs": 4.83,
+  "upstream_model": "agnes-3.0-flash",
+  "error": null
+ },
+ "models": [
+  {
+   "provider": "oneapikey",
+   "model": "dealignai-deepseek-v4.1-flash-uncensored-fp8:free",
+   "chat": {
+    "ok": false,
+    "secs": 0.1,
+    "status": 403,
+    "flaky": false,
+    "upstream": null,
+    "error": "{\"error\":{\"code\":\"access_denied\",\"message\":\"API access requires an active Verified Go membership ($5/month). Verify your account Gmail for p"
+   },
+   "tools": {
+    "ok": false,
+    "secs": 0,
+    "info": "uebersprungen (Chat failed)"
+   },
+   "stream": {
+    "ok": false,
+    "chunks": 0,
+    "ttft": null,
+    "secs": 0
+   },
+   "verdict": "DEFEKT"
+  },
+  {
+   "provider": "oneapikey",
+   "model": "dealignai-glm-5.3-flash-uncensored-fp8:free",
+   "chat": {
+    "ok": false,
+    "secs": 0.11,
+    "status": 403,
+    "flaky": false,
+    "upstream": null,
+    "error": "{\"error\":{\"code\":\"access_denied\",\"message\":\"API access requires an active Verified Go membership ($5/month). Verify your account Gmail for p"
+   },
+   "tools": {
+    "ok": false,
+    "secs": 0,
+    "info": "uebersprungen (Chat failed)"
+   },
+   "stream": {
+    "ok": false,
+    "chunks": 0,
+    "ttft": null,
+    "secs": 0
+   },
+   "verdict": "DEFEKT"
+  },
+  {
+   "provider": "oneapikey",
+   "model": "dealignai-glm-5.3-uncensored-fp8:free",
+   "chat": {
+    "ok": false,
+    "secs": 0.1,
+    "status": 403,
+    "flaky": false,
+    "upstream": null,
+    "error": "{\"error\":{\"code\":\"access_denied\",\"message\":\"API access requires an active Verified Go membership ($5/month). Verify your account Gmail for p"
+   },
+   "tools": {
+    "ok": false,
+    "secs": 0,
+    "info": "uebersprungen (Chat failed)"
+   },
+   "stream": {
+    "ok": false,
+    "chunks": 0,
+    "ttft": null,
+    "secs": 0
+   },
+   "verdict": "DEFEKT"
+  },
+  {
+   "provider": "cline-pass",
+   "model": "cline-pass/deepseek-v4.1-flash-1017",
+   "chat": {
+    "ok": true,
+    "secs": 0.66,
+    "status": 200,
+    "flaky": false,
+    "upstream": "vmc/cw-deepseek-v41-flash-1017-fallbacks",
+    "error": null
+   },
+   "tools": {
+    "ok": true,
+    "secs": 0.62,
+    "info": "tool_calls=1"
+   },
+   "stream": {
+    "ok": true,
+    "chunks": 22,
+    "ttft": 0.5,
+    "secs": 0.69
+   },
+   "verdict": "OK"
+  },
+  {
+   "provider": "cline-pass",
+   "model": "cline-pass/qwen3.8-max",
+   "chat": {
+    "ok": true,
+    "secs": 2.91,
+    "status": 200,
+    "flaky": false,
+    "upstream": "alibaba/qwen3.8-max",
+    "error": null
+   },
+   "tools": {
+    "ok": true,
+    "secs": 3.2,
+    "info": "tool_calls=1"
+   },
+   "stream": {
+    "ok": true,
+    "chunks": 23,
+    "ttft": 2.06,
+    "secs": 3.74
+   },
+   "verdict": "OK"
+  },
+  {
+   "provider": "cline-pass",
+   "model": "cline-pass/kimi-k3",
+   "chat": {
+    "ok": true,
+    "secs": 1.95,
+    "status": 200,
+    "flaky": false,
+    "upstream": "moonshotai/kimi-k3",
+    "error": null
+   },
+   "tools": {
+    "ok": true,
+    "secs": 1.52,
+    "info": "tool_calls=1"
+   },
+   "stream": {
+    "ok": true,
+    "chunks": 13,
+    "ttft": 4.36,
+    "secs": 4.5
+   },
+   "verdict": "OK"
+  },
+  {
+   "provider": "cline-pass",
+   "model": "cline-pass/glm-5.3",
+   "chat": {
+    "ok": true,
+    "secs": 1.01,
+    "status": 200,
+    "flaky": false,
+    "upstream": "vmc/cw-glm-53-fallbacks",
+    "error": null
+   },
+   "tools": {
+    "ok": true,
+    "secs": 0.79,
+    "info": "tool_calls=1"
+   },
+   "stream": {
+    "ok": true,
+    "chunks": 46,
+    "ttft": 0.66,
+    "secs": 1.1
+   },
+   "verdict": "OK"
+  },
+  {
+   "provider": "cline-pass",
+   "model": "cline-pass/qwen3.7-max",
+   "chat": {
+    "ok": false,
+    "secs": 0.22,
+    "status": 500,
+    "flaky": false,
+    "upstream": null,
+    "error": "{\"error\":\"inference request failed: provider does not support this model: invalid\",\"success\":false}\n"
+   },
+   "tools": {
+    "ok": false,
+    "secs": 0,
+    "info": "uebersprungen (Chat failed)"
+   },
+   "stream": {
+    "ok": false,
+    "chunks": 0,
+    "ttft": null,
+    "secs": 0
+   },
+   "verdict": "DEFEKT"
+  },
+  {
+   "provider": "cline-pass",
+   "model": "cline-pass/glm-5.3-flash",
+   "chat": {
+    "ok": true,
+    "secs": 0.95,
+    "status": 200,
+    "flaky": false,
+    "upstream": "vmc/cw-glm-53-flash-fallbacks",
+    "error": null
+   },
+   "tools": {
+    "ok": true,
+    "secs": 0.76,
+    "info": "tool_calls=1"
+   },
+   "stream": {
+    "ok": true,
+    "chunks": 59,
+    "ttft": 0.51,
+    "secs": 1.19
+   },
+   "verdict": "OK"
+  },
+  {
+   "provider": "cline-pass",
+   "model": "cline-pass/mimo-v2.6-pro",
+   "chat": {
+    "ok": false,
+    "secs": 0.17,
+    "status": 404,
+    "flaky": false,
+    "upstream": null,
+    "error": "{\"error\":\"model not found\",\"success\":false}\n"
+   },
+   "tools": {
+    "ok": false,
+    "secs": 0,
+    "info": "uebersprungen (Chat failed)"
+   },
+   "stream": {
+    "ok": false,
+    "chunks": 0,
+    "ttft": null,
+    "secs": 0
+   },
+   "verdict": "DEFEKT"
+  },
+  {
+   "provider": "cline-pass",
+   "model": "cline-pass/muse-spark-1.3-contributor",
+   "chat": {
+    "ok": false,
+    "secs": 0.26,
+    "status": 500,
+    "flaky": false,
+    "upstream": null,
+    "error": "{\"error\":\"inference request failed: failed to invoke model 'meta/muse-spark-1.3-contributor' from Openrouter: request failed with status 404"
+   },
+   "tools": {
+    "ok": false,
+    "secs": 0,
+    "info": "uebersprungen (Chat failed)"
+   },
+   "stream": {
+    "ok": false,
+    "chunks": 0,
+    "ttft": null,
+    "secs": 0
+   },
+   "verdict": "DEFEKT"
+  },
+  {
+   "provider": "cline-pass",
+   "model": "cline-pass/qwen3.7-plus",
+   "chat": {
+    "ok": false,
+    "secs": 0.2,
+    "status": 500,
+    "flaky": false,
+    "upstream": null,
+    "error": "{\"error\":\"inference request failed: provider does not support this model: invalid\",\"success\":false}\n"
+   },
+   "tools": {
+    "ok": false,
+    "secs": 0,
+    "info": "uebersprungen (Chat failed)"
+   },
+   "stream": {
+    "ok": false,
+    "chunks": 0,
+    "ttft": null,
+    "secs": 0
+   },
+   "verdict": "DEFEKT"
+  },
+  {
+   "provider": "cline-pass",
+   "model": "cline-pass/deepseek-v4-pro",
+   "chat": {
+    "ok": true,
+    "secs": 0.67,
+    "status": 200,
+    "flaky": false,
+    "upstream": "vmc/cw-deepseek-v4-pro-fallbacks",
+    "error": null
+   },
+   "tools": {
+    "ok": true,
+    "secs": 0.87,
+    "info": "tool_calls=1"
+   },
+   "stream": {
+    "ok": true,
+    "chunks": 25,
+    "ttft": 0.65,
+    "secs": 0.96
+   },
+   "verdict": "OK"
+  }
+ ],
+ "not_directly_testable": {
+  "openai-codex": "OAuth via chatgpt.com backend - nur per task-Dispatch testbar",
+  "minimax": "App-verwaltete Auth (sk-xxx Platzhalter) - nur per task-Dispatch testbar"
+ }
+}

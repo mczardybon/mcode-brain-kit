@@ -1,0 +1,10 @@
+# Dieses Mapping als Listeneintrag in inbox.yaml ergaenzen, nicht als eigene Datei.
+id: inbox-replace-with-unique-slug
+uri: "REPLACE_WITH_URL_OR_PATH"
+title: "Titel ersetzen"
+added_at: "REPLACE_WITH_ISO8601_TIMESTAMP"
+status: pending
+privacy: private
+scope: null
+error: null
+outputs: []

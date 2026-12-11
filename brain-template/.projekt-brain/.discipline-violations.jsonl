@@ -1,0 +1,3 @@
+{"ts": 1796984846, "session": "unknown", "turn": 0, "rule": "MUTATION_GATE", "detail": "Mutation blocked: preflight not done. Tool: write", "resolved": false}
+{"ts": 1796985079, "session": "test-session-001", "turn": 0, "rule": "MUTATION_GATE", "detail": "Mutation blocked: preflight not done. Tool: write", "resolved": false}
+{"ts": 1796985121, "session": "test-session-001", "turn": 0, "rule": "MUTATION_GATE", "detail": "Mutation blocked: preflight not done. Tool: write", "resolved": false}

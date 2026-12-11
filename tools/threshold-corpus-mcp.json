@@ -1,0 +1,28 @@
+{
+  "_note": "Read-only mcp-router calibration corpus for threshold-calibration.py --mcp. alias_domain=true marks tasks that MUST stay local (covered by a curated MCP_RULE or an exact server name, alias bypass) at threshold 0.85; alias_domain=false are genuine long-tail gaps -> internet chain (search_plugins + web_search). 23 tasks, 19 alias + 4 gap; 5 tool-name-less servers via SERVER_NOTES + rules idx 16/17. Catalog snapshot: 19 servers (7 profile: kicad, freecad, docker-hub, kubectl-mcp, rdctl, filecommander, minimax-design + 12 plugin/builtin from mcp-runtime-names.json). Labels verified against the live catalog; notes record the expected top pick.",
+  "tasks": [
+    { "task": "LED-Board: PCB-Layout entwerfen und Gerber exportieren", "alias_domain": true, "note": "kicad rule -> kicad" },
+    { "task": "Parametrisches CAD-Modell entwerfen und STL-Export", "alias_domain": true, "note": "freecad rule -> freecad" },
+    { "task": "Container-Image pullen und Tags auf Hub vergleichen", "alias_domain": true, "note": "docker rule -> docker-hub" },
+    { "task": "Deployment und Pods im K8s-Cluster ueberwachen", "alias_domain": true, "note": "k8s rule -> kubectl-mcp" },
+    { "task": "Rancher Desktop VM neu starten und Einstellungen pruefen", "alias_domain": true, "note": "rancher rule -> rdctl" },
+    { "task": "fc_safe_delete: Ordner in den Recycler-Bin legen", "alias_domain": true, "note": "fc_ rule -> filecommander" },
+    { "task": "LCP und Core-Web-Vitals der Webseite messen", "alias_domain": true, "note": "lcp rule -> chrome-devtools" },
+    { "task": "Werbeclip und Markenbild fuer Kampagne entwerfen", "alias_domain": true, "note": "design rule -> minimax-design" },
+    { "task": "Browser automatisch steuern: Formular auf Webseite ausfuellen", "alias_domain": true, "note": "browser rule -> mcode-browser" },
+    { "task": "Reverse-Engineer des Binaers: Dekompilierung starten", "alias_domain": true, "note": "reverse-engineer rule -> rea" },
+    { "task": "Session-Verlauf: Token-Kosten und Dauer pruefen", "alias_domain": true, "note": "trajectory rule -> mcode-trajectory-studio" },
+    { "task": "Dynamische Pipeline definieren und bauen (Workflow)", "alias_domain": true, "note": "workflow rule -> dynamic-workflows" },
+    { "task": "Nutze kicad fuer die Platine", "alias_domain": true, "note": "exakter Name -> kicad (0.99)" },
+    { "task": "filecommander: fc_safe_delete ausfuehren", "alias_domain": true, "note": "exakter Name -> filecommander (0.99)" },
+    { "task": "Zahnarzt-Termin suchen und fuer naechsten Monat buchen", "alias_domain": false, "note": "echte Luecke -> Internet" },
+    { "task": "Wohnung: Immobilie vermieten und Mietvertrag vorbereiten", "alias_domain": false, "note": "echte Luecke -> Internet" },
+    { "task": "Bahnfahrplan fuer den Pendlerweg pruefen", "alias_domain": false, "note": "echte Luecke -> Internet" },
+    { "task": "Steuertipps fuer das Jahr 2027 recherchieren", "alias_domain": false, "note": "echte Luecke -> Internet" },
+    { "task": "Erstelle einen Video-Schnitt mit Untertiteln aus dem Rohmaterial", "alias_domain": true, "note": "cutline rule idx9 (0.85, Alias-Bypass) -> cutline" },
+    { "task": "Merken: Speichere diese Wiedervorlage fuer die naechste Session", "alias_domain": true, "note": "nowledge-mem rule idx11 rank0 (0.83, Alias-Bypass) -> nowledge-mem" },
+    { "task": "Nutze powercontext: fruehere Projektentscheidungen zurueckholen", "alias_domain": true, "note": "exakter Name -> powercontext (0.99)" },
+    { "task": "Retusche dieses Produktfoto: Farben und Lichthuebung verbessern", "alias_domain": true, "note": "retouch-images rule idx16 (0.78, Alias-Bypass) + Notes-Tokens -> retouch-images" },
+    { "task": "Video-Projekt bearbeiten mit Remotion-Rendering und MP4-Export", "alias_domain": true, "note": "openchatcut rule idx17 (0.77, Alias-Bypass) + Notes-Tokens -> openchatcut" }
+  ]
+}

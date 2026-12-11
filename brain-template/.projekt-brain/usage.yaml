@@ -1,0 +1,27 @@
+---
+version: 1
+workflows:
+  bootstrap:
+    description: "Install/verify Python, YAML and Node, then validate the brain"
+    command: "python .projekt-brain/tools/brain-bootstrap.py"
+  preflight:
+    description: "Brain-first preflight; run before any project-related answer or action"
+    command: "python .projekt-brain/tools/brain-preflight.py --project-root ."
+  scan:
+    description: "Read-only project inventory for onboarding (languages, manifests, docs, repos, git history)"
+    command: "python .projekt-brain/tools/brain-scan.py --project-root ."
+  validate:
+    description: "Validate structure, IDs, index coverage, links, privacy and lock state"
+    command: "python .projekt-brain/tools/brain-validate.py --brain-root .projekt-brain --degraded-ok"
+  search:
+    description: "Keyword search over knowledge/ and sources/records/"
+    command: 'python .projekt-brain/tools/brain-search.py "keyword" --dir all --limit 25'
+  test_node:
+    description: "Brain test suite (Node.js)"
+    command: "node .projekt-brain/tools/test-brain/run-tests.js .projekt-brain"
+  test_python:
+    description: "Brain test suite (Python 3)"
+    command: "python .projekt-brain/tools/test-brain/run-tests.py .projekt-brain"
+  projections:
+    description: "Regenerate human/Obsidian projections on explicit request only (needs Ruby)"
+    command: "ruby .projekt-brain/tools/sync-projections.rb"

@@ -1,0 +1,14 @@
+---
+format: project-brain-index
+version: "0.2"
+updated_at: "2026-12-10T00:00:00Z"
+knowledge:
+  - id: knowledge-regex-verification
+    path: "knowledge/procedures/regex-verification.yaml"
+  - id: knowledge-test-acceptance-artifact
+    path: "knowledge/procedures/test-acceptance-artifact.yaml"
+  - id: knowledge-media-mcp-routing
+    path: "knowledge/patterns/media-mcp-routing.yaml"
+sources:
+  - id: source-wp15-systemfix
+    path: "sources/records/source-wp15-systemfix.yaml"

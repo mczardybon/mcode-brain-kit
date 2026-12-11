@@ -1,0 +1,33 @@
+{
+  "_note": "Read-only calibration corpus for threshold-calibration.py. alias_domain=true marks tasks that MUST stay local (covered by a skill/plugin/mcp) at threshold 0.85; alias_domain=false are genuine long-tail gaps or acceptable regressions.",
+  "tasks": [
+    { "task": "Erstelle einen PDF-Report aus den Daten", "alias_domain": true, "note": "pdf" },
+    { "task": "PDF-Formular ausfuellen und auslesen", "alias_domain": true, "note": "pdf" },
+    { "task": "Erstelle eine Excel-Tabelle mit Formatierung", "alias_domain": true, "note": "excel" },
+    { "task": "Code-Review: Pruefe diesen Diff auf Fehler", "alias_domain": true, "note": "code-review" },
+    { "task": "TDD: Schreibe einen Unit-Test fuer die Funktion", "alias_domain": true, "note": "tdd" },
+    { "task": "Lege ein neues Projekt mit Brain an", "alias_domain": true, "note": "project+brain" },
+    { "task": "Marketing-Plan mit Pricing-Strategie", "alias_domain": true, "note": "marketing" },
+    { "task": "Organisiere meinen Obsidian-Vault und Canvas", "alias_domain": true, "note": "obsidian" },
+    { "task": "Zeichne ein Architekturdiagramm", "alias_domain": true, "note": "diagramm" },
+    { "task": "Schneide ein Video mit Untertiteln und Timeline", "alias_domain": true, "note": "video/cutline" },
+    { "task": "Erstelle ein Werbevideo", "alias_domain": true, "note": "video (generic alias)" },
+    { "task": "Bereite eine Landing Page fuer das Produkt vor", "alias_domain": true, "note": "landing" },
+    { "task": "Automatisiere Docker-Container und Images", "alias_domain": true, "note": "docker (mcp)" },
+    { "task": "Kubernetes-Cluster verwalten mit kubectl", "alias_domain": true, "note": "k8s (mcp)" },
+    { "task": "Feishu- oder Lark-Termin im Kalender anlegen", "alias_domain": true, "note": "feishu/lark" },
+    { "task": "Kicad Schaltung entwerfen und PCB-Layout", "alias_domain": true, "note": "kicad (mcp)" },
+    { "task": "G-Code auf Overhangs pruefen, drucktauglich", "alias_domain": true, "note": "text-to-cad" },
+    { "task": "PowerPoint-Praesentation mit Slides erstellen", "alias_domain": true, "note": "ppt" },
+    { "task": "Lebenslauf als Word-Dokument schreiben", "alias_domain": true, "note": "word" },
+    { "task": "Recherchiere aktuelle Preise und pruefe die Quelle", "alias_domain": true, "note": "research" },
+    { "task": "Browser-Webseite klick- und formularautomatisiert bedienen", "alias_domain": true, "note": "mcode-browser" },
+    { "task": "Reverse-Engineer eine Binaries und dekompiliere", "alias_domain": true, "note": "rea" },
+    { "task": "Git-PR aufraeumen und mergen", "alias_domain": true, "note": "github" },
+    { "task": "SAP Zeiterfassung anbinden", "alias_domain": false, "note": "long-tail: kein lokaler SAP-Skill (korrekt -> Internet)" },
+    { "task": "SAP-Workflow fuer Genehmigungen aufbauen", "alias_domain": false, "note": "long-tail: SAP (korrekt -> Internet)" },
+    { "task": "Stripe-Rebilling implementieren", "alias_domain": false, "note": "long-tail: kein lokaler Stripe-Skill" },
+    { "task": "Familien-Urlaubsbudget 2027 planen", "alias_domain": false, "note": "echte Luecke" },
+    { "task": "H3-Video-Render-Szene erstellen", "alias_domain": false, "note": "milde Regression (top ~0.65)" }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "name": "brain-template",
+  "version": "1.0",
+  "created": "2026-12-05T14:50:32",
+  "source": "project-brain-starter (handoff 2026-12-05)",
+  "files": 71,
+  "entries": [
+    {
+      "path": ".gitattributes",
+      "bytes": 32,
+      "sha256": "23302dd90b8bb74b44d365fafef8df20f809b61cb347023951ecf60a88a29651"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 226,
+      "sha256": "06220480f9b5eab22e7df520a24ab4304be3cc1e368a4daeef322a91f1899050"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 5792,
+      "sha256": "5abe9698a7107bcea11e94fbb7b483cba84769580af92f5fef3962e8697f2a82"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 5755,
+      "sha256": "0f3b82ff919e2f16731e7592d38152764a8b7b285937560c60f75ba48172fd19"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 1331,
+      "sha256": "bc1248da03c31e6eae87f3f27cc5ffc30effc253ba1962f8c3c53ab43efba225"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6273,
+      "sha256": "69b788918a9718c9cb3c57e0f355f88db985dad9431d89e9955a685a3879de0e"
+    },
+    {
+      "path": "install-brain.py",
+      "bytes": 4371,
+      "sha256": "9545e0b8fcb79dccd5ddd8c26ed878e97e123d8bb22536d804f189043048a032"
+    },
+    {
+      "path": "setup.ps1",
+      "bytes": 1241,
+      "sha256": "173a1009a23e148a3f5ea7e35a956c64d05ca34697339dfb8389f7cf5c4757be"
+    },
+    {
+      "path": "setup.sh",
+      "bytes": 1449,
+      "sha256": "d4212c84e2bd4bc8b8fa38177ad62803d003958ce6367a2512a7924e56a5b8ca"
+    },
+    {
+      "path": ".projekt-brain/AGENTS.md",
+      "bytes": 971,
+      "sha256": "e06f15a72073fd057e5181b8e0604a6b1d380ebcf965e908491cc2babcd2ea10"
+    },
+    {
+      "path": ".projekt-brain/CLAUDE.md",
+      "bytes": 971,
+      "sha256": "e06f15a72073fd057e5181b8e0604a6b1d380ebcf965e908491cc2babcd2ea10"
+    },
+    {
+      "path": ".projekt-brain/START.md",
+      "bytes": 1325,
+      "sha256": "9c301f8497a12babec6a4cb0d34e2f2b11a5bfa05d2a97bdcdb3a626be31f943"
+    },
+    {
+      "path": ".projekt-brain/brain.yaml",
+      "bytes": 3772,
+      "sha256": "97e17d946c99cc8b5eb583124628ea0420e11409343e9dcef3d325065e079a6f"
+    },
+    {
+      "path": ".projekt-brain/inbox.yaml",
+      "bytes": 53,
+      "sha256": "f589129093611fdd9560fc6ae4bbea4e9c409d3630a773951bfd1e4b3abe6122"
+    },
+    {
+      "path": ".projekt-brain/index.yaml",
+      "bytes": 108,
+      "sha256": "16c86f2414b92480c45a14335d4f63aa66ebe3d78d1f4f0fcfcfb8116190c566"
+    },
+    {
+      "path": ".projekt-brain/log.yaml",
+      "bytes": 26,
+      "sha256": "0b23461cb35f9f49aa318496689ff5a74d17157edbb33fad3902c5a8a92cef73"
+    },
+    {
+      "path": ".projekt-brain/schema.yaml",
+      "bytes": 4070,
+      "sha256": "dbf27587bf185fe587ca7bce9a42bdac6fdff4076ccb7eb97875f1df74f3e7d6"
+    },
+    {
+      "path": ".projekt-brain/usage.yaml",
+      "bytes": 1387,
+      "sha256": "c864e972ebc51960f1b509d1c01b38415d7fafab250692e5610191f34aa57a13"
+    },
+    {
+      "path": ".projekt-brain/agents/okf-mapping.yaml",
+      "bytes": 3375,
+      "sha256": "3d2a8ef773be6c3672072c30d41fcdc1c25554f81b84eb1aabfc4dfd2f5aa567"
+    },
+    {
+      "path": ".projekt-brain/agents/protocol.yaml",
+      "bytes": 3247,
+      "sha256": "650a7f4e362d4106374070c5cad1d8575e397b3084e577e168738b316da00387"
+    },
+    {
+      "path": ".projekt-brain/knowledge/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".projekt-brain/projections/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".projekt-brain/projections/README.md",
+      "bytes": 195,
+      "sha256": "4348325b9af83e61ba846b7f179cf16ae58a548173d037abda5569fee74a9c8e"
+    },
+    {
+      "path": ".projekt-brain/skills/AGENTS.md",
+      "bytes": 285,
+      "sha256": "d374807aae93acfb9713bc10194aca4abf4b61d9a6363d98c1cc1463e5fb2098"
+    },
+    {
+      "path": ".projekt-brain/skills/ATTRIBUTION-mattpocock-skills.md",
+      "bytes": 1433,
+      "sha256": "5cedcc0dc3ef74d7528b0d8b1fc3390c56bb22c6f12c3af15fc9566cc94e640d"
+    },
+    {
+      "path": ".projekt-brain/skills/ATTRIBUTION-udapy-rust-agentic-skills.md",
+      "bytes": 1194,
+      "sha256": "2ab9b5748da2135639a5d094458d43cfcef76501cf1f8536d6796293960e2d70"
+    },
+    {
+      "path": ".projekt-brain/skills/diagnose/SKILL.md",
+      "bytes": 1925,
+      "sha256": "32612019ad77b388339f8ca437f61a56db7809e56a5d443a446891a511b9f294"
+    },
+    {
+      "path": ".projekt-brain/skills/diagnose/rust-borrows.md",
+      "bytes": 4302,
+      "sha256": "7e7f2ebad31fe042a0d19a3d749f44dd16a8302b87ac68a1d0524053c788a5ab"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain/SKILL.md",
+      "bytes": 2324,
+      "sha256": "18250e4308b337f78dfb10a7fb673b9d63f8dc2ba34db08a815b4ec1f32a8118"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain/location.yaml",
+      "bytes": 118,
+      "sha256": "e6e4443e593181f9e69d5b27fcd16eadd17b35cb3a29904c7351b5371d0332fe"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-errors/SKILL.md",
+      "bytes": 2202,
+      "sha256": "cc2223c9f56858195f357540d788aadcd58e75ef700ff480deccca2dc293b048"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-errors/agents/openai.yaml",
+      "bytes": 43,
+      "sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-ingest/SKILL.md",
+      "bytes": 2223,
+      "sha256": "175f811fddca06c7680a4cf2695f919c3e14ce6901348aac99cc9b9d91014167"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-ingest/agents/openai.yaml",
+      "bytes": 43,
+      "sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-maintain/SKILL.md",
+      "bytes": 2207,
+      "sha256": "209740c526bb99c0ab7f3a2c35877ad72a6e465bf7f408a32205128888d5b8ac"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-maintain/agents/openai.yaml",
+      "bytes": 43,
+      "sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-memory/SKILL.md",
+      "bytes": 2281,
+      "sha256": "62c31fab005d5e992a19f50a1acff907934a6dc957e4bb1c5c0bf79f3e7d4778"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-projections/SKILL.md",
+      "bytes": 2188,
+      "sha256": "e5c0d91ec8504eaa4208391a2ec569572865cec58529f4cc0f94c619b71d4868"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-projections/agents/openai.yaml",
+      "bytes": 43,
+      "sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-rag/SKILL.md",
+      "bytes": 2221,
+      "sha256": "838627ff17d1a63305b7cea88a79a3ad15106fbce8c1fba301c0d6f2c52cd783"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-rag/agents/openai.yaml",
+      "bytes": 43,
+      "sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-remember/SKILL.md",
+      "bytes": 2244,
+      "sha256": "f4acc43c74bfc21620a5789deb22b74dfef71948d81eb098661fcd02b07ad307"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-retrieve/SKILL.md",
+      "bytes": 2220,
+      "sha256": "bcccc8ee410b18d4ce76002c1808048db6105d85277444e52059818044db81ce"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-shared/location.yaml",
+      "bytes": 118,
+      "sha256": "e6e4443e593181f9e69d5b27fcd16eadd17b35cb3a29904c7351b5371d0332fe"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-shared/vault.md",
+      "bytes": 2371,
+      "sha256": "f977abce598064bf0b17622459a5892c76f0b25a571c3930135cf8f5c03b338e"
+    },
+    {
+      "path": ".projekt-brain/skills/second-brain-shared/writing.md",
+      "bytes": 2566,
+      "sha256": "33222c3d9e4573ab8510f5c7da6b38e9e2f1260f7bd22b1a6ad0a4cced2d3852"
+    },
+    {
+      "path": ".projekt-brain/sources/raw/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".projekt-brain/sources/records/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".projekt-brain/templates/inbox-item.yaml",
+      "bytes": 287,
+      "sha256": "5fc3094caca7af8b6f864a9bfe9fba3b19377fe65ed01919a48bc84550072576"
+    },
+    {
+      "path": ".projekt-brain/templates/knowledge.yaml",
+      "bytes": 811,
+      "sha256": "063d022b0a3157409a46ef0e21c3e2029d6137aa6dd089d256a0dce64ec1f6ce"
+    },
+    {
+      "path": ".projekt-brain/templates/source.yaml",
+      "bytes": 547,
+      "sha256": "ea4fbb4b071fb04dc9acea82f90fcf1e0f8a28d54602f8076a4c6a44876207ec"
+    },
+    {
+      "path": ".projekt-brain/tools/README.md",
+      "bytes": 1180,
+      "sha256": "0bad1c764ef14541d6bdcea313c19e41b462be4eb3bca1f6037a737815af3107"
+    },
+    {
+      "path": ".projekt-brain/tools/brain-archive.py",
+      "bytes": 4507,
+      "sha256": "9b0a256344794ed6162fdc0ff35da266ea0d4c780843a4b5137037fb0051d4cd"
+    },
+    {
+      "path": ".projekt-brain/tools/brain-bootstrap.py",
+      "bytes": 6304,
+      "sha256": "261a91dca46d002829637e270f734d6982e71ba905c73780cd5c8508fa449026"
+    },
+    {
+      "path": ".projekt-brain/tools/brain-lock.py",
+      "bytes": 2631,
+      "sha256": "de2a97d51bb4cdc21a028bf01c207b4e970f7ba87de7df7a8af42f2c67a2d6db"
+    },
+    {
+      "path": ".projekt-brain/tools/brain-preflight.py",
+      "bytes": 5844,
+      "sha256": "2e573d03fb8e75b4873f6c5ccc5ed3b82f7e3a2cf85ab4cb1861d390be2ffd70"
+    },
+    {
+      "path": ".projekt-brain/tools/brain-scan.py",
+      "bytes": 7280,
+      "sha256": "35dccc9252b382c7bb7f2068bb11b4edc4a5b9f35ace245474664562dc6c308b"
+    },
+    {
+      "path": ".projekt-brain/tools/brain-search.py",
+      "bytes": 2946,
+      "sha256": "33d78780e275ebe313f51a41f4e10c989137e5acac40e398911dd5e534b8fcda"
+    },
+    {
+      "path": ".projekt-brain/tools/brain-validate.py",
+      "bytes": 22040,
+      "sha256": "ef74374dd6d5b43b0640de61cf73bbaed14fe5838e5b3c30f8c510656f1fe36b"
+    },
+    {
+      "path": ".projekt-brain/tools/requirements.txt",
+      "bytes": 36,
+      "sha256": "d11ba0bcd2d212759fe609377a88c980ad527e2e7bf31689e922c6f0dc3ddb4b"
+    },
+    {
+      "path": ".projekt-brain/tools/semantic.py",
+      "bytes": 4383,
+      "sha256": "9968b10a917ab52a9f34058f1e7d541f49b862b05cf33bf490fda50126babbb2"
+    },
+    {
+      "path": ".projekt-brain/tools/sync-projections.rb",
+      "bytes": 5609,
+      "sha256": "b0b26ddf0963bfd5a4225686ce32ec2a86583f6c043e796d416ba15cd7bf4ebe"
+    },
+    {
+      "path": ".projekt-brain/tools/test-sync-projections.rb",
+      "bytes": 5080,
+      "sha256": "999ef8add8d2fb610d1dbf8cab9132ab74ce924300dad88569dbade3cc8f5d77"
+    },
+    {
+      "path": ".projekt-brain/tools/yaml_min.py",
+      "bytes": 7667,
+      "sha256": "c4f7f1e3c5932652d44c64b71d6fe6df779e2825d98497e8c0524de9044849f6"
+    },
+    {
+      "path": ".projekt-brain/tools/test-brain/README.md",
+      "bytes": 430,
+      "sha256": "2df91303ef79dd7332097b2654e51aeba749b4cd4570fa6de2bfe6ba4f4ea69a"
+    },
+    {
+      "path": ".projekt-brain/tools/test-brain/package.json",
+      "bytes": 82,
+      "sha256": "62f3524efcb2185258b1a6d8b867e00a6741028a749fed73096aadea72e98e9c"
+    },
+    {
+      "path": ".projekt-brain/tools/test-brain/run-tests.js",
+      "bytes": 25142,
+      "sha256": "b27a90330ed4f3bb6323218fa47dffa032907d038e2882002c76dbf570f93c16"
+    },
+    {
+      "path": ".projekt-brain/tools/test-brain/run-tests.py",
+      "bytes": 25077,
+      "sha256": "61fbef9a1d251879f3ebee8b7a95d0dcd8407549b227acb76ed0779edad91364"
+    },
+    {
+      "path": ".projekt-brain/tools/test-brain/run-tests.sh",
+      "bytes": 2509,
+      "sha256": "abbc0129fa9c99cb2e9e0672e7c84791de9aaf9ff26eb64c7834fda84030df84"
+    },
+    {
+      "path": "onboarding/BESTEHENDES-PROJEKT.md",
+      "bytes": 5050,
+      "sha256": "15107b0970014c4bb4f0b8adc69ec4b882107911fee9d26fca51e0a7eb173d03"
+    },
+    {
+      "path": "onboarding/NEUES-PROJEKT.md",
+      "bytes": 5704,
+      "sha256": "714c120e2ce775070366e6e80e6aacd767e5fbc753e5cbaa846bb46046d79fa5"
+    }
+  ]
+}

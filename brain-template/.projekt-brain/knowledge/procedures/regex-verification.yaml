@@ -1,0 +1,26 @@
+---
+id: knowledge-regex-verification
+type: procedure
+title: "RegEx-Regeln vor Anwendung verifizieren (tools/regex-check.py)"
+summary: "Verbindliche Regel: Jede RegEx-Regel wird vor dem Einsatz mit tools/regex-check.py verifiziert (compile + test + audit). Belegt durch den WP15-Systemfix, bei dem unvalidierte Muster wiederholt Fehler verursachten."
+status: active
+updated_at: "2026-12-10T00:00:00Z"
+sources: [source-wp15-systemfix]
+related: [knowledge-media-mcp-routing, knowledge-test-acceptance-artifact]
+tags: [regex, verifizierung, fehlerpraevention, wp15]
+privacy: private
+claims:
+  - text: "Jede RegEx-Regel wird vor dem Einsatz mit tools/regex-check.py geprueft: Subkommando 'compile' (gueltiger Parse), 'test' (Erwartungstroffer) und 'audit' (unknown-escape, doppelter Backslash, Newline-Ambiguitaet, leeres Muster)."
+    confidence: high
+    basis: local_observation
+    evidence: [source-wp15-systemfix]
+    locators:
+      - evidence: source-wp15-systemfix
+        locator: "tools/regex-check.py:1"
+  - text: "Der Selftest 'selftest' muss SELFTEST: ALL PASS (7/7) liefern; ein Verstoß ist ein Testfehler, keine Stilfrage."
+    confidence: high
+    basis: local_observation
+    evidence: [source-wp15-systemfix]
+    locators:
+      - evidence: source-wp15-systemfix
+        locator: "tools/regex-check.py:1"

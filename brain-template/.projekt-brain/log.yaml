@@ -1,0 +1,9 @@
+---
+version: 1
+events:
+  - id: evt_0001
+    timestamp: "2026-12-10T00:00:00Z"
+    action: ingest
+    actor: "mcode-agent"
+    knowledge_refs: [knowledge-regex-verification, knowledge-test-acceptance-artifact, knowledge-media-mcp-routing]
+    source_refs: [source-wp15-systemfix]

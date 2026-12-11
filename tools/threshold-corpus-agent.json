@@ -1,0 +1,23 @@
+{
+  "_note": "Read-only agent-router calibration corpus for threshold-calibration.py --agent. alias_domain=true marks tasks that MUST stay local (covered by an alias rule or an exact agent name) at threshold 0.85; alias_domain=false are genuine long-tail gaps or acceptable regressions. Catalog snapshot: 8 agents (5 custom: brain-maintainer, circuit-designer, print-checker, qa-verifier, research-scout; 3 builtin: worker, explore, verifier). Labels verified against the live catalog; notes record the actual top pick.",
+  "tasks": [
+    { "task": "Kicad: Schaltung fuer das LED-Board entwerfen, PCB-Layout und Gerber exportieren", "alias_domain": true, "note": "circuit alias -> circuit-designer" },
+    { "task": "Netlist und DRC-Check der Schaltung ausfuehren", "alias_domain": true, "note": "circuit alias -> circuit-designer" },
+    { "task": "G-Code auf Overhangs pruefen, FDM-Drucktauglichkeit", "alias_domain": true, "note": "druck alias -> print-checker" },
+    { "task": "DFAM-Check und Mesh-Analyse des 3D-Drucks", "alias_domain": true, "note": "druck alias -> print-checker" },
+    { "task": "Projekt-Brain pflegen: Praferenzen ingested", "alias_domain": true, "note": "brain alias -> brain-maintainer" },
+    { "task": "Brain-Preflight ausfuehren und Log-Eintrag", "alias_domain": true, "note": "brain alias -> brain-maintainer" },
+    { "task": "Recherchiere aktuelle Marktpreise und pruefe die Quelle", "alias_domain": true, "note": "recherche alias -> research-scout" },
+    { "task": "News-Suche: letzte Quartalszahlen eines Konzerns, Quelle angeben", "alias_domain": true, "note": "recherche alias -> research-scout" },
+    { "task": "Audit und Abnahme: Review der Artefakte mit Evidenz", "alias_domain": true, "note": "qa alias -> qa-verifier" },
+    { "task": "Abnahme-Check der Testsuite mit Nachweis", "alias_domain": true, "note": "qa alias -> qa-verifier" },
+    { "task": "Implementiere die Funktion im Code und behebe den Bug", "alias_domain": true, "note": "worker alias -> worker" },
+    { "task": "Refactor: Modul in Einheiten zerlegen", "alias_domain": true, "note": "worker alias -> worker" },
+    { "task": "Lass den Agenten brain-maintainer das Projekt-Brain pruefen", "alias_domain": true, "note": "exakter Name -> brain-maintainer (0.99)" },
+    { "task": "task(agent_name=circuit-designer) fuer die Platine", "alias_domain": true, "note": "exakter Name -> circuit-designer (0.99)" },
+    { "task": "Familien-Urlaubsbudget 2027 planen", "alias_domain": false, "note": "echte Luecke -> Internet" },
+    { "task": "SAP-Workflow fuer Genehmigungen aufbauen", "alias_domain": false, "note": "long-tail: kein lokaler SAP-Agent -> Internet" },
+    { "task": "Maler-Firmen fuer die Wohnungsrenovierung vergleichen", "alias_domain": false, "note": "echte Luecke -> Internet" },
+    { "task": "Wasserrohrbruch: Handwerker-Termin in der Stadt finden", "alias_domain": false, "note": "echte Luecke -> Internet" }
+  ]
+}

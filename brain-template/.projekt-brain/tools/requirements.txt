@@ -1,0 +1,2 @@
+qdrant-client>=1.13,<2
+PyYAML>=6,<7
