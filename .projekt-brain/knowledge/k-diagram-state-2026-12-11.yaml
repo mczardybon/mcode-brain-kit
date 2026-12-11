@@ -1,0 +1,56 @@
+---
+id: k-diagram-state-2026-12-11
+type: derived
+title: "Stand der Archify-Diagramme nach Aussen-Review (11.12.2026)"
+summary: >
+  Alle 7 vom Aussen-Review genannten Inkonsistenzen wurden bestaetigt und in den
+  8 Diagrammen korrigiert und neu finalisiert (Archify-Gates validate/deliver/check/
+  browser-check = pass). Der gemessene Brain-Overhead liegt bei ca. 14-29 % der
+  illustrativen 5.000-ms-Referenzlaufzeit - deutlich unter den illustrativ
+  angesetzten 38 %. Offen: brain-lock.py haengt Recovery-Log-Events nach dem
+  top-level-Skalar statt in die Liste 'events:' an.
+status: active
+updated_at: "2026-12-11T22:55:00+01:00"
+sources: [src-diagram-review-2026-12-11]
+related: []
+tags: [diagrams, archify, consistency, measurement, routers, hooks, tests]
+privacy: private
+claims:
+  - text: "Alle 7 Review-Inkonsistenzen sind bestaetigt und in 8 Diagrammen korrigiert und neu finalisiert (Archify-Gates: validate/deliver/check/browser-check = pass)."
+    confidence: high
+    evidence: [src-diagram-review-2026-12-11]
+    locators:
+      - evidence: src-diagram-review-2026-12-11
+        locator: "sources/records/src-diagram-review-2026-12-11.yaml:17"
+      - evidence: src-diagram-review-2026-12-11
+        locator: "sources/records/src-diagram-review-2026-12-11.yaml:45"
+  - text: "Die Test-Suite umfasst 105 Tests (104 passed + 1 skipped: T18-Timing bei fehlendem optionalem Benchmark-Runner), nicht '111'."
+    confidence: high
+    evidence: [src-diagram-review-2026-12-11]
+    locators:
+      - evidence: src-diagram-review-2026-12-11
+        locator: "sources/records/src-diagram-review-2026-12-11.yaml:18"
+  - text: "Es existieren 7 Router-Module (model, agent, mcp, skill, project, plugin, capability) in ~/.minimax/tools/; das Klassendiagramm zeigt alle 7."
+    confidence: high
+    evidence: [src-diagram-review-2026-12-11]
+    locators:
+      - evidence: src-diagram-review-2026-12-11
+        locator: "sources/records/src-diagram-review-2026-12-11.yaml:28"
+  - text: "Die Hooks-Registry fuhrt vier Hooks (brain-gate, router-hook, attribution-hook, stop-guard) in ~/.minimax/hooks.json; die Diagramme zeigen alle vier."
+    confidence: high
+    evidence: [src-diagram-review-2026-12-11]
+    locators:
+      - evidence: src-diagram-review-2026-12-11
+        locator: "sources/records/src-diagram-review-2026-12-11.yaml:26"
+  - text: "Gemessener Brain-Overhead: brain-tools ~1.210 ms (Preflight 212, Search 106, Lock 33, Validator 859), Hooks (UserPromptSubmit) ~440 ms; ca. 14-29 % der illustrativen 5.000 ms - unter den illustrativ angesetzten 38 %."
+    confidence: high
+    evidence: [src-diagram-review-2026-12-11]
+    locators:
+      - evidence: src-diagram-review-2026-12-11
+        locator: "sources/records/src-diagram-review-2026-12-11.yaml:33"
+  - text: "Offene Folgearbeit: brain-lock.py haengt Recovery-Log-Events nach dem top-level-Skalar an (falsche Indentation), statt in die Liste 'events:'; ein Stray-Lock wurde am 11.12.2026 ueber den dokumentierten Recovery-Pfad aufgelost und protokolliert."
+    confidence: high
+    evidence: [src-diagram-review-2026-12-11]
+    locators:
+      - evidence: src-diagram-review-2026-12-11
+        locator: "sources/records/src-diagram-review-2026-12-11.yaml:55"

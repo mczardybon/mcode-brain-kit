@@ -23,7 +23,7 @@
     { "id": "ps", "lane": "setup", "col": 1, "type": "backend", "label": "Install Script", "sublabel": "ps1 / sh" },
     { "id": "verify", "lane": "setup", "col": 2, "type": "backend", "label": "Verify", "sublabel": "pyyaml + node" },
 
-    { "id": "preflight", "lane": "runtime", "col": 3, "type": "backend", "label": "Preflight", "sublabel": "vor jeder Antwort" },
+    { "id": "preflight", "lane": "runtime", "col": 3, "type": "backend", "label": "Preflight", "sublabel": "SessionStart (deep)" },
     { "id": "routers", "lane": "runtime", "col": 4, "type": "backend", "label": "7 Routers", "sublabel": "Empfehlung" },
     { "id": "tools", "lane": "runtime", "col": 5, "type": "messagebus", "label": "Tool-Calls", "sublabel": "read / write / exec" },
 
@@ -41,14 +41,14 @@
     { "id": "preflight-fail", "from": "preflight", "to": "blocked", "label": "FAIL", "variant": "security", "role": "error" },
     { "id": "e5", "from": "routers", "to": "lock", "label": "empfohlen" },
     { "id": "e5b", "from": "routers", "to": "tools", "label": "Tool-Call" },
-    { "id": "e6", "from": "tools", "to": "lock", "label": "schreibt Record" },
-    { "id": "e7", "from": "lock", "to": "validate", "label": "Release" },
-    { "id": "val-fail", "from": "validate", "to": "lock", "label": "re-Work", "variant": "security", "role": "error" },
-    { "id": "e8", "from": "validate", "to": "git", "label": "FULL PASS" }
+    { "id": "e6", "from": "tools", "to": "lock", "label": "write" },
+    { "id": "e7", "from": "lock", "to": "validate", "label": "validate (im Lock)" },
+    { "id": "val-fail", "from": "validate", "to": "lock", "label": "FAIL: re-Work", "variant": "security", "role": "error" },
+    { "id": "e8", "from": "validate", "to": "git", "label": "PASS: release + commit" }
   ],
   "cards": [
     { "dot": "cyan", "title": "Installation", "items": ["ZIP oder GitHub-Clone", "install.ps1 / install.sh kopiert Template + Tools", "verify-install.py prüft PyYAML + Node"] },
-    { "dot": "emerald", "title": "Runtime", "items": ["Preflight vor jeder projektrelevanten Antwort", "7 Routers empfehlen pro Nachricht", "Schreiben nur über Lock-Protokoll"] },
+    { "dot": "emerald", "title": "Runtime", "items": ["Preflight bei SessionStart (deep), Brain-Gate pro Prompt", "7 Routers empfehlen pro Nachricht", "Schreiben nur über Lock-Protokoll (Validierung im Lock)"] },
     { "dot": "rose", "title": "Distribution", "items": ["Validator muss FULL PASS liefern", "Commit + Push .projekt-brain/ nach GitHub"] }
   ]
 }

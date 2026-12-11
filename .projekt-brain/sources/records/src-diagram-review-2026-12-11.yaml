@@ -1,0 +1,59 @@
+---
+id: src-diagram-review-2026-12-11
+type: evidence
+title: "Aussen-Review der Archify-Diagramme: 7 Inkonsistenzen + gemessene Brain-Tool-Laufzeiten"
+uri: "file:mcode-test-brain/diagrams/"
+status: processed
+captured_at: "2026-12-11T22:55:00+01:00"
+published_at: null
+privacy: private
+tags: [review, evidence, timing, routers, hooks, tests, diagrams]
+capture:
+  kind: external_review
+  snapshot_path: null
+  completeness: full
+  notes: "Aussen-Review (andere KI) der 8 Archify-Diagramme mit 7 genannten Widerspruechen; alle 7 gegen die Realitaet verifiziert (Test-Suite, Router-Module, Hooks-Registry, Messungen) und in den Diagrammen korrigiert. Abgeleitetes Wissen: knowledge/k-diagram-state-2026-12-11.yaml."
+
+review_findings:
+  - claim: "Testzahl: Diagramm '111 Tests' neben '104 passed, 0 failed'"
+    verdict: "Bestaetigt - korrigiert: Test-Suite hat 105 Tests (104 passed + 1 skipped: T18-Timing bei fehlendem optionalen Benchmark-Runner). Evidenz: Test-Report 2026-12-02 '104 passed + 1 skipped'."
+  - claim: "Fehlerpfad: Lifecycle 'Rejected' terminal vs Workflow 're-Work'"
+    verdict: "Bestaetigt - korrigiert: Lifecycle-Zustand 'Rejected' (terminal) zu 'Hold (FAIL)' umbenannt; FAIL = Re-Work-Loop (Ruecksprunge in 'Locked', Lock wird behalten), abgeleitet aus der Write-Sequence (Lock -> Write -> Validate -> Release nur nach PASS)."
+  - claim: "Lock wird vor der Validierung freigegeben (Sequenz + Workflow)"
+    verdict: "Bestaetigt - korrigiert: Sequence zeigt Validate(locked) -> FULL PASS -> Lock.release() -> git commit; die Kante 'PASS -> Release + commit + push' des Workflows ist der einzige Release-Punkt. Das Race-Fenster (Release vor Validierung) ist beseitigt."
+  - claim: "Preflight-Zeitpunkt: 'vor jeder Antwort' vs SessionStart vs UserPromptSubmit"
+    verdict: "Bestaetigt - geklaert: Zweigleisig, wie in der globalen Hooks-Registry (~/.minimax/hooks.json): SessionStart = Deep-Preflight, UserPromptSubmit = Prompt-Preflight vor jeder Antwort. Diagramme zeigen jetzt: 'SessionStart (deep) + Gate pro Prompt'."
+  - claim: "Hooks: 3 vs 4 (Timeline/Waterfall nennen 'attribution')"
+    verdict: "Bestaetigt - korrigiert: Die Hooks-Registry fuhrt vier Hooks: brain-gate, router-hook, attribution-hook, stop-guard. Architektur- und Tree-Diagramm tragen jetzt alle vier."
+  - claim: "Klassendiagramm zeigt 3 von 7 Routern; CapabilityRouter aggregiert nur 2 von 5 Dimensionen; Legende 'Composition' vs Kante 'aggregiert'"
+    verdict: "Bestaetigt - korrigiert: Alle 7 Router-Module (model, agent, mcp, skill, project, plugin, capability) sind jetzt als eigene Klassen sichtbar. Evidenz: 7 Module unter ~/.minimax/tools/. Legende auf 'Aggregation (alle 5 Dimensionen)' korrigiert; der CapabilityRouter aggregiert Model- und Skill-Router direkt und darueber die vier MCP-Sets (MCP/Skill/Plugin/Agent) - Legende und Kanten sind jetzt konsistent."
+  - claim: "Timeline nennt 14 Komponenten, die Architektur 13"
+    verdict: "Bestaetigt - korrigiert: Das Timeline-Diagramm zeigt jetzt explizit '13 Komponenten, 13 Verbindungen'."
+
+measured_timings_ms:
+  brain_preflight_deep: 212
+  brain_search: 106
+  brain_lock_mkdir: 33
+  brain_validate_full: 859
+  hooks_userpromptsubmit_total: 440
+  hooks_total_all_events: 587
+  router_skill: 110
+  router_model: 127
+  router_capability: 64
+  note: "Gemessen 2026-12-11 (Windows, First-Run-Kopie): Summe brain-tools ~1.210 ms; Hooks (UserPromptSubmit) ~440 ms. Gemessener Brain-Overhead ca. 14-29 % der illustrativen Gesamtlaufzeit von 5.000 ms (Reasoning 40 % und Tool-Execution 25 % bleiben per Definition illustrativ)."
+
+diagrams_corrected:
+  - "diagrams/architecture.html: 48->38 Module, 4 Hooks, 105 Tests, Preflight-Triple, Kante 'PASS -> Release + commit + push'"
+  - "diagrams/tree.html: 38 Module, 4 Hooks"
+  - "diagrams/timeline.html: 13 Komponenten, 13 Verbindungen"
+  - "diagrams/waterfall.html: gemessene Werte, evidence: measured"
+  - "diagrams/sequence.html: Release nach der Validierung"
+  - "diagrams/workflow.html: Preflight-Triple, Validierung im Lock, FAIL re-Work"
+  - "diagrams/lifecycle.html: Hold (FAIL) statt Rejected"
+  - "diagrams/class.html: alle 7 Router, Legende/Kanten konsistent"
+
+follow_up_findings:
+  - claim: "brain-lock.py haengt Recovery-Log-Events nach dem top-level-Skalar an (falsche Indentation), statt in die Liste 'events:' - ein Recovery-Run bricht log.yaml (Validator: log: events list missing)."
+    verdict: "Bestaetigt im Recovery-Run vom 11.12.2026: das Stray-Lock-Ereignis wurde korrekt in 'events:' nachgetragen; der brain-lock.py-Bug im Template/Distribution/Workspace bleibt offen (Folgearbeit, T16)."
+  - claim: "Stray .write-lock (leeres Verzeichnis ohne owner.yaml) existierte unter .projekt-brain/ und blockierte Validator + Gate."
+    verdict: "Aufgelost ueber den dokumentierten Recovery-Pfad (brain-lock.py --force --confirm '(unknown)'), protokolliert; das Lock-Verzeichnis wurde danach geloescht."

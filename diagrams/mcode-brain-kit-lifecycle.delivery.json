@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "696599a6-70fc-43f3-abfb-d6e8929b47cd",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\lifecycle.json",
+  "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-lifecycle.html",
+  "specification": {
+    "sha256": "d159bff0a5fb1f60b3da4590e4ba45de0bf49c43b1e14f8ca4c6a5d0ddfb58e6",
+    "bytes": 2315
+  },
+  "artifact": {
+    "sha256": "5a82e605c260314f41bf89e2613bf16a54ee81dcae1d2b065bbfaa15ea10fe09",
+    "bytes": 940488
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2fd7e757-7256-465b-9268-ebac13f03bba",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\sequence.json",
+  "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-sequence-v2.html",
+  "specification": {
+    "sha256": "3af75f290b89a64ec2a504dbd8dff4fed137bbd2dfa98ed127d4a9e642b02058",
+    "bytes": 3822
+  },
+  "artifact": {
+    "sha256": "6ef63b2c9d9be23532a6739dab59b5911d80fd70ebd14c47c6f932cd76008bff",
+    "bytes": 942445
+  }
+}

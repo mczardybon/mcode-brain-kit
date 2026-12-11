@@ -12,8 +12,8 @@
     { "id": "agent", "type": "external", "label": "MCode Agent", "sublabel": "Session-Modell + Hooks" },
 
     { "id": "template", "type": "backend", "label": "brain-template/", "sublabel": "~/.minimax/ · Single Source of Truth" },
-    { "id": "tools", "type": "backend", "label": "Tools", "sublabel": "~/.minimax/tools/ · 48 Module" },
-    { "id": "hooks", "type": "security", "label": "Hooks", "sublabel": "brain-gate · router-hook · stop-guard" },
+    { "id": "tools", "type": "backend", "label": "Tools", "sublabel": "~/.minimax/tools/ · 38 Module" },
+    { "id": "hooks", "type": "security", "label": "Hooks", "sublabel": "brain-gate · attribution · router · stop-guard" },
 
     { "id": "install", "type": "backend", "label": "Install Scripts", "sublabel": "install.ps1 / install.sh", "tag": "einmalig" },
 
@@ -24,7 +24,7 @@
     { "id": "validator", "type": "backend", "label": "Validator", "sublabel": "brain-validate.py" },
 
     { "id": "routers", "type": "backend", "label": "7 Routers", "sublabel": "model · agent · mcp · skill · project · plugin · capability" },
-    { "id": "tests", "type": "backend", "label": "Test Suite", "sublabel": "111 Tests · 8 Module · E2E" },
+    { "id": "tests", "type": "backend", "label": "Test Suite", "sublabel": "105 Tests · 8 Module · E2E" },
     { "id": "dist", "type": "cloud", "label": "Distribution", "sublabel": "mcode-brain-kit.zip · GitHub" }
   ],
   "boundaries": [
@@ -37,7 +37,7 @@
     { "id": "template-to-install", "from": "template", "to": "install", "label": "Quelle" },
     { "id": "tools-to-install", "from": "tools", "to": "install", "label": "Quelle" },
     { "id": "install-to-brain", "from": "install", "to": "brain", "label": "kopiert .projekt-brain/", "variant": "emphasis" },
-    { "id": "agent-to-preflight", "from": "agent", "to": "preflight", "label": "vor jeder Antwort" },
+    { "id": "agent-to-preflight", "from": "agent", "to": "preflight", "label": "SessionStart (deep) + Gate pro Prompt" },
     { "id": "preflight-to-brain", "from": "preflight", "to": "brain", "label": "prüft Integrität" },
     { "id": "agent-to-routers", "from": "agent", "to": "routers", "label": "empfehlung", "variant": "dashed" },
     { "id": "lock-to-brain", "from": "lock", "to": "brain", "label": "schreibt Records" },
@@ -49,7 +49,7 @@
   "cards": [
     { "dot": "cyan", "title": "Globale Ebene", "items": ["Template + Tools leben in ~/.minimax/", "Hooks werden in hooks.json registriert", "Einmal installiert, alle Projekte"] },
     { "dot": "emerald", "title": "Projekt-Brain", "items": [".projekt-brain/ im Projektroot", "Git-getrackt, pro Projekt genau 1x", "Schreiben nur über Lock-Protokoll"] },
-    { "dot": "rose", "title": "Interaktion", "items": ["Preflight vor jeder projektrelevanten Antwort", "7 Routers empfehlen pro Nachricht", "Validator prüft FULL PASS (0 Errors)"] },
-    { "dot": "amber", "title": "Distribution", "items": ["mcode-brain-kit.zip (148 Dateien, 374 KB)", "GitHub: mczardybon/mcode-brain-kit", "111 Tests: 104 passed, 0 failed"] }
+    { "dot": "rose", "title": "Interaktion", "items": ["Preflight bei SessionStart (deep), Brain-Gate pro Prompt", "7 Routers empfehlen pro Nachricht", "Validator prüft FULL PASS (0 Errors)"] },
+    { "dot": "amber", "title": "Distribution", "items": ["mcode-brain-kit.zip (148 Dateien, 374 KB)", "GitHub: mczardybon/mcode-brain-kit", "105 Tests: 104 passed, 1 skipped"] }
   ]
 }

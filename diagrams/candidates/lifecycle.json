@@ -10,10 +10,10 @@
   "states": [
     { "id": "draft", "type": "start", "label": "Draft", "sublabel": "Record-Def", "step": "01" },
     { "id": "locked", "type": "active", "label": "Locked", "sublabel": "exklusiv", "step": "02" },
-    { "id": "written", "type": "active", "label": "Written", "sublabel": "atomar", "step": "03" },
-    { "id": "validated", "type": "decision", "label": "Validated", "sublabel": "FULL PASS?", "step": "04" },
-    { "id": "shipped", "type": "success", "label": "Shipped", "sublabel": "commit + push", "step": "05" },
-    { "id": "rejected", "type": "failure", "label": "Rejected", "sublabel": "Validator FAIL", "tag": "terminal" },
+    { "id": "written", "type": "active", "label": "Written", "sublabel": "atomar (records+index+log)", "step": "03" },
+    { "id": "validated", "type": "decision", "label": "Validated", "sublabel": "FULL PASS? (im Lock)", "step": "04" },
+    { "id": "shipped", "type": "success", "label": "Shipped", "sublabel": "release + commit + push", "step": "05" },
+    { "id": "hold", "type": "failure", "label": "Hold (FAIL)", "sublabel": "Lock behalten + Report", "tag": "re-Work" },
     { "id": "conflict", "type": "waiting", "label": "Lock Conflict", "sublabel": "fremde Lock" },
     { "id": "archived", "type": "neutral", "label": "Archived", "sublabel": "historisch" }
   ],
@@ -21,15 +21,16 @@
     { "id": "t1", "from": "draft", "to": "locked", "label": "lock" },
     { "id": "t2", "from": "locked", "to": "written", "label": "write" },
     { "id": "t3", "from": "written", "to": "validated", "label": "validate" },
-    { "id": "t4", "from": "validated", "to": "shipped", "label": "git push" },
-    { "id": "t5", "from": "validated", "to": "rejected", "label": "FAIL" },
-    { "id": "t6", "from": "draft", "to": "conflict", "label": "belegt" },
-    { "id": "t7", "from": "conflict", "to": "locked", "label": "frei" },
-    { "id": "t8", "from": "shipped", "to": "archived", "label": "archive" }
+    { "id": "t4", "from": "validated", "to": "shipped", "label": "release + push" },
+    { "id": "t5", "from": "validated", "to": "hold", "label": "FAIL" },
+    { "id": "t6", "from": "hold", "to": "written", "label": "fix + re-validate (im Lock)" },
+    { "id": "t7", "from": "draft", "to": "conflict", "label": "belegt" },
+    { "id": "t8", "from": "conflict", "to": "locked", "label": "frei" },
+    { "id": "t9", "from": "shipped", "to": "archived", "label": "archive" }
   ],
   "cards": [
-    { "dot": "cyan", "title": "Hauptpfad", "items": ["Draft → Lock → Write → Validate → Ship", "Jeder Schritt ein Gate"] },
-    { "dot": "rose", "title": "Fehlerpfade", "items": ["Validator FAIL → verworfen", "Lock-Conflict → warten"] },
+    { "dot": "cyan", "title": "Hauptpfad", "items": ["Draft → Lock → Write → Validate → Ship", "Validierung läuft im Lock, Release danach"] },
+    { "dot": "rose", "title": "Fehlerpfade", "items": ["Validator FAIL → Lock behalten + Report (Re-Work)", "Lock-Conflict → warten, nie selbst löschen"] },
     { "dot": "emerald", "title": "Terminal", "items": ["Shipped = synchron", "Archived = historisch"] }
   ]
 }

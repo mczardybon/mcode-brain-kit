@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "timeline",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\timeline.json",
+    "sha256": "b25883f1e29d17bab655502d264548dd1ea0533a64ee65ad96359e8b378ba177",
+    "bytes": 2739
+  },
+  "artifact": {
+    "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-timeline.html",
+    "sha256": "b5075a1618319b7fe4bdc0cecca7004d44dea2b4cf7d49f7e67d64385ff676ad",
+    "bytes": 946621
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-timeline.finalize.json",
+    "summaryReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-timeline.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-timeline.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-11T11:30:55.392Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3408,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

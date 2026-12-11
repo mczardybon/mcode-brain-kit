@@ -6366,35 +6366,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </g>
         </g>
 
-        <g data-edge-from="agent" data-edge-to="brain" data-edge-label="Lock + Write" data-edge-key="11" data-edge-id="m12">
+        <g data-edge-from="agent" data-edge-to="brain" data-edge-label="Lock (acquire) + Write Records" data-edge-key="11" data-edge-id="m12">
           <path data-composition-edge-from="agent" data-composition-edge-to="brain" data-composition-edge-id="m12" data-composition-points="265.5,520;817.5,520" d="M 265.5 520 L 817.5 520" class="a-security" data-animate="edge" style="--step:11" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
         <g data-detail="context">
-          <rect x="495.9" y="500" width="91.19999999999999" height="18" rx="3" class="c-mask"/>
-          <text x="541.5" y="510" class="t-edge-security" font-size="11" text-anchor="middle">Lock + Write</text>
+          <rect x="436.5" y="500" width="210" height="18" rx="3" class="c-mask"/>
+          <text x="541.5" y="510" class="t-edge-security" font-size="11" text-anchor="middle">Lock (acquire) + Write Records</text>
         </g>
         </g>
 
-        <g data-edge-from="brain" data-edge-to="agent" data-edge-label="Release" data-edge-key="12" data-edge-id="m13">
-          <path data-composition-edge-from="brain" data-composition-edge-to="agent" data-composition-edge-id="m13" data-composition-points="817.5,550;265.5,550" d="M 817.5 550 L 265.5 550" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
+        <g data-edge-from="agent" data-edge-to="brain" data-edge-label="Validate (locked)" data-edge-key="12" data-edge-id="m13">
+          <path data-composition-edge-from="agent" data-composition-edge-to="brain" data-composition-edge-id="m13" data-composition-points="265.5,550;817.5,550" d="M 265.5 550 L 817.5 550" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
         <g data-detail="context">
-          <rect x="512.4" y="530" width="58.199999999999996" height="18" rx="3" class="c-mask"/>
-          <text x="541.5" y="540" class="t-muted" font-size="11" text-anchor="middle">Release</text>
+          <rect x="479.4" y="530" width="124.19999999999999" height="18" rx="3" class="c-mask"/>
+          <text x="541.5" y="540" class="t-muted" font-size="11" text-anchor="middle">Validate (locked)</text>
         </g>
         </g>
 
-        <g data-edge-from="agent" data-edge-to="brain" data-edge-label="Validate" data-edge-key="13" data-edge-id="m14">
-          <path data-composition-edge-from="agent" data-composition-edge-to="brain" data-composition-edge-id="m14" data-composition-points="265.5,580;817.5,580" d="M 265.5 580 L 817.5 580" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <g data-edge-from="brain" data-edge-to="agent" data-edge-label="FULL PASS" data-edge-key="13" data-edge-id="m14">
+          <path data-composition-edge-from="brain" data-composition-edge-to="agent" data-composition-edge-id="m14" data-composition-points="817.5,580;265.5,580" d="M 817.5 580 L 265.5 580" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
         <g data-detail="context">
-          <rect x="509.1" y="560" width="64.8" height="18" rx="3" class="c-mask"/>
-          <text x="541.5" y="570" class="t-muted" font-size="11" text-anchor="middle">Validate</text>
+          <rect x="505.8" y="560" width="71.4" height="18" rx="3" class="c-mask"/>
+          <text x="541.5" y="570" class="t-muted" font-size="11" text-anchor="middle">FULL PASS</text>
         </g>
         </g>
 
-        <g data-edge-from="brain" data-edge-to="agent" data-edge-label="FULL PASS" data-edge-key="14" data-edge-id="m15">
-          <path data-composition-edge-from="brain" data-composition-edge-to="agent" data-composition-edge-id="m15" data-composition-points="817.5,610;265.5,610" d="M 817.5 610 L 265.5 610" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
+        <g data-edge-from="agent" data-edge-to="brain" data-edge-label="Release + git commit + push" data-edge-key="14" data-edge-id="m15">
+          <path data-composition-edge-from="agent" data-composition-edge-to="brain" data-composition-edge-id="m15" data-composition-points="265.5,610;817.5,610" d="M 265.5 610 L 817.5 610" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
         <g data-detail="context">
-          <rect x="505.8" y="590" width="71.4" height="18" rx="3" class="c-mask"/>
-          <text x="541.5" y="600" class="t-muted" font-size="11" text-anchor="middle">FULL PASS</text>
+          <rect x="446.4" y="590" width="190.2" height="18" rx="3" class="c-mask"/>
+          <text x="541.5" y="600" class="t-muted" font-size="11" text-anchor="middle">Release + git commit + push</text>
         </g>
         </g>
 
@@ -6748,7 +6748,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <ul>
           <li>Schreiben nur über Lock</li>
-          <li>Validator muss FULL PASS liefern</li>
+          <li>Validierung läuft im Lock, Release + Commit danach</li>
         </ul>
       </div>
 

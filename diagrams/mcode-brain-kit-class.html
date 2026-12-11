@@ -6211,7 +6211,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="pulse-dot"></div>
         <h1>MCode Brain Kit — Python-Tools</h1>
       </div>
-      <p class="subtitle">Kern-Klassen der Brain- und Router-Tools</p>
+      <p class="subtitle">Kern-Klassen: 4 Brain-Tools + alle 7 Routers (CapabilityRouter aggregiert 5 Dimensionen)</p>
     </div>
 
 
@@ -6221,9 +6221,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
-      <svg viewBox="0 0 1163 638" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-class-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5">
+      <svg viewBox="0 0 1150 786" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-class-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5">
         <title id="archify-diagram-title">MCode Brain Kit — Python-Tools</title>
-        <desc id="archify-diagram-description">Kern-Klassen der Brain- und Router-Tools</desc>
+        <desc id="archify-diagram-description">Kern-Klassen: 4 Brain-Tools + alle 7 Routers (CapabilityRouter aggregiert 5 Dimensionen)</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -6245,11 +6245,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <marker id="cl-open" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse" class="cl-marker" stroke-width="1.5" stroke-linejoin="round">
             <path d="M 1 1 L 11 6 L 1 11" fill="none"/>
           </marker>
-          <marker id="cl-triangle" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto" markerUnits="userSpaceOnUse" class="cl-marker" stroke-width="1.5" stroke-linejoin="round">
-            <path d="M 1 1.5 L 15 8 L 1 14.5 Z" class="cl-marker-hollow"/>
-          </marker>
-          <marker id="cl-diamond-filled" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse" class="cl-marker" stroke-width="1.5" stroke-linejoin="round">
-            <path d="M 1 6 L 10 1 L 19 6 L 10 11 Z" class="cl-marker-filled"/>
+          <marker id="cl-diamond-hollow" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse" class="cl-marker" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M 1 6 L 10 1 L 19 6 L 10 11 Z" class="cl-marker-hollow"/>
           </marker>
         </defs>
         <style>
@@ -6296,19 +6293,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Relationships (before types for correct z-order) -->
-        <path data-edge-from="model_router" data-edge-to="router_base" data-edge-label="implementiert" data-edge-key="0" data-edge-id="r1" data-class-relationship="realization" data-composition-points="303.5,524;385,524;385,330;466.5,330" d="M 303.5 524 L 377 524 Q 385 524 385 516 L 385 338 Q 385 330 393 330 L 466.5 330" class="a-default cl-relationship cl-dashed" data-animate="edge" style="--step:0" stroke-width="1.5" marker-end="url(#cl-triangle)"/>
-        <path data-edge-from="skill_router" data-edge-to="router_base" data-edge-label="implementiert" data-edge-key="1" data-edge-id="r2" data-class-relationship="realization" data-composition-points="607.5,496;607.5,377" d="M 607.5 496 L 607.5 377" class="a-default cl-relationship cl-dashed" data-animate="edge" style="--step:1" stroke-width="1.5" marker-end="url(#cl-triangle)"/>
-        <path data-edge-from="cap_router" data-edge-to="router_base" data-edge-label="implementiert" data-edge-key="2" data-edge-id="r3" data-class-relationship="realization" data-composition-points="1011,496;1011,330;748.5,330" d="M 1011 496 L 1011 338 Q 1011 330 1003 330 L 748.5 330" class="a-default cl-relationship cl-dashed" data-animate="edge" style="--step:2" stroke-width="1.5" marker-end="url(#cl-triangle)"/>
-        <path data-edge-from="preflight" data-edge-to="lock" data-edge-label="prüft Lock-State" data-edge-key="3" data-edge-id="r4" data-class-relationship="dependency" data-composition-points="306.5,102;460,102" d="M 306.5 102 L 460 102" class="a-default cl-relationship cl-dashed" data-animate="edge" style="--step:3" stroke-width="1.5" marker-end="url(#cl-open)"/>
-        <path data-edge-from="validator" data-edge-to="search" data-edge-label="nutzt Index" data-edge-key="4" data-edge-id="r5" data-class-relationship="dependency" data-composition-points="1011,164;1011,264;332,264" d="M 1011 164 L 1011 256 Q 1011 264 1003 264 L 332 264" class="a-default cl-relationship cl-dashed" data-animate="edge" style="--step:4" stroke-width="1.5" marker-end="url(#cl-open)"/>
-        <path data-edge-from="cap_router" data-edge-to="model_router" data-edge-label="aggregiert" data-edge-key="5" data-edge-id="r6" data-class-relationship="composition" data-composition-points="912.5,580;912.5,600;287.5,600;287.5,580" d="M 912.5 580 L 912.5 592 Q 912.5 600 904.5 600 L 295.5 600 Q 287.5 600 287.5 592 L 287.5 580" class="a-default cl-relationship" data-animate="edge" style="--step:5" stroke-width="1.5" marker-start="url(#cl-diamond-filled)"/>
-        <path data-edge-from="cap_router" data-edge-to="skill_router" data-edge-label="aggregiert" data-edge-key="6" data-edge-id="r7" data-class-relationship="composition" data-composition-points="896.5,551;729,551" d="M 896.5 551 L 729 551" class="a-default cl-relationship" data-animate="edge" style="--step:6" stroke-width="1.5" marker-start="url(#cl-diamond-filled)"/>
+        <path data-edge-from="cap_router" data-edge-to="model_router" data-edge-label="aggregiert" data-edge-key="0" data-edge-id="r8" data-class-relationship="aggregation" data-composition-points="607.5,476;607.5,352" d="M 607.5 476 L 607.5 352" class="a-default cl-relationship" data-animate="edge" style="--step:0" stroke-width="1.5" marker-start="url(#cl-diamond-hollow)"/>
+        <path data-edge-from="cap_router" data-edge-to="skill_router" data-edge-label="aggregiert" data-edge-key="1" data-edge-id="r9" data-class-relationship="aggregation" data-composition-points="722,505;802.5,505;802.5,310;883,310" d="M 722 505 L 794.5 505 Q 802.5 505 802.5 497 L 802.5 318 Q 802.5 310 810.5 310 L 883 310" class="a-default cl-relationship" data-animate="edge" style="--step:1" stroke-width="1.5" marker-start="url(#cl-diamond-hollow)"/>
+        <path data-edge-from="cap_router" data-edge-to="agent_router" data-edge-label="aggregiert" data-edge-key="2" data-edge-id="r10" data-class-relationship="aggregation" data-composition-points="722,531;883,531" d="M 722 531 L 883 531" class="a-default cl-relationship" data-animate="edge" style="--step:2" stroke-width="1.5" marker-start="url(#cl-diamond-hollow)"/>
+        <path data-edge-from="cap_router" data-edge-to="mcp_router" data-edge-label="aggregiert" data-edge-key="3" data-edge-id="r11" data-class-relationship="aggregation" data-composition-points="493,518;296.5,518" d="M 493 518 L 296.5 518" class="a-default cl-relationship" data-animate="edge" style="--step:3" stroke-width="1.5" marker-start="url(#cl-diamond-hollow)"/>
+        <path data-edge-from="cap_router" data-edge-to="plugin_router" data-edge-label="aggregiert" data-edge-key="4" data-edge-id="r12" data-class-relationship="aggregation" data-composition-points="607.5,560;607.5,644" d="M 607.5 560 L 607.5 644" class="a-default cl-relationship" data-animate="edge" style="--step:4" stroke-width="1.5" marker-start="url(#cl-diamond-hollow)"/>
+        <path data-edge-from="preflight" data-edge-to="lock" data-edge-label="prüft Lock-State" data-edge-key="5" data-edge-id="r13" data-class-relationship="dependency" data-composition-points="306.5,92;460,92" d="M 306.5 92 L 460 92" class="a-default cl-relationship cl-dashed" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#cl-open)"/>
+        <path data-edge-from="validator" data-edge-to="search" data-edge-label="nutzt Index" data-edge-key="6" data-edge-id="r14" data-class-relationship="dependency" data-composition-points="906,134;906,244;332,244" d="M 906 134 L 906 236 Q 906 244 898 244 L 332 244" class="a-default cl-relationship cl-dashed" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#cl-open)"/>
 
         <!-- Types -->
-        <g id="node-preflight" data-node-id="preflight" data-node-label="BrainPreflight" tabindex="0" role="button" aria-label="Focus BrainPreflight, Integritäts-Check vor jeder Antwort, Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="Integritäts-Check vor jeder Antwort" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
-          <title>BrainPreflight · Integritäts-Check vor jeder Antwort · Class</title>
-          <rect x="57.5" y="40" width="249" height="124" rx="8" class="c-mask"/>
-          <rect x="57.5" y="40" width="249" height="124" rx="8" class="c-backend cl-type" data-animate="node" style="--step:4" stroke-width="1.2"/>
+        <g id="node-preflight" data-node-id="preflight" data-node-label="BrainPreflight" tabindex="0" role="button" aria-label="Focus BrainPreflight, Integritäts-Check (SessionStart, deep), Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="Integritäts-Check (SessionStart, deep)" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
+          <title>BrainPreflight · Integritäts-Check (SessionStart, deep) · Class</title>
+          <rect x="57.5" y="40" width="249" height="104" rx="8" class="c-mask"/>
+          <rect x="57.5" y="40" width="249" height="104" rx="8" class="c-backend cl-type" data-animate="node" style="--step:6" stroke-width="1.2"/>
           <path class="cl-header c-backend" stroke="none" d="M 65.5 40 H 298.5 A 8 8 0 0 1 306.5 48 V 74 H 57.5 V 48 A 8 8 0 0 1 65.5 40 Z"/>
           <path class="cl-cap" d="M 69.5 41.4 H 294.5" stroke-width="2.6" stroke-linecap="round" fill="none"/>
           <g aria-hidden="true" class="cl-badge">
@@ -6321,15 +6318,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <line x1="57.5" y1="74" x2="306.5" y2="74" class="cl-rule" stroke-width="1"/>
             <rect x="69.5" y="83.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="76.5" y="94" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="89.5" y="94" class="t-primary cl-member" font-size="11">check_template<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">root</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="294.5" y="94" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">bool</text>
             <rect x="61.5" y="100" width="241" height="18" rx="4" class="cl-zebra"/><rect x="69.5" y="103.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="76.5" y="114" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="89.5" y="114" class="t-primary cl-member" font-size="11">check_tools<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">root</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="294.5" y="114" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">bool</text>
-            <rect x="69.5" y="123.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="76.5" y="134" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="89.5" y="134" class="t-primary cl-member" font-size="11">check_hooks<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">root</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="294.5" y="134" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">bool</text>
-            <rect x="61.5" y="140" width="241" height="18" rx="4" class="cl-zebra"/><rect x="69.5" y="143.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="76.5" y="154" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="89.5" y="154" class="t-primary cl-member" font-size="11">emit_token<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="294.5" y="154" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">str</text>
+            <rect x="69.5" y="123.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="76.5" y="134" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="89.5" y="134" class="t-primary cl-member" font-size="11">emit_token<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="294.5" y="134" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">str</text>
           </g>
         </g>
 
         <g id="node-lock" data-node-id="lock" data-node-label="BrainLock" tabindex="0" role="button" aria-label="Focus BrainLock, Exklusiver Schreib-Zugriff, Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="Exklusiver Schreib-Zugriff" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
           <title>BrainLock · Exklusiver Schreib-Zugriff · Class</title>
-          <rect x="460" y="50" width="295" height="104" rx="8" class="c-mask"/>
-          <rect x="460" y="50" width="295" height="104" rx="8" class="c-backend cl-type" data-animate="node" style="--step:3" stroke-width="1.2"/>
+          <rect x="460" y="50" width="295" height="84" rx="8" class="c-mask"/>
+          <rect x="460" y="50" width="295" height="84" rx="8" class="c-backend cl-type" data-animate="node" style="--step:5" stroke-width="1.2"/>
           <path class="cl-header c-backend" stroke="none" d="M 468 50 H 747 A 8 8 0 0 1 755 58 V 84 H 460 V 58 A 8 8 0 0 1 468 50 Z"/>
           <path class="cl-cap" d="M 472 51.4 H 743" stroke-width="2.6" stroke-linecap="round" fill="none"/>
           <g aria-hidden="true" class="cl-badge">
@@ -6342,174 +6338,224 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <line x1="460" y1="84" x2="755" y2="84" class="cl-rule" stroke-width="1"/>
             <rect x="472" y="93.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="479" y="104" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="492" y="104" class="t-primary cl-member" font-size="11">acquire<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">actor</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">,</tspan> <tspan class="cl-param">force</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> bool</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="743" y="104" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">bool</text>
             <rect x="464" y="110" width="287" height="18" rx="4" class="cl-zebra"/><rect x="472" y="113.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="479" y="124" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="492" y="124" class="t-primary cl-member" font-size="11">release<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">actor</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="743" y="124" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">bool</text>
-            <rect x="472" y="133.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="479" y="144" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="492" y="144" class="t-primary cl-member" font-size="11">check_stale<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="743" y="144" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">bool</text>
           </g>
         </g>
 
         <g id="node-validator" data-node-id="validator" data-node-label="BrainValidator" tabindex="0" role="button" aria-label="Focus BrainValidator, FULL-Validierung des Brain-Zustands, Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="FULL-Validierung des Brain-Zustands" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
           <title>BrainValidator · FULL-Validierung des Brain-Zustands · Class</title>
-          <rect x="883" y="40" width="256" height="124" rx="8" class="c-mask"/>
-          <rect x="883" y="40" width="256" height="124" rx="8" class="c-backend cl-type" data-animate="node" style="--step:5" stroke-width="1.2"/>
-          <path class="cl-header c-backend" stroke="none" d="M 891 40 H 1131 A 8 8 0 0 1 1139 48 V 74 H 883 V 48 A 8 8 0 0 1 891 40 Z"/>
-          <path class="cl-cap" d="M 895 41.4 H 1127" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <rect x="890" y="50" width="229" height="84" rx="8" class="c-mask"/>
+          <rect x="890" y="50" width="229" height="84" rx="8" class="c-backend cl-type" data-animate="node" style="--step:7" stroke-width="1.2"/>
+          <path class="cl-header c-backend" stroke="none" d="M 898 50 H 1111 A 8 8 0 0 1 1119 58 V 84 H 890 V 58 A 8 8 0 0 1 898 50 Z"/>
+          <path class="cl-cap" d="M 902 51.4 H 1107" stroke-width="2.6" stroke-linecap="round" fill="none"/>
           <g aria-hidden="true" class="cl-badge">
-            <rect x="895" y="49" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
-            <text x="903" y="60.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
+            <rect x="902" y="59" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
+            <text x="910" y="70.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
           </g>
           
-          <text data-node-label="" x="1011" y="62" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">BrainValidator</text>
+          <text data-node-label="" x="1004.5" y="72" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">BrainValidator</text>
           <g data-detail="context" data-class-compartment="methods">
-            <line x1="883" y1="74" x2="1139" y2="74" class="cl-rule" stroke-width="1"/>
-            <rect x="895" y="83.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="902" y="94" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="915" y="94" class="t-primary cl-member" font-size="11">validate_yaml<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="1127" y="94" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">list[Error]</text>
-            <rect x="887" y="100" width="248" height="18" rx="4" class="cl-zebra"/><rect x="895" y="103.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="902" y="114" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="915" y="114" class="t-primary cl-member" font-size="11">check_index_coverage<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="1127" y="114" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">bool</text>
-            <rect x="895" y="123.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="902" y="134" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="915" y="134" class="t-primary cl-member" font-size="11">check_references<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="1127" y="134" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">list[Orphan]</text>
-            <rect x="887" y="140" width="248" height="18" rx="4" class="cl-zebra"/><rect x="895" y="143.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="902" y="154" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="915" y="154" class="t-primary cl-member" font-size="11">report<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="1127" y="154" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">str</text>
+            <line x1="890" y1="84" x2="1119" y2="84" class="cl-rule" stroke-width="1"/>
+            <rect x="902" y="93.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="909" y="104" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="922" y="104" class="t-primary cl-member" font-size="11">validate_yaml<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="1107" y="104" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">list[Error]</text>
+            <rect x="894" y="110" width="221" height="18" rx="4" class="cl-zebra"/><rect x="902" y="113.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="909" y="124" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="922" y="124" class="t-primary cl-member" font-size="11">report<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="1107" y="124" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">str</text>
           </g>
         </g>
 
         <g id="node-search" data-node-id="search" data-node-label="BrainSearch" tabindex="0" role="button" aria-label="Focus BrainSearch, Index-first + Keyword-Suche, Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="Index-first + Keyword-Suche" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
           <title>BrainSearch · Index-first + Keyword-Suche · Class</title>
-          <rect x="32" y="248" width="300" height="164" rx="8" class="c-mask"/>
-          <rect x="32" y="248" width="300" height="164" rx="8" class="c-backend cl-type" data-animate="node" style="--step:4" stroke-width="1.2"/>
-          <path class="cl-header c-backend" stroke="none" d="M 40 248 H 324 A 8 8 0 0 1 332 256 V 282 H 32 V 256 A 8 8 0 0 1 40 248 Z"/>
-          <path class="cl-cap" d="M 44 249.4 H 320" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <rect x="32" y="228" width="300" height="164" rx="8" class="c-mask"/>
+          <rect x="32" y="228" width="300" height="164" rx="8" class="c-backend cl-type" data-animate="node" style="--step:6" stroke-width="1.2"/>
+          <path class="cl-header c-backend" stroke="none" d="M 40 228 H 324 A 8 8 0 0 1 332 236 V 262 H 32 V 236 A 8 8 0 0 1 40 228 Z"/>
+          <path class="cl-cap" d="M 44 229.4 H 320" stroke-width="2.6" stroke-linecap="round" fill="none"/>
           <g aria-hidden="true" class="cl-badge">
-            <rect x="44" y="257" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
-            <text x="52" y="268.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
+            <rect x="44" y="237" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
+            <text x="52" y="248.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
           </g>
           
-          <text data-node-label="" x="182" y="270" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">BrainSearch</text>
+          <text data-node-label="" x="182" y="250" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">BrainSearch</text>
           <g data-detail="context" data-class-compartment="methods">
-            <line x1="32" y1="282" x2="332" y2="282" class="cl-rule" stroke-width="1"/>
-            <rect x="44" y="291.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="51" y="302" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="64" y="302" class="t-primary cl-member" font-size="11">index_lookup<tspan class="t-muted cl-punct">(</tspan></text>
-            <text data-detail="context" data-class-member="methods" data-class-continuation="" x="77.19999999999999" y="322" class="t-primary cl-member" font-size="11">keyword<tspan class="t-muted cl-punct">:</tspan> <tspan class="t-muted cl-type-ref">str</tspan></text>
-            <text data-detail="context" data-class-member="methods" data-class-continuation="" x="64" y="342" class="t-primary cl-member" font-size="11"><tspan class="t-muted cl-punct">)</tspan><tspan class="t-muted cl-punct">:</tspan> <tspan class="t-muted cl-type-ref">list[Record]</tspan></text>
-            <rect x="36" y="348" width="292" height="58" rx="4" class="cl-zebra"/><rect x="44" y="351.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="51" y="362" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="64" y="362" class="t-primary cl-member" font-size="11">keyword_search<tspan class="t-muted cl-punct">(</tspan></text>
-            <text data-detail="context" data-class-member="methods" data-class-continuation="" x="77.19999999999999" y="382" class="t-primary cl-member" font-size="11">term<tspan class="t-muted cl-punct">:</tspan> <tspan class="t-muted cl-type-ref">str</tspan><tspan class="t-muted cl-punct">,</tspan> dir<tspan class="t-muted cl-punct">:</tspan> <tspan class="t-muted cl-type-ref">str</tspan></text>
-            <text data-detail="context" data-class-member="methods" data-class-continuation="" x="64" y="402" class="t-primary cl-member" font-size="11"><tspan class="t-muted cl-punct">)</tspan><tspan class="t-muted cl-punct">:</tspan> <tspan class="t-muted cl-type-ref">list[Hit]</tspan></text>
-          </g>
-        </g>
-
-        <g id="node-router_base" data-node-id="router_base" data-node-label="RouterBase" tabindex="0" role="button" aria-label="Focus RouterBase, Abstrakte Router-Schnittstelle, Interface" aria-pressed="false" data-node-kind="interface" data-node-sublabel="Abstrakte Router-Schnittstelle" data-node-context="Interface" data-class-kind="interface" class="cl-hue-frontend">
-          <title>RouterBase · Abstrakte Router-Schnittstelle · Interface</title>
-          <rect x="466.5" y="283" width="282" height="94" rx="8" class="c-mask"/>
-          <rect x="466.5" y="283" width="282" height="94" rx="8" class="c-frontend cl-type" data-animate="node" style="--step:0" stroke-width="1.2"/>
-          <path class="cl-header c-frontend" stroke="none" d="M 474.5 283 H 740.5 A 8 8 0 0 1 748.5 291 V 327 H 466.5 V 291 A 8 8 0 0 1 474.5 283 Z"/>
-          <path class="cl-cap" d="M 478.5 284.4 H 736.5" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <g aria-hidden="true" class="cl-badge">
-            <rect x="478.5" y="297" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
-            <text x="486.5" y="308.5" class="t-frontend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">I</text>
-          </g>
-          <text x="607.5" y="299" class="t-muted cl-stereotype" font-size="9.5" text-anchor="middle">«interface»</text>
-          <text data-node-label="" x="607.5" y="317" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">RouterBase</text>
-          <g data-detail="context" data-class-compartment="methods">
-            <line x1="466.5" y1="327" x2="748.5" y2="327" class="cl-rule" stroke-width="1"/>
-            <rect x="478.5" y="336.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="485.5" y="347" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="498.5" y="347" class="t-primary cl-member" font-size="11" style="font-style: italic">recommend<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">task</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="736.5" y="347" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end" style="font-style: italic">Recommendation</text>
-            <rect x="470.5" y="353" width="274" height="18" rx="4" class="cl-zebra"/><rect x="478.5" y="356.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="485.5" y="367" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="498.5" y="367" class="t-primary cl-member" font-size="11" style="font-style: italic">list_capabilities<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="736.5" y="367" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end" style="font-style: italic">list[str]</text>
+            <line x1="32" y1="262" x2="332" y2="262" class="cl-rule" stroke-width="1"/>
+            <rect x="44" y="271.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="51" y="282" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="64" y="282" class="t-primary cl-member" font-size="11">index_lookup<tspan class="t-muted cl-punct">(</tspan></text>
+            <text data-detail="context" data-class-member="methods" data-class-continuation="" x="77.19999999999999" y="302" class="t-primary cl-member" font-size="11">keyword<tspan class="t-muted cl-punct">:</tspan> <tspan class="t-muted cl-type-ref">str</tspan></text>
+            <text data-detail="context" data-class-member="methods" data-class-continuation="" x="64" y="322" class="t-primary cl-member" font-size="11"><tspan class="t-muted cl-punct">)</tspan><tspan class="t-muted cl-punct">:</tspan> <tspan class="t-muted cl-type-ref">list[Record]</tspan></text>
+            <rect x="36" y="328" width="292" height="58" rx="4" class="cl-zebra"/><rect x="44" y="331.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="51" y="342" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="64" y="342" class="t-primary cl-member" font-size="11">keyword_search<tspan class="t-muted cl-punct">(</tspan></text>
+            <text data-detail="context" data-class-member="methods" data-class-continuation="" x="77.19999999999999" y="362" class="t-primary cl-member" font-size="11">term<tspan class="t-muted cl-punct">:</tspan> <tspan class="t-muted cl-type-ref">str</tspan><tspan class="t-muted cl-punct">,</tspan> dir<tspan class="t-muted cl-punct">:</tspan> <tspan class="t-muted cl-type-ref">str</tspan></text>
+            <text data-detail="context" data-class-member="methods" data-class-continuation="" x="64" y="382" class="t-primary cl-member" font-size="11"><tspan class="t-muted cl-punct">)</tspan><tspan class="t-muted cl-punct">:</tspan> <tspan class="t-muted cl-type-ref">list[Hit]</tspan></text>
           </g>
         </g>
 
         <g id="node-model_router" data-node-id="model_router" data-node-label="ModelRouter" tabindex="0" role="button" aria-label="Focus ModelRouter, Modell-Empfehlung via Matrix, Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="Modell-Empfehlung via Matrix" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
           <title>ModelRouter · Modell-Empfehlung via Matrix · Class</title>
-          <rect x="60.5" y="496" width="243" height="84" rx="8" class="c-mask"/>
-          <rect x="60.5" y="496" width="243" height="84" rx="8" class="c-backend cl-type" data-animate="node" style="--step:1" stroke-width="1.2"/>
-          <path class="cl-header c-backend" stroke="none" d="M 68.5 496 H 295.5 A 8 8 0 0 1 303.5 504 V 530 H 60.5 V 504 A 8 8 0 0 1 68.5 496 Z"/>
-          <path class="cl-cap" d="M 72.5 497.4 H 291.5" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <rect x="486" y="268" width="243" height="84" rx="8" class="c-mask"/>
+          <rect x="486" y="268" width="243" height="84" rx="8" class="c-backend cl-type" data-animate="node" style="--step:0" stroke-width="1.2"/>
+          <path class="cl-header c-backend" stroke="none" d="M 494 268 H 721 A 8 8 0 0 1 729 276 V 302 H 486 V 276 A 8 8 0 0 1 494 268 Z"/>
+          <path class="cl-cap" d="M 498 269.4 H 717" stroke-width="2.6" stroke-linecap="round" fill="none"/>
           <g aria-hidden="true" class="cl-badge">
-            <rect x="72.5" y="505" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
-            <text x="80.5" y="516.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
+            <rect x="498" y="277" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
+            <text x="506" y="288.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
           </g>
           
-          <text data-node-label="" x="182" y="518" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">ModelRouter</text>
+          <text data-node-label="" x="607.5" y="290" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">ModelRouter</text>
           <g data-detail="context" data-class-compartment="methods">
-            <line x1="60.5" y1="530" x2="303.5" y2="530" class="cl-rule" stroke-width="1"/>
-            <rect x="72.5" y="539.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="79.5" y="550" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="92.5" y="550" class="t-primary cl-member" font-size="11">recommend<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">task</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="291.5" y="550" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">ModelRec</text>
-            <rect x="64.5" y="556" width="235" height="18" rx="4" class="cl-zebra"/><rect x="72.5" y="559.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="79.5" y="570" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="92.5" y="570" class="t-primary cl-member" font-size="11">probe_matrix<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="291.5" y="570" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">Matrix</text>
+            <line x1="486" y1="302" x2="729" y2="302" class="cl-rule" stroke-width="1"/>
+            <rect x="498" y="311.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="505" y="322" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="518" y="322" class="t-primary cl-member" font-size="11">recommend<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">task</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="717" y="322" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">ModelRec</text>
+            <rect x="490" y="328" width="235" height="18" rx="4" class="cl-zebra"/><rect x="498" y="331.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="505" y="342" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="518" y="342" class="t-primary cl-member" font-size="11">probe_matrix<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="717" y="342" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">Matrix</text>
           </g>
         </g>
 
         <g id="node-skill_router" data-node-id="skill_router" data-node-label="SkillRouter" tabindex="0" role="button" aria-label="Focus SkillRouter, Skill-Empfehlung via Katalog, Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="Skill-Empfehlung via Katalog" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
           <title>SkillRouter · Skill-Empfehlung via Katalog · Class</title>
-          <rect x="486" y="496" width="243" height="84" rx="8" class="c-mask"/>
-          <rect x="486" y="496" width="243" height="84" rx="8" class="c-backend cl-type" data-animate="node" style="--step:2" stroke-width="1.2"/>
-          <path class="cl-header c-backend" stroke="none" d="M 494 496 H 721 A 8 8 0 0 1 729 504 V 530 H 486 V 504 A 8 8 0 0 1 494 496 Z"/>
-          <path class="cl-cap" d="M 498 497.4 H 717" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <rect x="883" y="268" width="243" height="84" rx="8" class="c-mask"/>
+          <rect x="883" y="268" width="243" height="84" rx="8" class="c-backend cl-type" data-animate="node" style="--step:1" stroke-width="1.2"/>
+          <path class="cl-header c-backend" stroke="none" d="M 891 268 H 1118 A 8 8 0 0 1 1126 276 V 302 H 883 V 276 A 8 8 0 0 1 891 268 Z"/>
+          <path class="cl-cap" d="M 895 269.4 H 1114" stroke-width="2.6" stroke-linecap="round" fill="none"/>
           <g aria-hidden="true" class="cl-badge">
-            <rect x="498" y="505" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
-            <text x="506" y="516.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
+            <rect x="895" y="277" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
+            <text x="903" y="288.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
           </g>
           
-          <text data-node-label="" x="607.5" y="518" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">SkillRouter</text>
+          <text data-node-label="" x="1004.5" y="290" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">SkillRouter</text>
           <g data-detail="context" data-class-compartment="methods">
-            <line x1="486" y1="530" x2="729" y2="530" class="cl-rule" stroke-width="1"/>
-            <rect x="498" y="539.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="505" y="550" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="518" y="550" class="t-primary cl-member" font-size="11">recommend<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">task</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="717" y="550" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">SkillRec</text>
-            <rect x="490" y="556" width="235" height="18" rx="4" class="cl-zebra"/><rect x="498" y="559.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="505" y="570" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="518" y="570" class="t-primary cl-member" font-size="11">list_catalog<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="717" y="570" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">list[Skill]</text>
+            <line x1="883" y1="302" x2="1126" y2="302" class="cl-rule" stroke-width="1"/>
+            <rect x="895" y="311.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="902" y="322" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="915" y="322" class="t-primary cl-member" font-size="11">recommend<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">task</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="1114" y="322" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">SkillRec</text>
+            <rect x="887" y="328" width="235" height="18" rx="4" class="cl-zebra"/><rect x="895" y="331.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="902" y="342" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="915" y="342" class="t-primary cl-member" font-size="11">list_catalog<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="1114" y="342" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">list[Skill]</text>
           </g>
         </g>
 
-        <g id="node-cap_router" data-node-id="cap_router" data-node-label="CapabilityRouter" tabindex="0" role="button" aria-label="Focus CapabilityRouter, 5-Dimensionen-Empfehlung, Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="5-Dimensionen-Empfehlung" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
-          <title>CapabilityRouter · 5-Dimensionen-Empfehlung · Class</title>
-          <rect x="896.5" y="496" width="229" height="84" rx="8" class="c-mask"/>
-          <rect x="896.5" y="496" width="229" height="84" rx="8" class="c-backend cl-type" data-animate="node" style="--step:3" stroke-width="1.2"/>
-          <path class="cl-header c-backend" stroke="none" d="M 904.5 496 H 1117.5 A 8 8 0 0 1 1125.5 504 V 530 H 896.5 V 504 A 8 8 0 0 1 904.5 496 Z"/>
-          <path class="cl-cap" d="M 908.5 497.4 H 1113.5" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <g id="node-mcp_router" data-node-id="mcp_router" data-node-label="McpRouter" tabindex="0" role="button" aria-label="Focus McpRouter, MCP-Server-Empfehlung, Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="MCP-Server-Empfehlung" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
+          <title>McpRouter · MCP-Server-Empfehlung · Class</title>
+          <rect x="67.5" y="476" width="229" height="84" rx="8" class="c-mask"/>
+          <rect x="67.5" y="476" width="229" height="84" rx="8" class="c-backend cl-type" data-animate="node" style="--step:3" stroke-width="1.2"/>
+          <path class="cl-header c-backend" stroke="none" d="M 75.5 476 H 288.5 A 8 8 0 0 1 296.5 484 V 510 H 67.5 V 484 A 8 8 0 0 1 75.5 476 Z"/>
+          <path class="cl-cap" d="M 79.5 477.4 H 284.5" stroke-width="2.6" stroke-linecap="round" fill="none"/>
           <g aria-hidden="true" class="cl-badge">
-            <rect x="908.5" y="505" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
-            <text x="916.5" y="516.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
+            <rect x="79.5" y="485" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
+            <text x="87.5" y="496.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
           </g>
           
-          <text data-node-label="" x="1011" y="518" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">CapabilityRouter</text>
+          <text data-node-label="" x="182" y="498" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">McpRouter</text>
           <g data-detail="context" data-class-compartment="methods">
-            <line x1="896.5" y1="530" x2="1125.5" y2="530" class="cl-rule" stroke-width="1"/>
-            <rect x="908.5" y="539.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="915.5" y="550" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="928.5" y="550" class="t-primary cl-member" font-size="11">recommend<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">task</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="1113.5" y="550" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">CapRec</text>
-            <rect x="900.5" y="556" width="221" height="18" rx="4" class="cl-zebra"/><rect x="908.5" y="559.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="915.5" y="570" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="928.5" y="570" class="t-primary cl-member" font-size="11">list_all<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="1113.5" y="570" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">list[Capability]</text>
+            <line x1="67.5" y1="510" x2="296.5" y2="510" class="cl-rule" stroke-width="1"/>
+            <rect x="79.5" y="519.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="86.5" y="530" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="99.5" y="530" class="t-primary cl-member" font-size="11">recommend<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">task</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="284.5" y="530" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">McpRec</text>
+            <rect x="71.5" y="536" width="221" height="18" rx="4" class="cl-zebra"/><rect x="79.5" y="539.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="86.5" y="550" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="99.5" y="550" class="t-primary cl-member" font-size="11">list_servers<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="284.5" y="550" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">list[Server]</text>
+          </g>
+        </g>
+
+        <g id="node-cap_router" data-node-id="cap_router" data-node-label="CapabilityRouter" tabindex="0" role="button" aria-label="Focus CapabilityRouter, 5 Dimensionen: Modell · MCP · Skill · Plugin · Agent, Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="5 Dimensionen: Modell · MCP · Skill · Plugin · Agent" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
+          <title>CapabilityRouter · 5 Dimensionen: Modell · MCP · Skill · Plugin · Agent · Class</title>
+          <rect x="493" y="476" width="229" height="84" rx="8" class="c-mask"/>
+          <rect x="493" y="476" width="229" height="84" rx="8" class="c-backend cl-type" data-animate="node" style="--step:1" stroke-width="1.2"/>
+          <path class="cl-header c-backend" stroke="none" d="M 501 476 H 714 A 8 8 0 0 1 722 484 V 510 H 493 V 484 A 8 8 0 0 1 501 476 Z"/>
+          <path class="cl-cap" d="M 505 477.4 H 710" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <g aria-hidden="true" class="cl-badge">
+            <rect x="505" y="485" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
+            <text x="513" y="496.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
+          </g>
+          
+          <text data-node-label="" x="607.5" y="498" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">CapabilityRouter</text>
+          <g data-detail="context" data-class-compartment="methods">
+            <line x1="493" y1="510" x2="722" y2="510" class="cl-rule" stroke-width="1"/>
+            <rect x="505" y="519.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="512" y="530" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="525" y="530" class="t-primary cl-member" font-size="11">recommend<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">task</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="710" y="530" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">CapRec</text>
+            <rect x="497" y="536" width="221" height="18" rx="4" class="cl-zebra"/><rect x="505" y="539.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="512" y="550" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="525" y="550" class="t-primary cl-member" font-size="11">list_all<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="710" y="550" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">list[Capability]</text>
+          </g>
+        </g>
+
+        <g id="node-agent_router" data-node-id="agent_router" data-node-label="AgentRouter" tabindex="0" role="button" aria-label="Focus AgentRouter, Agent-Empfehlung (lokal + Internet), Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="Agent-Empfehlung (lokal + Internet)" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
+          <title>AgentRouter · Agent-Empfehlung (lokal + Internet) · Class</title>
+          <rect x="883" y="476" width="243" height="84" rx="8" class="c-mask"/>
+          <rect x="883" y="476" width="243" height="84" rx="8" class="c-backend cl-type" data-animate="node" style="--step:2" stroke-width="1.2"/>
+          <path class="cl-header c-backend" stroke="none" d="M 891 476 H 1118 A 8 8 0 0 1 1126 484 V 510 H 883 V 484 A 8 8 0 0 1 891 476 Z"/>
+          <path class="cl-cap" d="M 895 477.4 H 1114" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <g aria-hidden="true" class="cl-badge">
+            <rect x="895" y="485" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
+            <text x="903" y="496.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
+          </g>
+          
+          <text data-node-label="" x="1004.5" y="498" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">AgentRouter</text>
+          <g data-detail="context" data-class-compartment="methods">
+            <line x1="883" y1="510" x2="1126" y2="510" class="cl-rule" stroke-width="1"/>
+            <rect x="895" y="519.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="902" y="530" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="915" y="530" class="t-primary cl-member" font-size="11">recommend<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">task</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="1114" y="530" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">AgentRec</text>
+            <rect x="887" y="536" width="235" height="18" rx="4" class="cl-zebra"/><rect x="895" y="539.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="902" y="550" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="915" y="550" class="t-primary cl-member" font-size="11">list_catalog<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="1114" y="550" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">list[Agent]</text>
+          </g>
+        </g>
+
+        <g id="node-project_router" data-node-id="project_router" data-node-label="ProjectRouter" tabindex="0" role="button" aria-label="Focus ProjectRouter, Projekt-Kontext-Empfehlung, Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="Projekt-Kontext-Empfehlung" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
+          <title>ProjectRouter · Projekt-Kontext-Empfehlung · Class</title>
+          <rect x="54" y="644" width="256" height="84" rx="8" class="c-mask"/>
+          <rect x="54" y="644" width="256" height="84" rx="8" class="c-backend cl-type" data-animate="node" style="--step:9" stroke-width="1.2"/>
+          <path class="cl-header c-backend" stroke="none" d="M 62 644 H 302 A 8 8 0 0 1 310 652 V 678 H 54 V 652 A 8 8 0 0 1 62 644 Z"/>
+          <path class="cl-cap" d="M 66 645.4 H 298" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <g aria-hidden="true" class="cl-badge">
+            <rect x="66" y="653" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
+            <text x="74" y="664.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
+          </g>
+          
+          <text data-node-label="" x="182" y="666" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">ProjectRouter</text>
+          <g data-detail="context" data-class-compartment="methods">
+            <line x1="54" y1="678" x2="310" y2="678" class="cl-rule" stroke-width="1"/>
+            <rect x="66" y="687.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="73" y="698" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="86" y="698" class="t-primary cl-member" font-size="11">recommend<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">task</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="298" y="698" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">ProjectRec</text>
+            <rect x="58" y="704" width="248" height="18" rx="4" class="cl-zebra"/><rect x="66" y="707.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="73" y="718" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="86" y="718" class="t-primary cl-member" font-size="11">list_projects<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="298" y="718" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">list[Project]</text>
+          </g>
+        </g>
+
+        <g id="node-plugin_router" data-node-id="plugin_router" data-node-label="PluginRouter" tabindex="0" role="button" aria-label="Focus PluginRouter, Plugin-Empfehlung, Class" aria-pressed="false" data-node-kind="class" data-node-sublabel="Plugin-Empfehlung" data-node-context="Class" data-class-kind="class" class="cl-hue-backend">
+          <title>PluginRouter · Plugin-Empfehlung · Class</title>
+          <rect x="483" y="644" width="249" height="84" rx="8" class="c-mask"/>
+          <rect x="483" y="644" width="249" height="84" rx="8" class="c-backend cl-type" data-animate="node" style="--step:4" stroke-width="1.2"/>
+          <path class="cl-header c-backend" stroke="none" d="M 491 644 H 724 A 8 8 0 0 1 732 652 V 678 H 483 V 652 A 8 8 0 0 1 491 644 Z"/>
+          <path class="cl-cap" d="M 495 645.4 H 720" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <g aria-hidden="true" class="cl-badge">
+            <rect x="495" y="653" width="16" height="16" rx="4.8" class="cl-badge-chip"/>
+            <text x="503" y="664.5" class="t-backend cl-badge-letter" font-size="10" font-weight="800" text-anchor="middle">C</text>
+          </g>
+          
+          <text data-node-label="" x="607.5" y="666" class="t-primary" font-size="13.5" font-weight="700" text-anchor="middle">PluginRouter</text>
+          <g data-detail="context" data-class-compartment="methods">
+            <line x1="483" y1="678" x2="732" y2="678" class="cl-rule" stroke-width="1"/>
+            <rect x="495" y="687.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="502" y="698" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="515" y="698" class="t-primary cl-member" font-size="11">recommend<tspan class="t-muted cl-punct">(</tspan><tspan class="cl-param">task</tspan><tspan class="t-muted cl-punct">:</tspan><tspan class="t-muted cl-type-ref"> str</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="720" y="698" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">PluginRec</text>
+            <rect x="487" y="704" width="241" height="18" rx="4" class="cl-zebra"/><rect x="495" y="707.5" width="14" height="14" rx="4" class="cl-vis-chip cl-vis-public"/><text x="502" y="718" class="t-muted cl-vis cl-vis-public" font-size="11" text-anchor="middle">+</text><text data-detail="context" data-class-member="methods" x="515" y="718" class="t-primary cl-member" font-size="11">list_plugins<tspan class="t-muted cl-punct">(</tspan><tspan class="t-muted cl-punct">)</tspan></text><text data-detail="context" x="720" y="718" class="t-muted cl-member cl-type-ref" font-size="11" text-anchor="end">list[Plugin]</text>
           </g>
         </g>
 
         <!-- Relationship labels -->
-        <g data-detail="context" data-edge-from="model_router" data-edge-to="router_base" data-edge-label="implementiert" data-edge-key="0" data-edge-id="r1" data-class-relationship="realization">
-          <rect x="391" y="421" width="86.57" height="14" rx="7" class="c-mask cl-label-box"/>
-          <text x="434.28499999999997" y="431" class="t-muted" font-size="9.5" text-anchor="middle">implementiert</text>
+        <g data-detail="context" data-edge-from="cap_router" data-edge-to="model_router" data-edge-label="aggregiert" data-edge-key="0" data-edge-id="r8" data-class-relationship="aggregation">
+          <rect x="613.5" y="408" width="68.9" height="14" rx="7" class="c-mask cl-label-box"/>
+          <text x="647.95" y="418" class="t-muted" font-size="9.5" text-anchor="middle">aggregiert</text>
         </g>
-        <g data-detail="context" data-edge-from="skill_router" data-edge-to="router_base" data-edge-label="implementiert" data-edge-key="1" data-edge-id="r2" data-class-relationship="realization">
-          <rect x="613.5" y="430.5" width="86.57" height="14" rx="7" class="c-mask cl-label-box"/>
-          <text x="656.785" y="440.5" class="t-muted" font-size="9.5" text-anchor="middle">implementiert</text>
+        <g data-detail="context" data-edge-from="cap_router" data-edge-to="skill_router" data-edge-label="aggregiert" data-edge-key="1" data-edge-id="r9" data-class-relationship="aggregation">
+          <rect x="808.5" y="401.5" width="68.9" height="14" rx="7" class="c-mask cl-label-box"/>
+          <text x="842.95" y="411.5" class="t-muted" font-size="9.5" text-anchor="middle">aggregiert</text>
         </g>
-        <g data-detail="context" data-edge-from="cap_router" data-edge-to="router_base" data-edge-label="implementiert" data-edge-key="2" data-edge-id="r3" data-class-relationship="realization">
-          <rect x="836.465" y="314" width="86.57" height="14" rx="7" class="c-mask cl-label-box"/>
-          <text x="879.75" y="324" class="t-muted" font-size="9.5" text-anchor="middle">implementiert</text>
+        <g data-detail="context" data-edge-from="cap_router" data-edge-to="agent_router" data-edge-label="aggregiert" data-edge-key="2" data-edge-id="r10" data-class-relationship="aggregation">
+          <rect x="768.05" y="515" width="68.9" height="14" rx="7" class="c-mask cl-label-box"/>
+          <text x="802.5" y="525" class="t-muted" font-size="9.5" text-anchor="middle">aggregiert</text>
         </g>
-        <g data-detail="context" data-edge-from="preflight" data-edge-to="lock" data-edge-label="prüft Lock-State" data-edge-key="3" data-edge-id="r4" data-class-relationship="dependency">
-          <rect x="331.13" y="86" width="104.24" height="14" rx="7" class="c-mask cl-label-box"/>
-          <text x="383.25" y="96" class="t-muted" font-size="9.5" text-anchor="middle">prüft Lock-State</text>
+        <g data-detail="context" data-edge-from="cap_router" data-edge-to="mcp_router" data-edge-label="aggregiert" data-edge-key="3" data-edge-id="r11" data-class-relationship="aggregation">
+          <rect x="360.3" y="502" width="68.9" height="14" rx="7" class="c-mask cl-label-box"/>
+          <text x="394.75" y="512" class="t-muted" font-size="9.5" text-anchor="middle">aggregiert</text>
         </g>
-        <g data-detail="context" data-edge-from="validator" data-edge-to="search" data-edge-label="nutzt Index" data-edge-key="4" data-edge-id="r5" data-class-relationship="dependency">
-          <rect x="634.105" y="248" width="74.79" height="14" rx="7" class="c-mask cl-label-box"/>
-          <text x="671.5" y="258" class="t-muted" font-size="9.5" text-anchor="middle">nutzt Index</text>
+        <g data-detail="context" data-edge-from="cap_router" data-edge-to="plugin_router" data-edge-label="aggregiert" data-edge-key="4" data-edge-id="r12" data-class-relationship="aggregation">
+          <rect x="613.5" y="596" width="68.9" height="14" rx="7" class="c-mask cl-label-box"/>
+          <text x="647.95" y="606" class="t-muted" font-size="9.5" text-anchor="middle">aggregiert</text>
         </g>
-        <g data-detail="context" data-edge-from="cap_router" data-edge-to="model_router" data-edge-label="aggregiert" data-edge-key="5" data-edge-id="r6" data-class-relationship="composition">
-          <rect x="565.55" y="584" width="68.9" height="14" rx="7" class="c-mask cl-label-box"/>
-          <text x="600" y="594" class="t-muted" font-size="9.5" text-anchor="middle">aggregiert</text>
+        <g data-detail="context" data-edge-from="preflight" data-edge-to="lock" data-edge-label="prüft Lock-State" data-edge-key="5" data-edge-id="r13" data-class-relationship="dependency">
+          <rect x="331.13" y="76" width="104.24" height="14" rx="7" class="c-mask cl-label-box"/>
+          <text x="383.25" y="86" class="t-muted" font-size="9.5" text-anchor="middle">prüft Lock-State</text>
         </g>
-        <g data-detail="context" data-edge-from="cap_router" data-edge-to="skill_router" data-edge-label="aggregiert" data-edge-key="6" data-edge-id="r7" data-class-relationship="composition">
-          <rect x="778.3" y="535" width="68.9" height="14" rx="7" class="c-mask cl-label-box"/>
-          <text x="812.75" y="545" class="t-muted" font-size="9.5" text-anchor="middle">aggregiert</text>
+        <g data-detail="context" data-edge-from="validator" data-edge-to="search" data-edge-label="nutzt Index" data-edge-key="6" data-edge-id="r14" data-class-relationship="dependency">
+          <rect x="581.605" y="228" width="74.79" height="14" rx="7" class="c-mask cl-label-box"/>
+          <text x="619" y="238" class="t-muted" font-size="9.5" text-anchor="middle">nutzt Index</text>
         </g>
 
         <!-- Legend -->
         <g data-legend="">
-          <text x="24" y="602" class="t-primary" font-size="12" font-weight="650">Legend</text>
-          <g data-legend-semantic-kind="dependency" data-legend-x="24" data-legend-baseline="622" data-legend-width="117">
-            <rect class="cl-legend-hit" tabindex="0" role="img" aria-label="Depends on" x="18" y="607" width="129" height="22" rx="11"/><path d="M 26 618 L 56 618" class="a-default cl-relationship cl-dashed" stroke-width="1.5" marker-end="url(#cl-open)"/>
-            <text x="66" y="622" class="t-muted" font-size="12" font-weight="500">Depends on</text>
+          <text x="24" y="750" class="t-primary" font-size="12" font-weight="650">Legend</text>
+          <g data-legend-semantic-kind="dependency" data-legend-x="24" data-legend-baseline="770" data-legend-width="117">
+            <rect class="cl-legend-hit" tabindex="0" role="img" aria-label="Depends on" x="18" y="755" width="129" height="22" rx="11"/><path d="M 26 766 L 56 766" class="a-default cl-relationship cl-dashed" stroke-width="1.5" marker-end="url(#cl-open)"/>
+            <text x="66" y="770" class="t-muted" font-size="12" font-weight="500">Depends on</text>
           </g>
-          <g data-legend-semantic-kind="realization" data-legend-x="163" data-legend-baseline="622" data-legend-width="117">
-            <rect class="cl-legend-hit" tabindex="0" role="img" aria-label="Implements" x="157" y="607" width="129" height="22" rx="11"/><path d="M 165 618 L 195 618" class="a-default cl-relationship cl-dashed" stroke-width="1.5" marker-end="url(#cl-triangle)"/>
-            <text x="205" y="622" class="t-muted" font-size="12" font-weight="500">Implements</text>
-          </g>
-          <g data-legend-semantic-kind="composition" data-legend-x="302" data-legend-baseline="622" data-legend-width="124">
-            <rect class="cl-legend-hit" tabindex="0" role="img" aria-label="Composition" x="296" y="607" width="136" height="22" rx="11"/><path d="M 304 618 L 334 618" class="a-default cl-relationship" stroke-width="1.5" marker-start="url(#cl-diamond-filled)"/>
-            <text x="344" y="622" class="t-muted" font-size="12" font-weight="500">Composition</text>
+          <g data-legend-semantic-kind="aggregation" data-legend-x="163" data-legend-baseline="770" data-legend-width="124">
+            <rect class="cl-legend-hit" tabindex="0" role="img" aria-label="Aggregation" x="157" y="755" width="136" height="22" rx="11"/><path d="M 165 766 L 195 766" class="a-default cl-relationship" stroke-width="1.5" marker-start="url(#cl-diamond-hollow)"/>
+            <text x="205" y="770" class="t-muted" font-size="12" font-weight="500">Aggregation</text>
           </g>
         </g>
       </svg>

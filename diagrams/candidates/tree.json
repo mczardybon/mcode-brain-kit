@@ -14,7 +14,7 @@
     { "id": "project", "label": "Projekt/", "parent": "root", "sublabel": "Beliebiges Projekt" },
 
     { "id": "brain_template", "label": "brain-template/", "parent": "global", "sublabel": "Single Source of Truth" },
-    { "id": "tools", "label": "tools/", "parent": "global", "sublabel": "48 Module" },
+    { "id": "tools", "label": "tools/", "parent": "global", "sublabel": "38 Module" },
     { "id": "hooks_json", "label": "hooks.json", "parent": "global", "sublabel": "Hook-Registry" },
     { "id": "config", "label": "config.yaml", "parent": "global", "sublabel": "Modelle + Provider" },
 
@@ -26,7 +26,7 @@
     { "id": "routers_proj", "label": "project-router.py", "parent": "routers" },
     { "id": "routers_plugin", "label": "plugin-router.py", "parent": "routers" },
     { "id": "routers_cap", "label": "capability-router.py", "parent": "routers" },
-    { "id": "hooks_scripts", "label": "Hooks", "parent": "tools", "sublabel": "brain-gate · router-hook · stop-guard" },
+    { "id": "hooks_scripts", "label": "Hooks", "parent": "tools", "sublabel": "brain-gate · attribution · router · stop-guard" },
     { "id": "brain_tools", "label": "Brain-Tools", "parent": "tools", "sublabel": "preflight · lock · validate · search · init" },
 
     { "id": "projekt_brain", "label": ".projekt-brain/", "parent": "project", "sublabel": "pro Projekt genau 1x" },

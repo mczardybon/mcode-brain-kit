@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "class",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\class.json",
+    "sha256": "049ca2564012c13b1062895fdb0b0d0f59e2e918d17767a000efb5f4c4e2f123",
+    "bytes": 5646
+  },
+  "artifact": {
+    "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-class.html",
+    "sha256": "3255404d1cb4e6811bcd0cb7074d3401195b08a30663a6b9f555d990b3ea9dad",
+    "bytes": 961370
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-class.finalize.json",
+    "summaryReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-class.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-class.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-11T11:30:55.392Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3467,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

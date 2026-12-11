@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "10432fee-4d45-45fd-a147-720acc89291a",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\workflow.json",
+  "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-workflow.html",
+  "specification": {
+    "sha256": "7df681b9ea5ab9215fb12adafc762fc212c451a27f6babc013ff1483a1e2f9bb",
+    "bytes": 3591
+  },
+  "artifact": {
+    "sha256": "a54b569b8bb0b839dc3bb632b72f7da710df3d8d696f1dacecbd0cdb9dff488b",
+    "bytes": 946388
+  }
+}

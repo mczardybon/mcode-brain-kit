@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3458fb48-5f86-4c43-afc3-bf38e7d2b548",
+  "status": "current",
+  "command": "deliver",
+  "type": "timeline",
+  "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\timeline.json",
+  "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-timeline.html",
+  "specification": {
+    "sha256": "b25883f1e29d17bab655502d264548dd1ea0533a64ee65ad96359e8b378ba177",
+    "bytes": 2739
+  },
+  "artifact": {
+    "sha256": "b5075a1618319b7fe4bdc0cecca7004d44dea2b4cf7d49f7e67d64385ff676ad",
+    "bytes": 946621
+  }
+}

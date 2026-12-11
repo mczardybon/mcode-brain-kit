@@ -47,3 +47,54 @@ git push origin master
 > Jede architektonische Änderung am Brain Kit (neue Komponenten,
 > geänderte Flows, neue Tools) erfordert ein Update der betroffenen
 > Diagramme, bevor der Commit abgeschlossen ist.
+
+## Konsistenz-Status (nach externem Review, 11.12.2026)
+
+Alle Diagramme wurden gegengeprüft und auf eine konsistente Basis
+gebracht. Folgende Inkonsistenzen wurden aufgelöst:
+
+| Thema | Vorher | Jetzt (konsistent) |
+|---|---|---|
+| Testanzahl | „111 Tests" neben „104 passed" | „105 Tests: 104 passed, 1 skipped" (Runner-Beleg) |
+| Fehlerpfad | Lifecycle „Rejected" (terminal) vs. Workflow „re-Work" | Lifecycle „Hold (FAIL)" = Re-Work-Loop, Lock behalten; Workflow identisch |
+| Lock/Validierung | Release vor Validate (Sequenz/Workflow) | Reihenfolge überall: **Write → Validate (im Lock) → Release → Commit+Push** |
+| Preflight-Zeitpunkt | „vor jeder Antwort" (unpräzise) | **SessionStart (deep)** + **Brain-Gate pro Prompt (UserPromptSubmit)** |
+| Hooks (3 vs 4) | Architektur/Tree 3, Timeline/Waterfall 4 | Durchgehend: **brain-gate · attribution · router · stop-guard** |
+| Router (3 von 7) | Klassendiagramm zeigte 3 | **alle 7 Routers** (model, agent, mcp, skill, project, plugin, capability) |
+| CapabilityRouter | „5 Dimensionen", aggregierte 2 | aggregiert **alle 5 Dimensionen** (Modell·MCP·Skill·Plugin·Agent), Kantenart = Aggregation (Legende passt) |
+| Komponenten (14 vs 13) | Timeline „14", Architektur 13 | beide **13 Komponenten, 13 Verbindungen** |
+| Tools-Modulzahl | „48 Module" | **38 aktive Module** (verifiziert) |
+
+### Gemessenes Timing (statt illustrativ)
+
+Der Waterfall nutzt jetzt **reale Messwerte** für die brain-tools
+(gemessen am 11.12.2026 auf diesem Host):
+
+| Baustein | Messwert | Art |
+|---|---|---|
+| Hooks (UserPromptSubmit): attribution+router+skill+brain-gate | ~438 ms | gemessen |
+| brain-preflight (deep) | 212 ms | gemessen |
+| brain-search | 106 ms | gemessen |
+| Lock (mkdir) | 33 ms | gemessen |
+| brain-validate (FULL) | 859 ms | gemessen |
+| Modell-Reasoning / Tool-Ausführung / Antwort-Render | — | illustrativ (nicht messbar) |
+
+**Messbares Brain-Overhead:** Schreibpfad ≈ 438+106+33+859 ≈ **1436 ms**
+(≈ 29 % eines 5000-ms-Requests); read-only-Pfad ≈ 438+106+33 ≈ **577 ms**
+(≈ 12 %). Damit liegt das gemessene Overhead **deutlich unter** dem
+früheren illustrativen 38 %-Wert — stärkt das Argument pro Kit.
+(Modell-Reasoning und Tool-Ausführung bleiben per Definition illustrativ.)
+
+### Quality-Profile
+
+7 Diagramme laufen auf `showcase`, `lifecycle` auf `standard`
+(dichteste Geometrie). Alle mit `archify finalize` + Browser-Check
+verifiziert (Gates: validate/deliver/check/browser-check = pass).
+
+## Änderungslog
+
+- **11.12.2026 v2 (Review-Fixes):** Konsistenz-Fixes oben; Waterfall auf
+  gemessene Werte; Class zeigt alle 7 Routers + 5-Dimensionen-Aggregation;
+  Lock/Validate/Release-Reihenfolge durchgängig korrigiert.
+- **11.12.2026 v1:** 10 Diagrammtypen initial gerendert (Sequenz v2 mit
+  Routing-Kontext-Kante m7).

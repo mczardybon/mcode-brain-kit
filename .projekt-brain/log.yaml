@@ -7,3 +7,15 @@ events:
     actor: "mcode-agent"
     knowledge_refs: [knowledge-regex-verification, knowledge-test-acceptance-artifact, knowledge-media-mcp-routing]
     source_refs: [source-wp15-systemfix]
+  - id: evt_0042
+    timestamp: "2026-12-11T22:30:00+01:00"
+    action: "lock-recovery: Stray .write-lock (leeres Verzeichnis ohne owner.yaml) ueber den dokumentierten Recovery-Pfad (brain-lock.py --force --confirm '(unknown)') aufgelost und protokolliert; log.yaml nach dem Recovery-Run manuell korrigiert (Event-Liste 'events:')."
+    actor: "mcode-agent (mvs_06518ca21928470687d1f110ebae6d52)"
+    knowledge_refs: []
+    source_refs: []
+  - id: evt_0043
+    timestamp: "2026-12-11T22:55:00+01:00"
+    action: "external-review-recorded: Aussen-Review der Archify-Diagramme (7 Inkonsistenzen) gegen die Realitaet verifiziert; 8 Diagramme korrigiert und neu finalisiert; gemessene Brain-Tool-Laufzeiten (brain-tools ~1.210 ms, Hooks UserPromptSubmit ~440 ms) aufgenommen; Review + Korrekturen als Evidenz aufgezeichnet."
+    actor: "mcode-agent (mvs_06518ca21928470687d1f110ebae6d52)"
+    knowledge_refs: [k-diagram-state-2026-12-11]
+    source_refs: [src-diagram-review-2026-12-11]

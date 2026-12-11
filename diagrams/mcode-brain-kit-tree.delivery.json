@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "588edba5-02e8-4a95-8b08-537993f3a934",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\tree.json",
+  "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-tree.html",
+  "specification": {
+    "sha256": "a59a4454e3af357a3bc27df67770fb4684dd84e7a1670f937f7a2f4310df50e6",
+    "bytes": 2679
+  },
+  "artifact": {
+    "sha256": "65d4f19d1d608ee50c7fb46ed131bfb52a3d00249d37f0adfaaf7d0c48ebcfd5",
+    "bytes": 965898
+  }
+}

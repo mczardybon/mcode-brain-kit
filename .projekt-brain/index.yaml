@@ -1,14 +1,30 @@
----
 format: project-brain-index
-version: "0.2"
-updated_at: "2026-12-10T00:00:00Z"
+version: '0.2'
+updated_at: '2026-12-10T00:00:00Z'
 knowledge:
-  - id: knowledge-regex-verification
-    path: "knowledge/procedures/regex-verification.yaml"
-  - id: knowledge-test-acceptance-artifact
-    path: "knowledge/procedures/test-acceptance-artifact.yaml"
-  - id: knowledge-media-mcp-routing
-    path: "knowledge/patterns/media-mcp-routing.yaml"
+- id: knowledge-regex-verification
+  path: knowledge/procedures/regex-verification.yaml
+- id: knowledge-test-acceptance-artifact
+  path: knowledge/procedures/test-acceptance-artifact.yaml
+- id: knowledge-media-mcp-routing
+  path: knowledge/patterns/media-mcp-routing.yaml
+- id: k-diagram-state-2026-12-11
+  path: knowledge/k-diagram-state-2026-12-11.yaml
 sources:
-  - id: source-wp15-systemfix
-    path: "sources/records/source-wp15-systemfix.yaml"
+- id: source-wp15-systemfix
+  path: sources/records/source-wp15-systemfix.yaml
+- id: src-diagram-review-2026-12-11
+  path: sources/records/src-diagram-review-2026-12-11.yaml
+cross_links:
+  knowledge:
+  - from: k-diagram-state-2026-12-11
+    ref: src-diagram-review-2026-12-11
+    rel: derived_from
+    evidence:
+    - 'k-diagram-state-2026-12-11.yaml: derived_from: [src-diagram-review-2026-12-11]'
+    - 'src-diagram-review-2026-12-11.yaml: abgeleitetes Wissen -> knowledge/k-diagram-state-2026-12-11.yaml'
+discipline_log:
+- date: '2026-12-11'
+  rule: evidence-protocol
+  action: external_review_recorded
+  ref: src-diagram-review-2026-12-11

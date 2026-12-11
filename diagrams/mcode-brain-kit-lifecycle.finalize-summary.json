@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\lifecycle.json",
+    "sha256": "d159bff0a5fb1f60b3da4590e4ba45de0bf49c43b1e14f8ca4c6a5d0ddfb58e6",
+    "bytes": 2315
+  },
+  "artifact": {
+    "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-lifecycle.html",
+    "sha256": "5a82e605c260314f41bf89e2613bf16a54ee81dcae1d2b065bbfaa15ea10fe09",
+    "bytes": 940488
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-lifecycle.finalize.json",
+    "summaryReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-lifecycle.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-lifecycle.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-11T11:30:55.392Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3251,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -33,10 +33,10 @@
     { "id": "m9", "from": "brain", "to": "agent", "y": 430, "label": "Records + Evidenz", "variant": "return" },
     { "id": "m10", "from": "agent", "to": "tools", "y": 460, "label": "Tool-Call", "variant": "emphasis" },
     { "id": "m11", "from": "tools", "to": "agent", "y": 490, "label": "Result", "variant": "return" },
-    { "id": "m12", "from": "agent", "to": "brain", "y": 520, "label": "Lock + Write", "variant": "security" },
-    { "id": "m13", "from": "brain", "to": "agent", "y": 550, "label": "Release", "variant": "return" },
-    { "id": "m14", "from": "agent", "to": "brain", "y": 580, "label": "Validate" },
-    { "id": "m15", "from": "brain", "to": "agent", "y": 610, "label": "FULL PASS", "variant": "return" },
+    { "id": "m12", "from": "agent", "to": "brain", "y": 520, "label": "Lock (acquire) + Write Records", "variant": "security" },
+    { "id": "m13", "from": "agent", "to": "brain", "y": 550, "label": "Validate (locked)" },
+    { "id": "m14", "from": "brain", "to": "agent", "y": 580, "label": "FULL PASS", "variant": "return" },
+    { "id": "m15", "from": "agent", "to": "brain", "y": 610, "label": "Release + git commit + push", "variant": "return" },
     { "id": "m16", "from": "agent", "to": "user", "y": 650, "label": "Antwort + Evidenz", "variant": "emphasis" }
   ],
   "activations": [
@@ -49,7 +49,7 @@
   ],
   "cards": [
     { "dot": "cyan", "title": "Korrigierter Pfad", "items": ["Hooks injizieren Routing-Kontext in den Agent-Prompt", "Agent sieht [MODELL-ROUTING], [SKILL-ROUTING] etc. direkt"] },
-    { "dot": "rose", "title": "Sicherheits-Grenzen", "items": ["Schreiben nur über Lock", "Validator muss FULL PASS liefern"] },
+    { "dot": "rose", "title": "Sicherheits-Grenzen", "items": ["Schreiben nur über Lock", "Validierung läuft im Lock, Release + Commit danach"] },
     { "dot": "emerald", "title": "Evidenz", "items": ["Records: Knowledge-ID + Source-ID + Locator", "Git commit + Push"] }
   ]
 }
