@@ -3,7 +3,7 @@
   "version": "1.0",
   "created": "2026-12-05T14:50:32",
   "source": "project-brain-starter (handoff 2026-12-05)",
-  "files": 71,
+  "files": 73,
   "entries": [
     {
       "path": ".gitattributes",
@@ -67,8 +67,8 @@
     },
     {
       "path": ".projekt-brain/brain.yaml",
-      "bytes": 3772,
-      "sha256": "97e17d946c99cc8b5eb583124628ea0420e11409343e9dcef3d325065e079a6f"
+      "bytes": 4365,
+      "sha256": "65811ee9ab96f1f5a77ebe0338fa62a83b324f47507e304980955045750b4861"
     },
     {
       "path": ".projekt-brain/inbox.yaml",
@@ -87,8 +87,8 @@
     },
     {
       "path": ".projekt-brain/schema.yaml",
-      "bytes": 4070,
-      "sha256": "dbf27587bf185fe587ca7bce9a42bdac6fdff4076ccb7eb97875f1df74f3e7d6"
+      "bytes": 7880,
+      "sha256": "1d6ab37fdd05999b5ef8123d884108d26cdf8a0270329ef50a6c63cbf2f2ff27"
     },
     {
       "path": ".projekt-brain/usage.yaml",
@@ -277,8 +277,8 @@
     },
     {
       "path": ".projekt-brain/tools/brain-lock.py",
-      "bytes": 2631,
-      "sha256": "de2a97d51bb4cdc21a028bf01c207b4e970f7ba87de7df7a8af42f2c67a2d6db"
+      "bytes": 9729,
+      "sha256": "818188359717a7f4e6fd9ebcb22ecedc2e17335455d6707a4e6ae4d9ac93a57a"
     },
     {
       "path": ".projekt-brain/tools/brain-preflight.py",
@@ -292,13 +292,13 @@
     },
     {
       "path": ".projekt-brain/tools/brain-search.py",
-      "bytes": 2946,
-      "sha256": "33d78780e275ebe313f51a41f4e10c989137e5acac40e398911dd5e534b8fcda"
+      "bytes": 8258,
+      "sha256": "a6d3f21bdfd9eb31d88330b6bc16806e77087d57e3ba798d92b68565b81bdd4d"
     },
     {
       "path": ".projekt-brain/tools/brain-validate.py",
-      "bytes": 22040,
-      "sha256": "ef74374dd6d5b43b0640de61cf73bbaed14fe5838e5b3c30f8c510656f1fe36b"
+      "bytes": 29546,
+      "sha256": "4c59decacf803243beb2b1b627538bb5a98c25ab256f3e252765cf9092ce24dd"
     },
     {
       "path": ".projekt-brain/tools/requirements.txt",
@@ -359,6 +359,16 @@
       "path": "onboarding/NEUES-PROJEKT.md",
       "bytes": 5704,
       "sha256": "714c120e2ce775070366e6e80e6aacd767e5fbc753e5cbaa846bb46046d79fa5"
+    },
+    {
+      "path": ".projekt-brain/tools/brain-core.py",
+      "bytes": 10720,
+      "sha256": "e8d3b4b51e13d64c1f85393b015015282f22fdaab32a9d1c983e9ac461f1e7df"
+    },
+    {
+      "path": ".projekt-brain/tools/brain-recall.py",
+      "bytes": 9334,
+      "sha256": "33c23ecd279abb48f4f19144cd529c32456a8c5a1e5b52bdfa4b304f22fd0f25"
     }
   ]
 }

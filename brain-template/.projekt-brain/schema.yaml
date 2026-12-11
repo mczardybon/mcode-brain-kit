@@ -1,9 +1,11 @@
 ---
 format: project-brain-schema
-version: "0.3"
+version: "0.4"
 enforcement: >
-  Dieses Schema beschreibt exakt das Format, das brain-validate.py und die Test-Runner
-  erzwingen. Wer ein Record anlegt, haelt sich daran; Abweichungen sind Testfehler.
+  Dieses Dokument beschreibt das Format, das brain-validate.py und die Test-Runner
+  erzwingen. Die maschinell geprueften Pflichtfelder stehen als Konstanten im
+  Validator (SOURCE_REQUIRED, KNOWLEDGE_REQUIRED, CLAIM_REQUIRED, ID_RE); die
+  optionalen Felder dieses Schemas werden geprueft, sobald sie gesetzt sind.
 serialization:
   - "YAML-Mapping pro Datei, keine Anker, Tags, Aliasse oder doppelten Schluessel."
   - "Zeitstempel als gequotete ISO-8601-Strings; unbekannte Werte null, nie erfunden."
@@ -12,11 +14,12 @@ record_types:
   source:
     path: sources/records/
     required: [id, type, title, uri, status, captured_at, capture, privacy]
+    optional: [trust_level, verified_at, tags]
     fields:
       id: "source-<thema>, z. B. source-db-pool-config"
       type: "article | book | paper | transcript | conversation | dataset | code | other"
       title: "Menschenlesbarer Titel (Deutsch)"
-      uri: "Relativer Pfad oder URL"
+      uri: "Relativer Pfad, chat:<id> oder URL"
       status: "inbox | processed | superseded | rejected"
       captured_at: "ISO-8601"
       capture:
@@ -25,6 +28,10 @@ record_types:
         completeness: "full | partial | unknown"
         notes: "Was tatsaechlich gelesen wurde"
       privacy: "private | public | restricted"
+      trust_level: >
+        Pflicht bei Web-Quellen (uri beginnt mit http): verified | unverified.
+        verified nur mit verified_at und tatsaechlich geoeffneter Seite.
+      verified_at: "ISO-8601, nur bei trust_level: verified"
   error_pattern:
     path: knowledge/error/
     required: [id, type, title, summary, status, updated_at, sources, related, tags, claims, privacy, fix_status, prevented_at]
@@ -48,15 +55,6 @@ record_types:
     fields:
       id: "router-<router>-<aufgabe>, z. B. router-skill-code-review"
       type: "router_expectation"
-      title: "Menschenlesbarer Titel (Deutsch)"
-      summary: "Kurze Beschreibung der Router-Erwartung (Deutsch)"
-      status: "active | tentative | stale | archived"
-      updated_at: "ISO-8601"
-      sources: "Liste von Source-IDs"
-      related: "Liste von Knowledge-IDs"
-      tags: "Liste"
-      claims: "Liste von Claim-Objekten"
-      privacy: "private | public | restricted"
       router: "skill | agent | model | mcp | plugin | project"
       task: "Test-Task-String"
       expected: "Erwarteter Router-Output"
@@ -65,6 +63,7 @@ record_types:
   knowledge:
     path: knowledge/<kind>/
     required: [id, type, title, summary, status, updated_at, sources, related, tags, claims, privacy]
+    optional: [aliases, confidence, review_after, superseded_by, supersedes, open_items]
     fields:
       id: "knowledge-<thema>, z. B. knowledge-db-timeout"
       type: "concept | entity | project | decision | procedure | synthesis | question | error | solution | pattern"
@@ -72,13 +71,18 @@ record_types:
       summary: "Kurze, retrieval-taugliche Zusammenfassung (Deutsch)"
       status: "active | tentative | stale | archived"
       updated_at: "ISO-8601"
-      sources: "Liste von Source-IDs"
+      sources: "Liste von Source-IDs, mindestens eine"
       related: "Liste von Knowledge-IDs"
-      tags: "Liste"
-      claims: "Liste von Claim-Objekten (siehe unten)"
+      tags: "Liste; ein Tag-Treffer wiegt in der Suche wie ein Titeltreffer plus eins"
+      aliases: "Liste alternativer Namen/Schreibweisen; ein Alias-Treffer wiegt wie ein Tag-Treffer plus eins"
+      claims: "Liste von Claim-Objekten (siehe unten); mindestens ein Claim braucht einen Locator"
       privacy: "private | public | restricted"
       archive_reason: "Pflicht bei status archived"
       supersedes: "Optional: IDs ersetzter Records"
+      superseded_by: "Optional: ID des Records, der diesen abgeloest hat (muss existieren)"
+      confidence: "Optional, Record-Ebene: high | medium | low | disputed"
+      review_after: "Optional: ISO-Datum; abgelaufen bei status active = Validatorfehler"
+      open_items: "Optional: offene Punkte, erscheinen im core-Block"
   claim:
     required: [text, confidence, evidence]
     fields:
@@ -86,7 +90,7 @@ record_types:
       confidence: "high | medium | low | disputed"
       basis: "source_statement | inference | user_preference | local_observation"
       evidence: "Liste von Source- oder Knowledge-IDs"
-      locators: "Liste {evidence, locator}; locator als datei:zeile, Pfad muss existieren"
+      locators: "Liste {evidence, locator}; locator als datei:zeile oder chat:<id>"
       contradicted_by: "Optional: IDs widersprechender Belege"
       superseded_by: "Optional: IDs, die diese Aussage abgeloest haben"
   activity:
@@ -97,6 +101,32 @@ record_types:
       actor: "Agent- oder Menschen-ID"
       knowledge_refs: "Liste"
       source_refs: "Liste"
+provenance:
+  rule: >
+    Jeder Wissens-Record braucht mindestens eine Quelle und mindestens einen Claim mit
+    Fundstelle (locators). Eine Quelle ohne Fundstelle ist ein Kandidat, kein Beleg.
+  web_trust:
+    rule: >
+      Web-Quellen (uri beginnt mit http) tragen trust_level. Ungepruefte Web-Inhalte
+      (trust_level: unverified) duerfen nicht als gesichertes Wissen gelten: ein Claim
+      mit confidence: high, der ausschliesslich auf unverified-Quellen steht, ist ein
+      Validatorfehler. Zweitbeleg oder verified-Quelle heben die Sperre auf.
+error_path:
+  rule: >
+    Validator-FAIL bedeutet Re-Work, niemals Rejected: der Lock bleibt stehen, die
+    Records werden repariert, danach wird erneut validiert. Erst FULL PASS erlaubt das
+    Release. Rejected ist ausschliesslich ein Record-Status fuer Quellen.
+  states:
+    locked: "Schreib-Lock der eigenen Sitzung aktiv"
+    written: "Records geschrieben, noch nicht validiert"
+    validated: "FULL PASS im Lock erreicht"
+    released: "Lock frei, Commit/Push erlaubt"
+    rework: "FAIL im Lock: reparieren, erneut validieren, Lock behalten"
+search_weights:
+  note: >
+    brain-recall.py gewichtet Treffer: id 6, aliases 5, tags 4, title 3, summary 2.
+    Mindestpunktzahl je Treffer: 3. Budget der Injektion: 3 Treffer / 1200 Zeichen
+    (BRAIN_RECALL_LIMIT, BRAIN_RECALL_BUDGET).
 forgetting:
   rule: >
     Vergessen ist Statuswechsel, kein Loeschen. Ein archivierter Record behaelt ID, Index-
@@ -116,9 +146,11 @@ id_convention:
 language_policy:
   brain_content: de
   code: en
-  enforced_by: "T16 in tools/test-brain (scans tools/)"
+  enforced_by: >
+    Sprachpruefung durch Review im Testlauf; eine automatische Woerterbuchpruefung
+    ist nicht Teil dieses Kits.
   scope_of_code_rule: >
     Code im Sinne dieser Regel sind Programme unter tools/ (Bezeichner, Kommentare,
     Docstrings, Fehlermeldungen, Testnamen). .minimax/ ist Projektkonfiguration: die
-    Skriptlogik dort ist Englisch, der an Agenten injizierte Vertragstext ist Brain-Inhalt
-    und bleibt Deutsch.
+    Skriptlogik dort ist Englisch, der an einen Agenten injizierte Vertragstext ist
+    Brain-Inhalt und bleibt Deutsch.

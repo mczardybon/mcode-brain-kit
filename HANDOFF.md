@@ -19,7 +19,7 @@ Ein zweites Brain im Projekt wird ebenfalls abgelehnt. Es gibt genau einen gült
 
 ## Sprache
 
-Brain-Inhalt Deutsch, Code Englisch — maschinell geprüft durch T16 in beiden Runnern.
+Brain-Inhalt Deutsch, Code Englisch — im Review geprüft, kein T16 im Kit.
 Ausnahme: `handoff/` bleibt in der Sprache des Besitzers.
 
 ## Wenn das Brain noch leer ist

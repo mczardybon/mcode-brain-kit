@@ -14,7 +14,13 @@ claims:
     confidence: high
     basis: user_preference
     evidence: [source-wp15-systemfix]
+    locators:
+      - evidence: source-wp15-systemfix
+        locator: "chat:wp15-systemfix"
   - text: "router-verify.py darf 'KEIN MODELL' nie mehr als PASS buchen; Media-Klassen erwarten den MCP-Pointer (minimax-design), sonst FAIL."
     confidence: high
     basis: local_observation
     evidence: [source-wp15-systemfix]
+    locators:
+      - evidence: source-wp15-systemfix
+        locator: "chat:wp15-systemfix"

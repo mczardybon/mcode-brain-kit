@@ -3,3 +3,9 @@
 {"ts": 1796985121, "session": "test-session-001", "turn": 0, "rule": "MUTATION_GATE", "detail": "Mutation blocked: preflight not done. Tool: write", "resolved": false}
 {"ts": 1796986073, "session": "test-session-001", "turn": 0, "rule": "MUTATION_GATE", "detail": "Mutation blocked: preflight not done. Tool: write", "resolved": false}
 {"ts": 1797016781, "session": "test-session-001", "turn": 0, "rule": "MUTATION_GATE", "detail": "Mutation blocked: preflight not done. Tool: write", "resolved": false}
+{"ts": 1797021468, "session": "test-session-001", "turn": 0, "rule": "MUTATION_GATE", "detail": "Mutation blocked: preflight not done. Tool: write", "resolved": false}
+{"ts": 1797021490, "session": "test-session-001", "turn": 0, "rule": "MUTATION_GATE", "detail": "Mutation blocked: preflight not done. Tool: write", "resolved": false}
+{"ts": 1797021757, "session": "test-session-001", "turn": 0, "rule": "MUTATION_GATE", "detail": "Mutation blocked: preflight not done. Tool: write", "resolved": false}
+{"ts": 1797021867, "session": "test-session-001", "turn": 0, "rule": "MUTATION_GATE", "detail": "Mutation blocked: preflight not done. Tool: write", "resolved": false}
+{"ts": 1797022098, "session": "test-session-001", "turn": 0, "rule": "MUTATION_GATE", "detail": "Mutation blocked: preflight not done. Tool: write", "resolved": false}
+{"ts": 1797022222, "session": "test-session-001", "turn": 0, "rule": "MUTATION_GATE", "detail": "Mutation blocked: preflight not done. Tool: write", "resolved": false}

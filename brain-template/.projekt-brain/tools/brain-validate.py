@@ -299,6 +299,115 @@ def validate_structural(root: Path, issues: list[str]) -> None:
         add_issue(issues, "log", "events list missing")
 
 
+CONFIDENCE_VALUES = {"high", "medium", "low", "disputed"}
+TRUST_VALUES = {"verified", "unverified"}
+NEGATIONS = ("nicht", "kein", "keine", "nie", "niemals", "verboten", "fehlt", "ohne")
+
+
+def _tokens(text: str) -> set[str]:
+    import re as _re
+    import unicodedata as _ud
+
+    folded = _ud.normalize("NFKC", str(text)).lower()
+    return {word for word in _re.split(r"[^0-9a-z\u00c0-\u024f]+", folded) if len(word) >= 4}
+
+
+def _polarity(item: dict[str, Any]) -> bool:
+    """True when the record's assertions are predominantly negative."""
+    text = " ".join(str(claim.get("text") or "") for claim in (item.get("claims") or [])
+                    if isinstance(claim, dict)).lower()
+    hits = sum(1 for word in NEGATIONS if word in text)
+    return hits > 0
+
+
+def validate_lifecycle(records: dict[str, dict[str, Any]], id_paths: dict[str, str],
+                       known_ids: set[str], issues: list[str]) -> None:
+    """Lifecycle fields: optional, but enforced once they are set."""
+    for rid, item in records.items():
+        where = id_paths.get(rid, rid)
+        level = item.get("confidence")
+        if level is not None and str(level) not in CONFIDENCE_VALUES:
+            add_issue(issues, where, "confidence not in " + ", ".join(sorted(CONFIDENCE_VALUES)))
+        due = item.get("review_after")
+        if due:
+            when = None
+            try:
+                when = dt.date.fromisoformat(str(due))
+            except ValueError:
+                add_issue(issues, where, "review_after is not an ISO date")
+            if when and str(item.get("status") or "active") == "active" and when <= dt.date.today():
+                add_issue(issues, where, "review overdue since " + str(when))
+        for key in ("superseded_by", "supersedes"):
+            value = item.get(key)
+            refs = value if isinstance(value, list) else ([value] if value else [])
+            for ref in refs:
+                if not isinstance(ref, str) or ref not in known_ids:
+                    add_issue(issues, where, key + " references unknown record " + str(ref))
+
+
+def validate_provenance(records: dict[str, dict[str, Any]], id_paths: dict[str, str],
+                        issues: list[str]) -> None:
+    """Every knowledge record needs a source with a finding place; web trust is explicit."""
+    trust: dict[str, str] = {}
+    for rid, item in records.items():
+        where = id_paths.get(rid, rid)
+        uri = str(item.get("uri") or "")
+        level = item.get("trust_level")
+        trust[rid] = str(level or "")
+        if uri.startswith(("http://", "https://")):
+            if str(level or "") not in TRUST_VALUES:
+                add_issue(issues, where, "web source needs trust_level (verified|unverified)")
+            elif str(level) == "verified" and not item.get("verified_at"):
+                add_issue(issues, where, "verified web source needs verified_at")
+    for rid, item in records.items():
+        where = id_paths.get(rid, rid)
+        if not where.startswith("knowledge/"):
+            continue
+        if not [s for s in (item.get("sources") or []) if isinstance(s, str) and s.strip()]:
+            add_issue(issues, where, "knowledge record has no source")
+        claims = [c for c in (item.get("claims") or []) if isinstance(c, dict)]
+        if not any(loc for claim in claims for loc in (claim.get("locators") or [])):
+            add_issue(issues, where, "no claim carries a locator (source without finding place)")
+        for claim in claims:
+            if str(claim.get("confidence")) != "high":
+                continue
+            evidence = [e for e in (claim.get("evidence") or []) if isinstance(e, str)]
+            if not evidence:
+                continue
+            levels = [trust.get(ref) for ref in evidence]
+            web_levels = [value for value in levels if value]
+            others = [ref for ref in evidence if trust.get(ref) is None]
+            if "unverified" in web_levels and "verified" not in web_levels and not others:
+                add_issue(issues, where,
+                          "high confidence resting only on unverified web sources")
+
+
+def contradiction_report(records: dict[str, dict[str, Any]], id_paths: dict[str, str]) -> list[dict]:
+    """Candidate contradictions: overlapping subject, opposite polarity. Report only."""
+    findings: list[dict] = []
+    items = [(rid, item) for rid, item in records.items()
+             if id_paths.get(rid, "").startswith("knowledge/")
+             and str(item.get("status") or "active") == "active"]
+    for index, (rid_a, item_a) in enumerate(items):
+        text_a = str(item_a.get("title") or "") + " " + str(item_a.get("summary") or "")
+        set_a = _tokens(text_a)
+        for rid_b, item_b in items[index + 1:]:
+            set_b = _tokens(str(item_b.get("title") or "") + " " + str(item_b.get("summary") or ""))
+            if not set_a or not set_b:
+                continue
+            overlap = len(set_a & set_b) / len(set_a | set_b)
+            if overlap < 0.5:
+                continue
+            if _polarity(item_a) != _polarity(item_b):
+                findings.append({
+                    "a": rid_a,
+                    "b": rid_b,
+                    "overlap": round(overlap, 2),
+                    "hint": "Pruefen und den abgeloesten Record per superseded_by/status stale markieren.",
+                })
+    return findings
+
+
 def validate_full(root: Path, issues: list[str]) -> None:
     data: dict[Path, Any] = {}
     for path in yaml_files(root):
@@ -339,6 +448,7 @@ def validate_full(root: Path, issues: list[str]) -> None:
             add_issue(issues, "index", "record path does not point to YAML " + entry_path)
     records = record_files(root)
     record_data: dict[str, dict[str, Any]] = {}
+    id_paths: dict[str, str] = {}
     for path in records:
         if path_has_symlink(root, path):
             add_issue(issues, rel(root, path), "record/source target is a symlink")
@@ -353,6 +463,8 @@ def validate_full(root: Path, issues: list[str]) -> None:
         elif record_id in record_data:
             add_issue(issues, rel(root, path), "duplicate record id " + record_id)
         record_data[record_id] = item
+        if isinstance(record_id, str):
+            id_paths[record_id] = rel(root, path)
         required = SOURCE_REQUIRED if rel(root, path).startswith("sources/records/") else KNOWLEDGE_REQUIRED
         for field in required:
             if field not in item:
@@ -369,6 +481,8 @@ def validate_full(root: Path, issues: list[str]) -> None:
         if actual not in index_paths:
             add_issue(issues, "index", "orphan record " + actual)
     known_ids.update(record_data)
+    validate_lifecycle(record_data, id_paths, known_ids, issues)
+    validate_provenance(record_data, id_paths, issues)
     for entry_path in index_paths:
         target = root / entry_path
         if target.is_file() and target in record_data:
@@ -472,7 +586,7 @@ def validate_full(root: Path, issues: list[str]) -> None:
                     add_issue(issues, "privacy", rel(root, Path(current) / name) + " " + description)
 
 
-def validate(root: Path, degraded_ok: bool) -> int:
+def validate(root: Path, degraded_ok: bool, lock_session: str = "") -> int:
     issues: list[str] = []
     if not root.is_dir():
         print("Brain root: " + str(root))
@@ -481,12 +595,24 @@ def validate(root: Path, degraded_ok: bool) -> int:
     lock = root / ".write-lock"
     if lock.exists():
         owner = lock / "owner.yaml"
-        add_issue(issues, "lock", "active foreign/stuck .write-lock" + (" (owner.yaml present)" if owner.is_file() else ""))
+        owner_text = ""
+        if owner.is_file():
+            try:
+                owner_text = owner.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                owner_text = ""
+        own = bool(lock_session) and lock_session in owner_text
+        if not own:
+            add_issue(issues, "lock", "active foreign/stuck .write-lock"
+                      + (" (owner.yaml present)" if owner.is_file() else ""))
+        else:
+            print("Lock: held by this session (" + lock_session + "), validation allowed")
     validate_full(root, issues)
     mode = "FULL (pyyaml)" if HAS_YAML else "FULL (bundled yaml_min)"
     print("Brain root: " + str(root))
     print("Validation mode: " + mode)
-    print("Checks: YAML, required fields, IDs, index/record coverage, evidence/related references, privacy, raw immutability, log invariants, lock state")
+    print("Checks: YAML, required fields, IDs, index/record coverage, evidence/related references, "
+          "lifecycle fields, provenance/web trust, privacy, raw immutability, log invariants, lock state")
     if issues:
         print("RESULT: FAIL")
         for issue in issues:
@@ -496,12 +622,47 @@ def validate(root: Path, degraded_ok: bool) -> int:
     return 0
 
 
+def report_contradictions(root: Path) -> int:
+    """Report only: candidate contradictions between active knowledge records."""
+    data: dict[Path, Any] = {}
+    for path in record_files(root):
+        try:
+            data[path] = load(path)
+        except Exception:
+            continue
+    records: dict[str, dict[str, Any]] = {}
+    id_paths: dict[str, str] = {}
+    for path, item in data.items():
+        if not isinstance(item, dict):
+            continue
+        rid = item.get("id")
+        if isinstance(rid, str):
+            records[rid] = item
+            id_paths[rid] = rel(root, path)
+    findings = contradiction_report(records, id_paths)
+    if not findings:
+        print("CONTRADICTIONS: none")
+        return 0
+    print("CONTRADICTIONS: " + str(len(findings)))
+    for finding in findings:
+        print("  - " + finding["a"] + " <> " + finding["b"]
+              + " (overlap " + str(finding["overlap"]) + "): " + finding["hint"])
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--brain-root", required=True, type=Path)
     parser.add_argument("--degraded-ok", action="store_true", help="Allow a structural-only result when PyYAML is unavailable")
+    parser.add_argument("--lock-session", default="",
+                        help="Session id whose own write lock does not fail validation")
+    parser.add_argument("--contradictions", action="store_true",
+                        help="Report candidate contradictions instead of validating")
     args = parser.parse_args()
-    return validate(args.brain_root.expanduser().resolve(), args.degraded_ok)
+    root = args.brain_root.expanduser().resolve()
+    if args.contradictions:
+        return report_contradictions(root)
+    return validate(root, args.degraded_ok, args.lock_session)
 
 
 if __name__ == "__main__":

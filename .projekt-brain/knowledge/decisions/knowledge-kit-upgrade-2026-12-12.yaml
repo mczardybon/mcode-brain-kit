@@ -1,0 +1,71 @@
+---
+id: knowledge-kit-upgrade-2026-12-12
+type: decision
+title: "Brain-Kit-Ausbau: automatischer Abruf, Erfassung, Kern-Kontext, Provenienz, Lock v2"
+summary: >
+  Der router-hook injiziert je Prompt die besten Projekt-Brain-Treffer
+  ([BRAIN-RECALL], 3 Treffer/1200 Zeichen), der stop-guard verlangt bei neuen
+  Erkenntnissen einen Record, brain.yaml traegt einen markierten core:-Block, die
+  Suche arbeitet index-first mit Gewichtung ueber ID/Alias/Tag/Titel/Summary, der
+  Validator erzwingt Quelle plus Fundstelle und Vertrauensstufen fuer Web-Quellen,
+  und der Lock wird atomar erworben und erst nach FULL PASS freigegeben.
+status: active
+updated_at: "2026-12-11T23:30:00+01:00"
+sources: [src-kit-upgrade-2026-12-12]
+related: [k-diagram-state-2026-12-11]
+tags: [kit, hooks, abruf, erfassung, kern-kontext, suche, provenance, lock, validator]
+aliases: [WP17, Brain-Ausbau, Kit-Ausbau]
+confidence: high
+privacy: private
+open_items:
+  - "Phase 3: die zehn Diagramme auf die neuen Zahlen und den Re-Work-Pfad ziehen."
+claims:
+  - text: "Der router-hook ruft brain-recall.py des Projekt-Brains bei jedem Prompt auf und injiziert die besten Treffer mit festem Budget; ein altes Brain ohne das Werkzeug injiziert nichts."
+    confidence: high
+    basis: local_observation
+    evidence: [src-kit-upgrade-2026-12-12]
+    locators:
+      - evidence: src-kit-upgrade-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+  - text: "Der stop-guard blockt einmal je Fingerprint, wenn die Antwort eine neue Erkenntnis nennt (Marker-Liste) und kein Record geschrieben wurde; der Ausweg-Marker und ein Record loesen die Blockade."
+    confidence: high
+    basis: local_observation
+    evidence: [src-kit-upgrade-2026-12-12]
+    locators:
+      - evidence: src-kit-upgrade-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+  - text: "Der Kern-Kontext liegt als markierter core:-Block in brain.yaml und wird bei jedem Prompt als eine Zeile injiziert; nur der Block zwischen den Markern wird ersetzt, der Rest bleibt byte-identisch."
+    confidence: high
+    basis: local_observation
+    evidence: [src-kit-upgrade-2026-12-12]
+    locators:
+      - evidence: src-kit-upgrade-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+  - text: "Die Suche ist index-first und gewichtet: id 6, aliases 5, tags 4, title 3, summary 2, Mindestpunktzahl 3; nicht indexierte Records werden nicht durchsucht, sondern gemeldet."
+    confidence: high
+    basis: local_observation
+    evidence: [src-kit-upgrade-2026-12-12]
+    locators:
+      - evidence: src-kit-upgrade-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+  - text: "Der Validator verlangt je Wissens-Record mindestens eine Quelle und mindestens einen Claim mit Fundstelle; Web-Quellen brauchen eine Vertrauensstufe, und hohe Konfidenz auf ausschliesslich ungeprueften Web-Quellen ist ein Fehler."
+    confidence: high
+    basis: local_observation
+    evidence: [src-kit-upgrade-2026-12-12]
+    locators:
+      - evidence: src-kit-upgrade-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+  - text: "Der Lock wird atomar erworben (Verzeichnis plus Eigentuemerdatei in einem Schritt), ein fremder Halter wird nie uebernommen, die Freigabe validiert zuerst und ein FAIL bedeutet Re-Work; --force ist entfernt und durch recover --confirm ersetzt."
+    confidence: high
+    basis: local_observation
+    evidence: [src-kit-upgrade-2026-12-12]
+    locators:
+      - evidence: src-kit-upgrade-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+  - text: "Die Testsuite umfasst nach dem Ausbau 15 Module; der Runner meldet 149 passed und 1 skipped (der Skip ist der fehlende run-tests.py im Template). Die Gesamtzahl der Assertions waechst mit dem Manifest, weil T01 jede Manifest-Datei einzeln prueft."
+    confidence: high
+    basis: local_observation
+    evidence: [src-kit-upgrade-2026-12-12]
+    locators:
+      - evidence: src-kit-upgrade-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"

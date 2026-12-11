@@ -126,7 +126,7 @@ def run(ctx: dict):
                 "confidence": "high",
                 "basis": "local_observation",
                 "evidence": ["source-e2e-auto"],
-                "locators": [],
+                "locators": [{"evidence": "source-e2e-auto", "locator": "chat:e2e-auto"}],
             }],
             "privacy": "private",
         }

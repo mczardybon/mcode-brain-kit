@@ -97,16 +97,16 @@ def run(ctx: dict):
             errors.append(f"T03: wrong confirm should fail rc={rc} lock_intact={lock_still_there}")
             print(f"  [FAIL] wrong confirm: rc={rc}")
 
-        # --- Test 5: --force with correct --confirm (must release) ---
-        rc, out, err = run_lock(brain_dst, "--force", "--confirm", "test-agent")
+        # --- Test 5: --force is gone; recover with the exact owner releases ---
+        rc, out, err = run_lock(brain_dst, "recover", "--confirm", "test-agent")
         lock_gone = not (brain_dst / ".write-lock" / "owner.yaml").exists()
         if rc == 0 and lock_gone:
             passed += 1
-            print("  [PASS] correct --confirm released lock (rc=0, lock removed)")
+            print("  [PASS] recover --confirm <owner> released the lock")
         else:
             failed += 1
-            errors.append(f"T03: correct confirm should release rc={rc} lock_gone={lock_gone}")
-            print(f"  [FAIL] correct confirm: rc={rc}")
+            errors.append(f"T03: recover should release rc={rc} lock_gone={lock_gone}")
+            print(f"  [FAIL] recover: rc={rc}")
     finally:
         shutil.rmtree(str(tmpdir), ignore_errors=True)
 

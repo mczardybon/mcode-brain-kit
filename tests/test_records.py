@@ -50,7 +50,8 @@ def create_test_records(brain_dir: Path) -> tuple:
                 "confidence": "high",
                 "basis": "local_observation",
                 "evidence": ["source-test-auto-created"],
-                "locators": [],
+                "locators": [{"evidence": "source-test-auto-created",
+                              "locator": "chat:test-auto-created"}],
             }
         ],
         "privacy": "private",

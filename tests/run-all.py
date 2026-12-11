@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Master test runner for the mcode-test-brain distribution package.
 
-Runs all test modules T01-T08 and reports a summary.
+Runs all test modules T01-T14 and reports a summary.
 Exit code: 0 if all tests pass, 1 if any test fails.
 """
 import importlib
@@ -57,6 +57,13 @@ def main():
         "test_hooks",
         "test_routers",
         "test_e2e_lifecycle",
+        "test_recall",
+        "test_core",
+        "test_search_v2",
+        "test_lifecycle",
+        "test_provenance",
+        "test_capture_guard",
+        "test_lock_v2",
     ]
 
     total_passed = 0

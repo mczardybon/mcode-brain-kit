@@ -40,7 +40,8 @@ arbeiten. `READY (fallback parser)` oder `NOT READY` müssen im Bericht ausdrüc
   Kommentare, Docstrings, Fehlermeldungen, Testnamen, Konfigurations-Schlüssel.
 - YAML-Schlüssel bleiben englisch (Maschinenschnittstelle); menschenlesbare Werte und
   Beschreibungen sind Deutsch.
-- Die Test-Runner prüfen diese Regel (T16). Ein Verstoß ist ein Testfehler, keine Stilfrage.
+- Eine automatische Wörterbuchprüfung ist nicht Teil des Kits; ein Verstoß ist ein
+  Review-Fehler, keine Stilfrage.
 - Ausnahme `handoff/`: Dieses täglich gelesene Protokoll bleibt in der Sprache seines
   Besitzers.
 

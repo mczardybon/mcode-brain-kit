@@ -1,0 +1,30 @@
+---
+id: src-kit-upgrade-2026-12-12
+type: conversation
+title: "Nutzerauftrag: Brain-Kit-Ausbau (Abruf, Erfassung, Kern-Kontext, Provenienz, Lock)"
+uri: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+status: processed
+captured_at: "2026-12-11T23:30:00+01:00"
+published_at: null
+privacy: private
+tags: [auftrag, kit, hooks, abruf, erfassung, lock, validator]
+capture:
+  kind: user_statement
+  snapshot_path: null
+  completeness: full
+  notes: >
+    Der Nutzer hat den Ausbau in acht Punkten beauftragt (automatischer Abruf ueber
+    den router-hook, erzwungene Erfassung im stop-guard, Kern-Kontext als Abschnitt
+    in brain.yaml, Tags/Aliase in Schema und Suche, Lebenszyklusfelder, inhaltlich
+    verschaerfter Validator, Lock-Vorschlag, Preflight nur messen) und die
+    Empfehlungen zu allen offenen Entscheidungen angenommen. Fest vorgegeben:
+    genau ein Projekt-Brain, kein globales Brain, keine neuen Ebenen, Migration
+    statt Bruch, Windows und Linux bleiben unterstuetzt.
+decisions:
+  - "Lock/Validator: der Validator duldet den eigenen Lock (--lock-session); fremde Locks bleiben Fehler."
+  - "Fehlerpfad: Validator-FAIL = Re-Work, der Lock bleibt; rejected ist nur ein Record-Status."
+  - "Kern-Kontext: Abschnitt core: in brain.yaml, markiert und atomar geschrieben."
+  - "Budget der Injektion: 3 Treffer / 1200 Zeichen, per ENV uebersteuerbar."
+  - "Erfassungs-Signale: kurze Marker-Liste, einmal je Fingerprint, Ausweg-Marker bleibt."
+  - "Web-Vertrauen: zwei Stufen (verified/unverified) plus verified_at."
+  - "Semantische Suche: nur Flag, keine Installation, kein Index-Artefakt."

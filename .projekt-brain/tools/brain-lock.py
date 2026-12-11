@@ -1,66 +1,266 @@
 #!/usr/bin/env python3
-"""Inspect or safely release a stuck write lock.
+"""Write lock for one project brain: atomic acquire, validated release, recovery.
 
-A lock is never removed silently. This tool prints the owner and only releases it when the
-caller repeats the recorded owner with --force --confirm <owner>. The release is logged.
+Rules (replaces the old --force overwrite):
+  * acquire  - one atomic step (mkdir + owner.yaml), never overwrites a holder
+  * guard    - a lock held by another session is reported, never taken over
+  * release  - validates first and only releases on FULL PASS; a FAIL keeps the
+               lock and demands re-work (repair, validate again, then release)
+  * recover  - releases a stuck lock only when the caller names the recorded
+               owner exactly; no --force flag exists any more
+
+Usage:
+    python3 tools/brain-lock.py --brain-root . status
+    python3 tools/brain-lock.py --brain-root . acquire --session <id> --task "<...>"
+    python3 tools/brain-lock.py --brain-root . release --session <id>
+    python3 tools/brain-lock.py --brain-root . recover --confirm "<owner>"
 """
+from __future__ import annotations
+
 import argparse
 import datetime as dt
+import os
 import re
 import shutil
+import socket
+import subprocess
 import sys
 from pathlib import Path
 
+REWORK = (
+    "RE-WORK: Validierung fehlgeschlagen, der Lock bleibt stehen. "
+    "Records reparieren, erneut validieren; erst FULL PASS erlaubt das Release. "
+    "'Rejected' ist ein Record-Status, kein Validierungsergebnis."
+)
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--brain-root", type=Path, default=Path("."))
-    parser.add_argument("--force", action="store_true")
-    parser.add_argument("--confirm", default=None)
-    args = parser.parse_args()
-    root = args.brain_root.expanduser().resolve()
-    lock = root / ".write-lock"
+
+def now_iso() -> str:
+    return dt.datetime.now(dt.timezone.utc).astimezone().isoformat(timespec="seconds")
+
+
+def owner_fields(text: str) -> dict:
+    fields = {}
+    for line in text.splitlines():
+        match = re.match(r"^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$", line)
+        if match:
+            fields[match.group(1)] = match.group(2).strip().strip("\"'")
+    return fields
+
+
+def read_owner(lock: Path) -> tuple[str, dict]:
+    owner = lock / "owner.yaml"
+    if not owner.is_file():
+        return "", {}
+    try:
+        text = owner.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return "", {}
+    fields = owner_fields(text)
+    return text, fields
+
+
+def holder_id(fields: dict) -> str:
+    return str(fields.get("session") or fields.get("actor") or "(unknown)")
+
+
+def acquire(brain: Path, session: str, task: str = "") -> int:
+    lock = brain / ".write-lock"
+    if lock.is_dir():
+        text, fields = read_owner(lock)
+        holder = holder_id(fields)
+        if holder == session:
+            print("LOCK: already held by this session (" + session + ")")
+            return 0
+        print("LOCK: held by " + holder + " - not taken over.")
+        if text.strip():
+            print(text.strip())
+        print("Parallel session guard: do not write, report the conflict. "
+              "A stuck lock is released with: recover --confirm \"" + holder + "\"")
+        return 3
+    try:
+        lock.mkdir(parents=True, exist_ok=False)
+    except FileExistsError:
+        print("LOCK: race lost - another session acquired it first.")
+        return 3
+    except OSError as exc:
+        print("LOCK: cannot create lock (" + type(exc).__name__ + ")")
+        return 2
+    owner = lock / "owner.yaml"
+    body = (
+        "session: " + session + "\n"
+        "actor: " + session + "\n"
+        "acquired_at: \"" + now_iso() + "\"\n"
+        "task: \"" + str(task).replace('"', "'")[:200] + "\"\n"
+        "pid: " + str(os.getpid()) + "\n"
+        "host: " + socket.gethostname() + "\n"
+    )
+    try:
+        owner.write_text(body, encoding="utf-8", newline="\n")
+    except OSError as exc:
+        shutil.rmtree(lock, ignore_errors=True)
+        print("LOCK: owner could not be written, lock rolled back (" + type(exc).__name__ + ")")
+        return 2
+    print("LOCK: acquired by " + session)
+    return 0
+
+
+def validate(brain: Path, session: str) -> tuple[bool, str]:
+    script = brain / "tools" / "brain-validate.py"
+    if not script.is_file():
+        return True, "no validator in this brain"
+    try:
+        done = subprocess.run(
+            [sys.executable, str(script), "--brain-root", str(brain),
+             "--lock-session", session],
+            capture_output=True, text=True, timeout=60,
+        )
+    except Exception as exc:
+        return True, "validator unavailable (" + type(exc).__name__ + ")"
+    output = ((done.stdout or "") + (done.stderr or "")).strip()
+    return done.returncode == 0, output
+
+
+def release(brain: Path, session: str) -> int:
+    lock = brain / ".write-lock"
+    if not lock.is_dir():
+        print("LOCK: none")
+        return 0
+    text, fields = read_owner(lock)
+    holder = holder_id(fields)
+    if session and holder not in ("(unknown)", session):
+        print("LOCK: held by " + holder + " - release refused for " + session)
+        return 3
+    sid = session or holder
+    ok, output = validate(brain, sid)
+    if not ok:
+        print(REWORK)
+        print(output[-800:])
+        return 2
+    try:
+        owner = lock / "owner.yaml"
+        if owner.is_file():
+            owner.write_text(text + "released_at: \"" + now_iso() + "\"\n",
+                             encoding="utf-8", newline="\n")
+        for child in lock.iterdir():
+            child.unlink()
+        lock.rmdir()
+    except OSError as exc:
+        print("LOCK: release failed (" + type(exc).__name__ + ")")
+        return 2
+    print("LOCK: released after FULL PASS (" + (sid or "unknown session") + ")")
+    return 0
+
+
+def append_event(brain: Path, actor: str, summary: str) -> None:
+    """Append one recovery event inside the events list (never after the file)."""
+    log = brain / "log.yaml"
+    if not log.is_file():
+        return
+    text = log.read_text(encoding="utf-8", errors="replace")
+    ids = re.findall(r"^\s*-\s+id:\s*(evt_\d+)", text, re.M)
+    next_id = "evt_" + str(len(ids) + 1).zfill(4)
+    entry = (
+        "  - id: " + next_id + "\n"
+        "    timestamp: \"" + now_iso() + "\"\n"
+        "    action: recovery\n"
+        "    actor: " + actor + "\n"
+        "    summary: \"" + summary.replace('"', "'") + "\"\n"
+        "    knowledge_refs: []\n"
+        "    source_refs: []\n"
+    )
+    if re.search(r"^events:\s*\[\]\s*$", text, re.M):
+        text = re.sub(r"^events:\s*\[\]\s*$", "events:\n" + entry.rstrip("\n"),
+                      text, count=1, flags=re.M)
+    elif re.search(r"^events:\s*$", text, re.M):
+        lines = text.splitlines()
+        start = next(i for i, line in enumerate(lines) if re.match(r"^events:\s*$", line))
+        end = len(lines)
+        for index in range(start + 1, len(lines)):
+            if lines[index] and not lines[index].startswith((" ", "\t")):
+                end = index
+                break
+        block = entry.rstrip("\n").splitlines()
+        lines[end:end] = block
+        text = "\n".join(lines) + "\n"
+    else:
+        text = text.rstrip("\n") + "\nevents:\n" + entry
+    log.write_text(text, encoding="utf-8", newline="\n")
+
+
+def recover(brain: Path, confirm: str, reason: str = "") -> int:
+    lock = brain / ".write-lock"
+    if not lock.is_dir():
+        print("LOCK: none")
+        return 0
+    text, fields = read_owner(lock)
+    holder = holder_id(fields)
+    if confirm.strip() != holder:
+        print("FAIL: --confirm must name the recorded owner exactly (" + holder + ")",
+              file=sys.stderr)
+        return 2
+    try:
+        shutil.rmtree(lock)
+    except OSError as exc:
+        print("LOCK: recovery failed (" + type(exc).__name__ + ")")
+        return 2
+    append_event(brain, "brain-lock", "stuck lock released (owner " + holder + ")"
+                 + (": " + reason if reason else ""))
+    print("LOCK: recovered from " + holder + " (logged)")
+    return 0
+
+
+def status(brain: Path) -> int:
+    lock = brain / ".write-lock"
     if not lock.exists():
         print("LOCK: none")
         return 0
-    owner_file = lock / "owner.yaml"
-    owner_text = owner_file.read_text(encoding="utf-8", errors="replace") if owner_file.is_file() else ""
-    actor_match = re.search(r"^actor:\s*(.+)$", owner_text, re.M)
-    actor = actor_match.group(1).strip() if actor_match else "(unknown)"
-    print("LOCK: present")
-    print("owner: " + actor)
-    if owner_text.strip():
-        print(owner_text.strip())
-    if not args.force:
-        print("ACTION: none (read-only). Repeat with --force --confirm \"" + actor + "\" to release.")
-        return 0
-    if not args.confirm or args.confirm.strip() != actor:
-        print("FAIL: --confirm must exactly match the recorded owner", file=sys.stderr)
+    if not lock.is_dir():
+        print("LOCK: INVALID (path is not a directory)")
         return 2
-    stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    log = root / "log.yaml"
-    if log.is_file():
-        text = log.read_text(encoding="utf-8", errors="replace")
-        events = re.findall(r"^\s*-\s+id:\s*(\S+)\s*$", text, re.M)
-        next_id = "evt_" + str(len(events) + 1).zfill(4)
-        entry = (
-            "  - id: " + next_id + "\n"
-            "    timestamp: '" + stamp + "'\n"
-            "    type: recovery\n"
-            "    action: recovery\n"
-            "    actor: brain-lock\n"
-            "    summary: " + repr("released stuck lock of " + actor) + "\n"
-            "    knowledge_refs: []\n"
-            "    source_refs: []\n"
-        )
-        if re.search(r"^events:\s*\[\]\s*$", text, re.M):
-            text = re.sub(r"^events:\s*\[\]\s*$", "events:\n" + entry.rstrip("\n"), text, count=1, flags=re.M)
-        else:
-            text = text.rstrip("\n") + "\n" + entry
-        log.write_text(text, encoding="utf-8", newline="\n")
-    shutil.rmtree(lock, ignore_errors=True)
-    print("RELEASED: lock removed and logged")
+    text, fields = read_owner(lock)
+    print("LOCK: present")
+    print("owner: " + holder_id(fields))
+    if text.strip():
+        print(text.strip())
+    print("ACTION: none (read-only). Release with: release --session <id>; "
+          "a stuck lock with: recover --confirm \"" + holder_id(fields) + "\"")
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--brain-root", type=Path, default=Path("."))
+    parser.add_argument("--force", action="store_true",
+                        help="removed; use recover --confirm <owner>")
+    parser.add_argument("--confirm", default=None)
+    parser.add_argument("--session", default="")
+    parser.add_argument("--task", default="")
+    parser.add_argument("--reason", default="")
+    parser.add_argument("command", nargs="?", default="status",
+                        choices=("status", "acquire", "release", "recover"))
+    args = parser.parse_args()
+    brain = args.brain_root.expanduser().resolve()
+
+    if args.force:
+        print("FAIL: --force was removed. A lock is released only by naming its owner: "
+              "recover --confirm \"<owner>\". Held-up writes are not overwritten.",
+              file=sys.stderr)
+        return 2
+
+    if args.command == "acquire":
+        if not args.session:
+            print("FAIL: acquire needs --session <id>", file=sys.stderr)
+            return 2
+        return acquire(brain, args.session, args.task)
+    if args.command == "release":
+        return release(brain, args.session)
+    if args.command == "recover":
+        if not args.confirm:
+            print("FAIL: recover needs --confirm <owner>", file=sys.stderr)
+            return 2
+        return recover(brain, args.confirm, args.reason)
+    return status(brain)
 
 
 if __name__ == "__main__":

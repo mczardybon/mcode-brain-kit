@@ -13,7 +13,7 @@ gebündelten Parser `tools/yaml_min.py` und meldet `RESULT: READY (fallback pars
 Diese Ausnahme gehört ausdrücklich in jeden Übergabebericht — der aktive Parser wird
 immer benannt.
 
-**Sprache:** Brain-Inhalt ist Deutsch, Code ist Englisch (T16 prüft das).
+**Sprache:** Brain-Inhalt ist Deutsch, Code ist Englisch (Review, kein Automatismus).
 
 
 Du bist der Coding-Agent für dieses Projekt. Das Projekt-Brain liegt unter `<projekt>/.projekt-brain`

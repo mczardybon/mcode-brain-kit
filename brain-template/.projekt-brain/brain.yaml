@@ -108,3 +108,18 @@ language_policy:
     Deutsch. Code (Skripte, Bezeichner, Kommentare, Fehlermeldungen, Testnamen,
     Konfigurations-Schluessel) ist Englisch. Ausnahme: handoff/ bleibt in der Sprache
     des Besitzers. Die Test-Runner pruefen diese Regel (T16).
+
+# >>> core (automatisch gepflegt: tools/brain-core.py)
+core:
+  updated_at: "2026-12-11T21:48:38+01:00"
+  summary: "3 Wissens-Records, 1 Quellen, 0 offene Punkte, letzter Logeintrag evt_0001"
+  records:
+    knowledge: 3
+    sources: 1
+  open_items:
+    []
+  key_records:
+    - "knowledge-media-mcp-routing: Media-Generierungsklassen per MCP (minimax-design) routen"
+    - "knowledge-regex-verification: RegEx-Regeln vor Anwendung verifizieren (tools/regex-check.py)"
+    - "knowledge-test-acceptance-artifact: Pruefbares Test-Artefakt pro Testprojekt (Report-Datei + Chat-Session)"
+# <<< core

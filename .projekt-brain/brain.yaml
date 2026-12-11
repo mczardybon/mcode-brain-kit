@@ -108,3 +108,20 @@ language_policy:
     Deutsch. Code (Skripte, Bezeichner, Kommentare, Fehlermeldungen, Testnamen,
     Konfigurations-Schluessel) ist Englisch. Ausnahme: handoff/ bleibt in der Sprache
     des Besitzers. Die Test-Runner pruefen diese Regel (T16).
+
+# >>> core (automatisch gepflegt: tools/brain-core.py)
+core:
+  updated_at: "2026-12-11T21:50:45+01:00"
+  summary: "5 Wissens-Records, 3 Quellen, 1 offene Punkte, letzter Logeintrag evt_0044"
+  records:
+    knowledge: 5
+    sources: 3
+  open_items:
+    - "Phase 3: die zehn Diagramme auf die neuen Zahlen und den Re-Work-Pfad ziehen."
+  key_records:
+    - "knowledge-kit-upgrade-2026-12-12: Brain-Kit-Ausbau: automatischer Abruf, Erfassung, Kern-Kontext, Provenienz, Lock v2"
+    - "k-diagram-state-2026-12-11: Stand der Archify-Diagramme nach Aussen-Review (11.12.2026)"
+    - "knowledge-media-mcp-routing: Media-Generierungsklassen per MCP (minimax-design) routen"
+    - "knowledge-regex-verification: RegEx-Regeln vor Anwendung verifizieren (tools/regex-check.py)"
+    - "knowledge-test-acceptance-artifact: Pruefbares Test-Artefakt pro Testprojekt (Report-Datei + Chat-Session)"
+# <<< core

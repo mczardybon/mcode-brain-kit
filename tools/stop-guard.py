@@ -260,8 +260,11 @@ def brain_validate_once(gate, root, brain, payload):
     if state.get("validation_blocked_fp") == fingerprint:
         return True
     try:
-        done = subprocess.run([sys.executable, str(validator), "--brain-root", str(brain)],
-                              capture_output=True, text=True, timeout=8)
+        command = [sys.executable, str(validator), "--brain-root", str(brain)]
+        session = str(payload.get("session_id") or payload.get("sessionId") or "")
+        if session:
+            command += ["--lock-session", session]
+        done = subprocess.run(command, capture_output=True, text=True, timeout=8)
     except Exception:
         return True
     if done.returncode == 0:
@@ -299,6 +302,22 @@ SUPPLEMENT_REASON = (
     "[BRAIN-AEFFUELLUNG] Diese Session hat das Projekt-Brain nicht beruehrt. Tue GENAU EINES: "
     "(1) halte neue Entscheidungen/Erkenntnisse via Lock-Protokoll in .projekt-brain/log.yaml "
     "(plus knowledge/, index.yaml) fest, oder (2) schliesse die Antwort mit dem Marker: "
+    "[brain-aeuffellung] keine neuen Entscheidungen"
+)
+
+# Rule 6 sharpened (WP17-2): an answer that states a new insight without a record
+# must be captured. Markers are deliberately short and stable; the escape marker
+# and one block per fingerprint keep the guard from nagging.
+INSIGHT_MARKERS = (
+    "entschieden", "entscheidung:", "ursache", "behoben", "kuenftig", "künftig",
+    "regel:", "ab jetzt", "gelernt", "wurzel",
+)
+CAPTURE_REASON = (
+    "[BRAIN-ERFASSUNG] Diese Antwort enthaelt eine neue Erkenntnis, aber es wurde kein Record "
+    "geschrieben. Tue GENAU EINES: (1) Record anlegen: .projekt-brain/knowledge/<kind>/<slug>.yaml "
+    "mit id, type, title, summary, status, updated_at, sources, related, tags, claims "
+    "(text/confidence/evidence + locators), privacy; dazu index.yaml-Eintrag und log.yaml-Event, "
+    "danach brain-validate.py bis FULL PASS. Oder (2) die Antwort schliessen mit: "
     "[brain-aeuffellung] keine neuen Entscheidungen"
 )
 
@@ -366,11 +385,18 @@ def check_answer_gate(payload, low):
         return True
 
 
-def brain_supplement_allowed(payload, low):
-    """Rule 6: the session must have filled the brain, or carry the marker.
+def insight_hits(low):
+    """Return the insight markers present in the answer (rule 6 gating)."""
+    return [marker for marker in INSIGHT_MARKERS if marker in low]
 
-    Blocks at most once per (session, brain-fingerprint). Any error keeps the
-    stop alive (hook problems never block).
+
+def brain_supplement_allowed(payload, low):
+    """Rule 6: a new insight without a record must be captured.
+
+    Blocks at most once per (session, brain-fingerprint). The block fires when the
+    brain fingerprint did not change during the turn *and* the answer states an
+    insight; the escape marker or a written record releases it. BRAIN_SUPPLEMENT=0
+    disables the check. Any error keeps the stop alive (hook problems never block).
     """
     try:
         if os.environ.get("BRAIN_SUPPLEMENT", "1") == "0":
@@ -405,10 +431,14 @@ def brain_supplement_allowed(payload, low):
             return True
         if entry.get("blocked"):
             return True
+        hits = insight_hits(low)
+        if not hits:
+            # Nothing recorded, but nothing claimed either: not a capture case.
+            return True
         entry["blocked"] = True
         entry["ts"] = int(time.time())
         gate.supplement_write_state(state)
-        sys.stderr.write(SUPPLEMENT_REASON + "\n")
+        sys.stderr.write(CAPTURE_REASON + " (Marker: " + ", ".join(hits) + ")\n")
         return False
     except Exception:
         return True

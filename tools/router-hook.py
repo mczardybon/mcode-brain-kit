@@ -21,6 +21,19 @@ import time
 from importlib.machinery import SourceFileLoader
 
 TOOLS = os.path.join(os.path.expanduser("~"), ".minimax", "tools")
+
+
+def force_utf8():
+    """Write UTF-8 regardless of the Windows pipe code page (cp1252 mangles '·')."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
+
+force_utf8()
+
 ROUTER = os.path.join(TOOLS, "model-router.py")
 PROBE = os.path.join(TOOLS, "router-probe.py")
 AGENT_ROUTER = os.path.join(TOOLS, "agent-router.py")
@@ -111,6 +124,34 @@ def session_model(sid):
         if msg.get("role") == "assistant" and (msg.get("model") or msg.get("responseModel")):
             return str(msg.get("model"))
     return None
+
+
+def brain_recall(payload, prompt):
+    """Inject the best project-brain records before any routing line.
+
+    The engine ships with the project brain (tools/brain-recall.py); an older
+    brain without it injects nothing. Budget: BRAIN_RECALL_LIMIT (default 3)
+    and BRAIN_RECALL_BUDGET (default 1200 characters), BRAIN_RECALL=0 disables.
+    Errors never block a chat (Exit-0 discipline).
+    """
+    if os.environ.get("BRAIN_RECALL", "1") == "0":
+        return
+    try:
+        root = payload.get("cwd") or payload.get("project_root") or os.getcwd()
+        engine = os.path.join(str(root), ".projekt-brain", "tools", "brain-recall.py")
+        if not os.path.isfile(engine):
+            return
+        limit = int(os.environ.get("BRAIN_RECALL_LIMIT", "3"))
+        budget = int(os.environ.get("BRAIN_RECALL_BUDGET", "1200"))
+        rc = SourceFileLoader("brain_recall_hook", engine).load_module()
+        hits = rc.recall(os.path.join(str(root), ".projekt-brain"), str(prompt)[:2000],
+                         limit=limit)
+        block = rc.render(hits, budget=budget)
+        if block:
+            print(block)
+            log("brain-recall hits=" + str(len(hits)))
+    except Exception as exc:
+        log("brain-recall ERR " + repr(exc))
 
 
 def agent_routing(event, prompt):
@@ -218,6 +259,9 @@ def main():
         )
         log("no prompt, sid=" + str(sid) + " keys=" + ",".join(sorted(payload.keys())))
         return 0
+
+    # WP17: automatic brain recall first - the model must not decide whether to search.
+    brain_recall(payload, prompt)
 
     # WP16: the [CAPABILITY-ROUTING] line is the authoritative PRIMARY line;
     # it is printed before the per-dimension detail lines.

@@ -1,6 +1,6 @@
 format: project-brain-index
 version: '0.2'
-updated_at: '2026-12-10T00:00:00Z'
+updated_at: '2026-12-11T21:49:23+01:00'
 knowledge:
 - id: knowledge-regex-verification
   path: knowledge/procedures/regex-verification.yaml
@@ -10,11 +10,15 @@ knowledge:
   path: knowledge/patterns/media-mcp-routing.yaml
 - id: k-diagram-state-2026-12-11
   path: knowledge/k-diagram-state-2026-12-11.yaml
+- id: knowledge-kit-upgrade-2026-12-12
+  path: knowledge/decisions/knowledge-kit-upgrade-2026-12-12.yaml
 sources:
 - id: source-wp15-systemfix
   path: sources/records/source-wp15-systemfix.yaml
 - id: src-diagram-review-2026-12-11
   path: sources/records/src-diagram-review-2026-12-11.yaml
+- id: src-kit-upgrade-2026-12-12
+  path: sources/records/src-kit-upgrade-2026-12-12.yaml
 cross_links:
   knowledge:
   - from: k-diagram-state-2026-12-11

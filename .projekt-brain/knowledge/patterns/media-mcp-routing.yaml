@@ -14,11 +14,20 @@ claims:
     confidence: high
     basis: local_observation
     evidence: [source-wp15-systemfix]
+    locators:
+      - evidence: source-wp15-systemfix
+        locator: "chat:wp15-systemfix"
   - text: "Generische Media-Regeln (video/audio/music/image) haben in den kuratierten Router-RegelListen die niedrigste Prioritaet; domanenspezifische Regeln (cutline, openchatcut, retouch-images) gewinnen bei Edit-, Retouch- und Track-Prompts."
     confidence: high
     basis: local_observation
     evidence: [source-wp15-systemfix]
+    locators:
+      - evidence: source-wp15-systemfix
+        locator: "chat:wp15-systemfix"
   - text: "Ein Text-LLM wird nur als optionale Analyse vorhandener Medien genannt, nicht zur Generierung."
     confidence: high
     basis: local_observation
     evidence: [source-wp15-systemfix]
+    locators:
+      - evidence: source-wp15-systemfix
+        locator: "chat:wp15-systemfix"

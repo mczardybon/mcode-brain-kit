@@ -24,6 +24,7 @@ import shutil
 import subprocess
 import sys
 import time
+from importlib.machinery import SourceFileLoader
 from pathlib import Path
 
 VERSION = 2
@@ -733,6 +734,47 @@ def ensure_brain(root, data):
 
 
 # ----------------------------------------------------------------------- modes
+# ------------------------------------------------------- core context (WP17-3)
+def core_module(root):
+    """Load the brain's core helper; older brains simply have none."""
+    path = Path(root) / ".projekt-brain" / "tools" / "brain-core.py"
+    if not path.is_file():
+        return None
+    try:
+        return SourceFileLoader("brain_core_gate", str(path)).load_module()
+    except Exception:
+        log("core module load failed")
+        return None
+
+
+def emit_core(root):
+    """Inject the short project summary on every prompt (one line, capped)."""
+    module = core_module(root)
+    if module is None:
+        return
+    try:
+        line = module.core_line(root)
+    except Exception:
+        return
+    if line:
+        emit(line)
+
+
+def refresh_core(root, force=False):
+    """Regenerate the core block when it is missing or stale (12h)."""
+    module = core_module(root)
+    if module is None:
+        return
+    brain = Path(root) / ".projekt-brain"
+    try:
+        if not force and not module.core_stale(brain):
+            return
+        ok, detail = module.write_core(brain)
+        log("core refresh ok=%s detail=%s" % (ok, detail))
+    except Exception:
+        log("core refresh failed")
+
+
 def status_line(root, state, extra=""):
     if not (Path(root) / ".projekt-brain").is_dir():
         if state.get("autoinit") == "disabled":
@@ -875,6 +917,7 @@ def mode_contract(root, data, event):
     notice = project_notice(root, created_state)
     if notice:
         emit(notice)
+    refresh_core(root)
     log("event=%s mode=%s fast=%s deep=%s ms=%d root=%s" % (event, "fast+deep", fast_ok, deep_ok, ms, root))
     return 0
 
@@ -888,6 +931,7 @@ def mode_user_prompt(root, data):
         else:
             return 0
     record_supplement(root, data)
+    emit_core(root)
     path = state_path(root, data)
     ok, state = fresh(path)
     if ok:
@@ -1073,6 +1117,8 @@ def mode_post_tool(root, data):
     if done.returncode != 0:
         fail("Brain-Validator meldet Probleme (nur Hinweis, keine Blockade):\n"
              + ((done.stdout or "") + (done.stderr or ""))[-500:])
+        return 0
+    refresh_core(root, force=True)
     return 0
 
 
