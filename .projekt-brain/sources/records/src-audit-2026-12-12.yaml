@@ -1,0 +1,22 @@
+---
+id: src-audit-2026-12-12
+type: conversation
+title: "Nutzerauftrag: autonomer Vollaudit des Brain-Kits mit 12 Abnahmekriterien"
+uri: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+status: processed
+captured_at: "2026-12-11T23:50:00+01:00"
+published_at: null
+privacy: private
+tags: [auftrag, audit, abnahme, kriterien]
+capture:
+  kind: user_statement
+  snapshot_path: null
+  completeness: full
+  notes: >
+    Auftrag: das Projekt-Brain samt Zubehoer vollstaendig pruefen und reparieren,
+    autonom in einem Durchgang, ohne Rueckfragen. Zwoelf feste Abnahmekriterien
+    (Tests ohne Skip, sauberer Baum, Validator FULL PASS, Abrufquote, Erfassung,
+    Hook-Zeit, parallele Schreiber, Installation, Upgrade, Doku/Diagramme, ZIP,
+    Fehlerfaelle). Schwellen duerfen nicht gesenkt werden; nicht Erreichbares ist
+    mit Ursache und Ist-Wert zu berichten. Verboten: Loeschen, fremde Brains
+    aendern, echte Installation veraendern, globales Brain.

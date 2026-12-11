@@ -1,0 +1,68 @@
+---
+id: knowledge-audit-2026-12-12
+type: synthesis
+title: "Vollaudit 12.12.2026: Ergebnisse, Defekte, offene Kriterien"
+summary: >
+  Der Auditlauf hat vier echte Defekte gefunden und behoben: drei deutsche
+  Zeichenketten im Code (T16-Verstoss), eine Kurz-Anfrage ohne Suchtreffer
+  (Ein-Zeichen-Abfrage), fehlende Titel im Index (kit-eigener T09 schlug fehl)
+  und Testhygiene (der Hook-Test schrieb in brain-template). Die Suite steht bei
+  157 passed, 0 failed, 0 skipped; Abruf und Erfassung erreichen die Zielwerte;
+  parallele Schreiber, Installation, ZIP und die visuelle Diagrammpruefung sind
+  nicht abgeschlossen.
+status: active
+updated_at: "2026-12-11T23:50:00+01:00"
+sources: [src-audit-2026-12-12]
+related: [knowledge-kit-upgrade-2026-12-12, k-diagram-state-2026-12-11]
+tags: [audit, tests, recall, capture, lock, migration, offen]
+aliases: [Vollaudit, Abnahme 12.12.]
+confidence: high
+privacy: private
+open_items:
+  - "Kriterium 7 (parallele Schreiber): Lauf zeigt 114 von 200 Runden und einen verbliebenen Lock; Ursache noch nicht belegt."
+  - "Kriterium 8 (frische und wiederholte Installation): nicht ausgefuehrt."
+  - "Kriterium 10 (Diagramme selbst ansehen): nicht ausgefuehrt, nur Gate-Receipts."
+  - "Kriterium 11 (ZIP ohne Testartefakte): nicht erzeugt."
+claims:
+  - text: "Die Testsuite meldet 157 passed, 0 failed, 0 skipped in 16 Modulen; der bisherige Skip (run-tests.py im Template) ist behoben, weil das kit-eigene Testprogramm jetzt besteht."
+    confidence: high
+    basis: local_observation
+    evidence: [src-audit-2026-12-12]
+    locators:
+      - evidence: src-audit-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+  - text: "Drei Defekte wurden behoben und mit Tests belegt: deutsche Zeichenketten im Code (jetzt Daten in messages.yaml), Ein-Zeichen-Anfragen ohne Treffer (Rueckfall auf die Rohabfrage), fehlende Titel und Kurztexte im Index (kit-eigener T09)."
+    confidence: high
+    basis: local_observation
+    evidence: [src-audit-2026-12-12]
+    locators:
+      - evidence: src-audit-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+  - text: "Abruf auf einem 30-Fragen-Pruefsatz (12 umformuliert): Top-3 100 Prozent, exakte ID 100 Prozent, Alias 100 Prozent, Zeichenbudget eingehalten."
+    confidence: high
+    basis: local_observation
+    evidence: [src-audit-2026-12-12]
+    locators:
+      - evidence: src-audit-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+  - text: "Erfassungswaechter: 0 von 20 neutralen Antworten blockiert (Ziel hoechstens 1), 20 von 20 Antworten mit Erkenntnis erkannt (Ziel mindestens 90 Prozent)."
+    confidence: high
+    basis: local_observation
+    evidence: [src-audit-2026-12-12]
+    locators:
+      - evidence: src-audit-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+  - text: "Acht Fehlerfaelle verhalten sich regelkonform: defektes YAML, fehlender Validator, Absturz mitten im Schreiben, verwaister Lock, Index-Abweichung, Umlaute und Leerzeichen im Pfad, 1000 Records (8,8 s), nicht erreichbarer Push."
+    confidence: high
+    basis: local_observation
+    evidence: [src-audit-2026-12-12]
+    locators:
+      - evidence: src-audit-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"
+  - text: "Der Upgrade-Weg ist belegt: ein Brain im alten Stand faellt auf FAIL, der Trockenlauf schreibt nichts, --apply erreicht FULL PASS, und die Record-IDs bleiben unveraendert."
+    confidence: high
+    basis: local_observation
+    evidence: [src-audit-2026-12-12]
+    locators:
+      - evidence: src-audit-2026-12-12
+        locator: "chat:mvs_06518ca21928470687d1f110ebae6d52"

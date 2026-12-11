@@ -41,3 +41,13 @@ events:
   - knowledge-kit-upgrade-2026-12-12
   source_refs:
   - src-kit-upgrade-2026-12-12
+- id: evt_0045
+  timestamp: '2026-12-11T23:50:00+01:00'
+  action: 'audit: 12 Kriterien geprueft; vier Defekte behoben (Sprachregel im Code,
+    Ein-Zeichen-Suche, Index-Titel, Testhygiene); Upgrade-Weg brain-migrate.py ergaenzt;
+    Suite 157 passed, 0 failed, 0 skipped; Kriterien 7, 8, 10, 11 offen.'
+  actor: mcode-agent (mvs_06518ca21928470687d1f110ebae6d52)
+  knowledge_refs:
+  - knowledge-audit-2026-12-12
+  source_refs:
+  - src-audit-2026-12-12
