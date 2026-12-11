@@ -66,6 +66,7 @@ def main():
         "test_lock_v2",
         "test_migration",
         "test_parallel",
+        "test_old_brain",
     ]
 
     total_passed = 0

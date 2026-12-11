@@ -28,6 +28,7 @@ import subprocess
 import sys
 import time
 from importlib.machinery import SourceFileLoader
+from pathlib import Path
 
 # --- Ausgabe immer UTF-8 (05.12.2026): Windows-Pipes nutzen sonst cp1252,
 # die App liest UTF-8 und zeigt sonst Ersatzzeichen statt Strich und Punkt.
@@ -243,6 +244,19 @@ def brain_fingerprint(brain):
     return hashlib.sha1(json.dumps(items).encode("utf-8")).hexdigest()[:16]
 
 
+def validator_supports(script: Path, flag: str) -> bool:
+    """True when the (possibly older) validator knows this flag.
+
+    Older project brains ship an older brain-validate.py; an unknown flag makes
+    argparse exit with status 2 and a usage message, which must never be
+    mistaken for a brain problem.
+    """
+    try:
+        return flag in script.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+
+
 def brain_validate_once(gate, root, brain, payload):
     """Run the validator when records changed; block at most once per content.
 
@@ -262,7 +276,7 @@ def brain_validate_once(gate, root, brain, payload):
     try:
         command = [sys.executable, str(validator), "--brain-root", str(brain)]
         session = str(payload.get("session_id") or payload.get("sessionId") or "")
-        if session:
+        if session and validator_supports(validator, "--lock-session"):
             command += ["--lock-session", session]
         done = subprocess.run(command, capture_output=True, text=True, timeout=8)
     except Exception:
