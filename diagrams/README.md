@@ -55,15 +55,18 @@ gebracht. Folgende Inkonsistenzen wurden aufgelöst:
 
 | Thema | Vorher | Jetzt (konsistent) |
 |---|---|---|
-| Testanzahl | „111 Tests" neben „104 passed" | „105 Tests: 104 passed, 1 skipped" (Runner-Beleg) |
+| Testanzahl | „111 Tests“ neben „104 passed“ | **150 Assertions in 15 Modulen: 149 passed, 1 skipped** (Runner-Beleg; 1 Skip = fehlendes run-tests.py im Template) |
 | Fehlerpfad | Lifecycle „Rejected" (terminal) vs. Workflow „re-Work" | Lifecycle „Hold (FAIL)" = Re-Work-Loop, Lock behalten; Workflow identisch |
 | Lock/Validierung | Release vor Validate (Sequenz/Workflow) | Reihenfolge überall: **Write → Validate (im Lock) → Release → Commit+Push** |
 | Preflight-Zeitpunkt | „vor jeder Antwort" (unpräzise) | **SessionStart (deep)** + **Brain-Gate pro Prompt (UserPromptSubmit)** |
-| Hooks (3 vs 4) | Architektur/Tree 3, Timeline/Waterfall 4 | Durchgehend: **brain-gate · attribution · router · stop-guard** |
+| Hooks | Architektur/Tree nannten 4 | Durchgehend: **6 Hook-Skripte in 15 Registrierungen** über 6 Events (Tabelle: `onboarding/HOOKS.md`) |
 | Router (3 von 7) | Klassendiagramm zeigte 3 | **alle 7 Routers** (model, agent, mcp, skill, project, plugin, capability) |
 | CapabilityRouter | „5 Dimensionen", aggregierte 2 | aggregiert **alle 5 Dimensionen** (Modell·MCP·Skill·Plugin·Agent), Kantenart = Aggregation (Legende passt) |
 | Komponenten (14 vs 13) | Timeline „14", Architektur 13 | beide **13 Komponenten, 13 Verbindungen** |
 | Tools-Modulzahl | „48 Module" | **38 aktive Module** (verifiziert) |
+| Automatischer Abruf | kein Hook rief `brain-search` | **`[BRAIN-RECALL]` je Prompt** (3 Treffer / 1200 Zeichen, Projekt-Brain) |
+| Kern-Kontext | keiner | **`core:`-Block in `brain.yaml`**, je Prompt als `[BRAIN-CORE]` geladen |
+| Lock | `--force --confirm` | **atomarer `acquire`, `release` erst nach FULL PASS, `recover --confirm`** |
 
 ### Gemessenes Timing (statt illustrativ)
 
@@ -72,8 +75,8 @@ Der Waterfall nutzt jetzt **reale Messwerte** für die brain-tools
 
 | Baustein | Messwert | Art |
 |---|---|---|
-| Hooks (UserPromptSubmit): attribution+router+skill+brain-gate | ~438 ms | gemessen |
-| brain-preflight (deep) | 212 ms | gemessen |
+| Hooks (UserPromptSubmit): attribution 228 + router 328 + skill-router 115 + brain-gate 94 | **765 ms** | gemessen |
+| brain-preflight (deep) | 87 ms (fast 65 ms) | gemessen |
 | brain-search | 106 ms | gemessen |
 | Lock (mkdir) | 33 ms | gemessen |
 | brain-validate (FULL) | 859 ms | gemessen |
@@ -87,11 +90,17 @@ früheren illustrativen 38 %-Wert — stärkt das Argument pro Kit.
 
 ### Quality-Profile
 
-7 Diagramme laufen auf `showcase`, `lifecycle` auf `standard`
-(dichteste Geometrie). Alle mit `archify finalize` + Browser-Check
+7 Diagramme laufen auf `showcase`, `lifecycle`, `class` und `erd` auf `standard`
+(dichteste Geometrie; `erd` kreuzt sonst zwei Beziehungen, `dataflow` braucht für
+`f8` einen eigenen `channelY`). Alle mit `archify finalize` + Browser-Check
 verifiziert (Gates: validate/deliver/check/browser-check = pass).
 
 ## Änderungslog
+
+- **12.12.2026 v3 (WP17):** Testzahlen auf 150 Assertions / 15 Module; Hooks auf
+  6 Skripte / 15 Registrierungen; `[BRAIN-RECALL]` und `[BRAIN-CORE]` ergänzt;
+  Lock-Ablauf auf atomaren Acquire + Release nach FULL PASS umgestellt;
+  Hook-Timing neu gemessen (765 ms); `dataflow` mit eigenem `channelY` für `f8`.
 
 - **11.12.2026 v2 (Review-Fixes):** Konsistenz-Fixes oben; Waterfall auf
   gemessene Werte; Class zeigt alle 7 Routers + 5-Dimensionen-Aggregation;

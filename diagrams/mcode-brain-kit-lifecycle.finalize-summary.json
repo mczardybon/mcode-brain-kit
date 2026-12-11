@@ -4,7 +4,7 @@
   "command": "finalize",
   "status": "pass",
   "type": "lifecycle",
-  "quality": "showcase",
+  "quality": "standard",
   "specification": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\lifecycle.json",
     "sha256": "d159bff0a5fb1f60b3da4590e4ba45de0bf49c43b1e14f8ca4c6a5d0ddfb58e6",
@@ -12,7 +12,7 @@
   },
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-lifecycle.html",
-    "sha256": "5a82e605c260314f41bf89e2613bf16a54ee81dcae1d2b065bbfaa15ea10fe09",
+    "sha256": "23d55fb21af2813f533c9691b2f94cb08ceb99ff4a45598cf89abce4821c3e22",
     "bytes": 940488
   },
   "gates": {
@@ -43,7 +43,7 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 3251,
+  "durationMs": 3016,
   "browserCheck": {
     "requested": true,
     "ran": true

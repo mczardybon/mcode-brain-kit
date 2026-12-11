@@ -6,10 +6,10 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "e2309fb3-cc90-47e9-92ab-533b427c8b19",
+  "deliveryReceiptId": "142cf883-199c-452e-a1bd-196eb7528a7a",
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-waterfall.html",
-    "sha256": "8ca189b65e0fa22fb7e8234a4abc5e9a48789a83aac2dc91af87749cd15a93e0",
+    "sha256": "ed1b7f04ae401ca3aa0452b7fc0c663358d5c14bd9c820e1adc6ec7eb9d00a71",
     "bytes": 938432
   },
   "state": {

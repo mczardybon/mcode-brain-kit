@@ -4,8 +4,8 @@
   "command": "finalize",
   "status": "pass",
   "type": "lifecycle",
-  "quality": "showcase",
-  "startedAt": "2026-12-11T19:38:07.204Z",
+  "quality": "standard",
+  "startedAt": "2026-12-11T20:54:05.910Z",
   "specification": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\lifecycle.json",
     "sha256": "d159bff0a5fb1f60b3da4590e4ba45de0bf49c43b1e14f8ca4c6a5d0ddfb58e6",
@@ -13,7 +13,7 @@
   },
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-lifecycle.html",
-    "sha256": "5a82e605c260314f41bf89e2613bf16a54ee81dcae1d2b065bbfaa15ea10fe09",
+    "sha256": "23d55fb21af2813f533c9691b2f94cb08ceb99ff4a45598cf89abce4821c3e22",
     "bytes": 940488
   },
   "stages": {
@@ -30,7 +30,7 @@
         "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\lifecycle.json",
         "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-lifecycle.html",
         "--quality",
-        "showcase",
+        "standard",
         "--json"
       ],
       "receipt": {
@@ -44,7 +44,7 @@
         "validation": {
           "checksPassed": 9,
           "checkCount": 9,
-          "compositionProfile": "showcase",
+          "compositionProfile": "standard",
           "compositionStatus": "pass",
           "errors": 0,
           "warnings": 0
@@ -54,7 +54,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 811,
+      "durationMs": 593,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\Marius\\.minimax\\skills\\archify\\bin\\archify.mjs",
@@ -63,12 +63,12 @@
         "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\lifecycle.json",
         "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-lifecycle.html",
         "--quality",
-        "showcase",
+        "standard",
         "--json"
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "696599a6-70fc-43f3-abfb-d6e8929b47cd",
+        "receiptId": "29843768-4a75-4e50-9dc3-d7dfbeab25e8",
         "ok": true,
         "command": "deliver",
         "type": "lifecycle",
@@ -79,13 +79,13 @@
           "bytes": 2315
         },
         "artifact": {
-          "sha256": "5a82e605c260314f41bf89e2613bf16a54ee81dcae1d2b065bbfaa15ea10fe09",
+          "sha256": "23d55fb21af2813f533c9691b2f94cb08ceb99ff4a45598cf89abce4821c3e22",
           "bytes": 940488
         },
         "validation": {
           "checksPassed": 9,
           "checkCount": 9,
-          "compositionProfile": "showcase",
+          "compositionProfile": "standard",
           "compositionStatus": "pass",
           "errors": 0,
           "warnings": 0
@@ -106,7 +106,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 236,
+      "durationMs": 229,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\Marius\\.minimax\\skills\\archify\\bin\\archify.mjs",
@@ -118,7 +118,7 @@
         "ok": true,
         "file": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-lifecycle.html",
         "artifact": {
-          "sha256": "5a82e605c260314f41bf89e2613bf16a54ee81dcae1d2b065bbfaa15ea10fe09",
+          "sha256": "23d55fb21af2813f533c9691b2f94cb08ceb99ff4a45598cf89abce4821c3e22",
           "bytes": 940488
         },
         "checks": [
@@ -172,7 +172,7 @@
         ],
         "composition": {
           "schemaVersion": 1,
-          "profile": "showcase",
+          "profile": "standard",
           "status": "pass",
           "summary": {
             "errors": 0,
@@ -236,13 +236,13 @@
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "696599a6-70fc-43f3-abfb-d6e8929b47cd"
+        "deliveryReceiptId": "29843768-4a75-4e50-9dc3-d7dfbeab25e8"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1631,
+      "durationMs": 1624,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\Marius\\.minimax\\skills\\archify\\bin\\archify.mjs",
@@ -260,10 +260,10 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "696599a6-70fc-43f3-abfb-d6e8929b47cd",
+        "deliveryReceiptId": "29843768-4a75-4e50-9dc3-d7dfbeab25e8",
         "artifact": {
           "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-lifecycle.html",
-          "sha256": "5a82e605c260314f41bf89e2613bf16a54ee81dcae1d2b065bbfaa15ea10fe09",
+          "sha256": "23d55fb21af2813f533c9691b2f94cb08ceb99ff4a45598cf89abce4821c3e22",
           "bytes": 940488
         },
         "state": {
@@ -294,10 +294,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "lifecycle",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1376,
               "diagramWidth": 1346,
@@ -348,10 +344,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "lifecycle",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1536,
               "diagramWidth": 1506,
@@ -402,10 +394,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "lifecycle",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1856,
               "diagramWidth": 1826,
@@ -456,10 +444,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "lifecycle",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1920,
               "diagramWidth": 1870,
@@ -563,10 +547,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "lifecycle",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1376,
               "diagramWidth": 1346,
@@ -617,10 +597,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "lifecycle",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1536,
               "diagramWidth": 1506,
@@ -671,10 +647,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "lifecycle",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1856,
               "diagramWidth": 1826,
@@ -725,10 +697,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "lifecycle",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1920,
               "diagramWidth": 1870,
@@ -784,10 +752,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "lifecycle",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1376,
               "diagramWidth": 1346,
@@ -838,10 +802,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "lifecycle",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1536,
               "diagramWidth": 1506,
@@ -892,10 +852,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "lifecycle",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1856,
               "diagramWidth": 1826,
@@ -946,10 +902,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "lifecycle",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1920,
               "diagramWidth": 1870,
@@ -1010,8 +962,8 @@
     "browserCheckReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-lifecycle.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-11T19:38:10.455Z",
-  "durationMs": 3251,
+  "finishedAt": "2026-12-11T20:54:08.927Z",
+  "durationMs": 3016,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

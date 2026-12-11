@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\erd.json",
+    "sha256": "1dff0f9a6f5fb034cb0ba621332ac1a3cc7e38823099e09fc666278946b57470",
+    "bytes": 4565
+  },
+  "artifact": {
+    "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-erd.html",
+    "sha256": "4e8798d8e587e1e78c1c5441aa706cab886b09570e64a2eca7e3a68b93f2aa5e",
+    "bytes": 960398
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-erd.finalize.json",
+    "summaryReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-erd.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-erd.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-11T11:30:55.392Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3505,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

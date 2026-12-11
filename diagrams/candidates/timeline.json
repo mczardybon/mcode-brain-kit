@@ -10,23 +10,119 @@
     "quality_profile": "showcase"
   },
   "lanes": [
-    { "id": "hooks", "label": "Hooks" },
-    { "id": "agent", "label": "Agent" },
-    { "id": "brain", "label": "Brain" },
-    { "id": "git", "label": "Git" }
+    {
+      "id": "hooks",
+      "label": "Hooks"
+    },
+    {
+      "id": "agent",
+      "label": "Agent"
+    },
+    {
+      "id": "brain",
+      "label": "Brain"
+    },
+    {
+      "id": "git",
+      "label": "Git"
+    }
   ],
   "events": [
-    { "id": "session_start", "at": "2026-12-11T13:00:00+01:00", "title": "SessionStart", "detail": "Hooks feuern: Preflight, 7 Routers, Attribution", "lane": "hooks", "kind": "change" },
-    { "id": "preflight", "at": "2026-12-11T13:00:01+01:00", "title": "Preflight PASS", "detail": "brain-preflight.py → token=deep", "lane": "brain", "kind": "change" },
-    { "id": "prompt", "at": "2026-12-11T13:00:05+01:00", "title": "User-Prompt", "detail": "Marius: 'Erstelle Architekturdiagramm mit Archify'", "lane": "agent", "kind": "action" },
-    { "id": "routing", "at": "2026-12-11T13:00:06+01:00", "title": "Router-Output", "detail": "archify 99%, brain-maintainer 97%, qwen3.8-max (deep)", "lane": "hooks", "kind": "change" },
-    { "id": "brain_search", "at": "2026-12-11T13:00:08+01:00", "title": "brain-search", "detail": "Index-first: 2 Treffer (knowledge-mcode-brain-kit-complete)", "lane": "brain", "kind": "change" },
-    { "id": "skill_load", "at": "2026-12-11T13:00:12+01:00", "title": "Archify Skill geladen", "detail": "SKILL.md gelesen, 9 Diagrammtypen verfügbar", "lane": "agent", "kind": "action" },
-    { "id": "candidate_write", "at": "2026-12-11T13:00:18+01:00", "title": "Candidate-JSON", "detail": "13 Komponenten, 13 Verbindungen, 4 Karten", "lane": "agent", "kind": "action" },
-    { "id": "finalize", "at": "2026-12-11T13:00:25+01:00", "title": "finalize → PASS", "detail": "validate + deliver + check + browser-check alle grün", "lane": "agent", "kind": "action" },
-    { "id": "lock", "at": "2026-12-11T13:00:30+01:00", "title": "Lock + Record-Write", "detail": "source-mcode-brain-kit-verify.yaml + knowledge-Record", "lane": "brain", "kind": "change" },
-    { "id": "validate", "at": "2026-12-11T13:00:35+01:00", "title": "Validator FULL PASS", "detail": "0 Errors, 0 Warnings (pyyaml-Modus)", "lane": "brain", "kind": "change" },
-    { "id": "commit", "at": "2026-12-11T13:00:40+01:00", "title": "git commit cf99456", "detail": ".projekt-brain/ mit expliziten Pfaden committet", "lane": "git", "kind": "change" },
-    { "id": "push", "at": "2026-12-11T13:00:42+01:00", "title": "git push origin/master", "detail": "Remote synchron: cf99456", "lane": "git", "kind": "change" }
+    {
+      "id": "session_start",
+      "at": "2026-12-11T13:00:00+01:00",
+      "title": "SessionStart",
+      "detail": "Hooks feuern: 5 Router, Recall, Core",
+      "lane": "hooks",
+      "kind": "change"
+    },
+    {
+      "id": "preflight",
+      "at": "2026-12-11T13:00:01+01:00",
+      "title": "Preflight PASS",
+      "detail": "brain-preflight.py → Token preflight_v2",
+      "lane": "brain",
+      "kind": "change"
+    },
+    {
+      "id": "prompt",
+      "at": "2026-12-11T13:00:05+01:00",
+      "title": "User-Prompt",
+      "detail": "Marius: 'Erstelle Architekturdiagramm mit Archify'",
+      "lane": "agent",
+      "kind": "action"
+    },
+    {
+      "id": "routing",
+      "at": "2026-12-11T13:00:06+01:00",
+      "title": "Router-Output",
+      "detail": "archify 99%, brain-maintainer 97%, qwen3.8-max (deep)",
+      "lane": "hooks",
+      "kind": "change"
+    },
+    {
+      "id": "brain_search",
+      "at": "2026-12-11T13:00:08+01:00",
+      "title": "brain-search",
+      "detail": "Index-first: 2 Treffer (knowledge-mcode-brain-kit-complete)",
+      "lane": "brain",
+      "kind": "change"
+    },
+    {
+      "id": "skill_load",
+      "at": "2026-12-11T13:00:12+01:00",
+      "title": "Archify Skill geladen",
+      "detail": "SKILL.md gelesen, 10 Diagrammtypen verfügbar",
+      "lane": "agent",
+      "kind": "action"
+    },
+    {
+      "id": "candidate_write",
+      "at": "2026-12-11T13:00:18+01:00",
+      "title": "Candidate-JSON",
+      "detail": "13 Komponenten, 13 Verbindungen, 4 Karten",
+      "lane": "agent",
+      "kind": "action"
+    },
+    {
+      "id": "finalize",
+      "at": "2026-12-11T13:00:25+01:00",
+      "title": "finalize → PASS",
+      "detail": "validate + deliver + check + browser-check alle grün",
+      "lane": "agent",
+      "kind": "action"
+    },
+    {
+      "id": "lock",
+      "at": "2026-12-11T13:00:30+01:00",
+      "title": "Lock + Record-Write",
+      "detail": "source-mcode-brain-kit-verify.yaml + knowledge-Record",
+      "lane": "brain",
+      "kind": "change"
+    },
+    {
+      "id": "validate",
+      "at": "2026-12-11T13:00:35+01:00",
+      "title": "Validator FULL PASS",
+      "detail": "0 Errors, 0 Warnings (pyyaml-Modus)",
+      "lane": "brain",
+      "kind": "change"
+    },
+    {
+      "id": "commit",
+      "at": "2026-12-11T13:00:40+01:00",
+      "title": "git commit 178aa33",
+      "detail": ".projekt-brain/ mit expliziten Pfaden committet",
+      "lane": "git",
+      "kind": "change"
+    },
+    {
+      "id": "push",
+      "at": "2026-12-11T13:00:42+01:00",
+      "title": "git push origin/master",
+      "detail": "Remote synchron: 178aa33",
+      "lane": "git",
+      "kind": "change"
+    }
   ]
 }

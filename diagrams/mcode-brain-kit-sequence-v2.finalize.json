@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "sequence",
   "quality": "showcase",
-  "startedAt": "2026-12-11T19:38:02.236Z",
+  "startedAt": "2026-12-11T20:53:58.503Z",
   "specification": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\sequence.json",
-    "sha256": "3af75f290b89a64ec2a504dbd8dff4fed137bbd2dfa98ed127d4a9e642b02058",
-    "bytes": 3822
+    "sha256": "d4c21f9940c79dd6ad7d732f7e9523847df707db07e62fc4596cff64253cca32",
+    "bytes": 5020
   },
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-sequence-v2.html",
-    "sha256": "6ef63b2c9d9be23532a6739dab59b5911d80fd70ebd14c47c6f932cd76008bff",
-    "bytes": 942445
+    "sha256": "2ccf1b054993cd1c3a55b9a9784d7d3a55c73532879a0d893dd255d6bcb3ed74",
+    "bytes": 942439
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "3af75f290b89a64ec2a504dbd8dff4fed137bbd2dfa98ed127d4a9e642b02058",
-          "bytes": 3822
+          "sha256": "d4c21f9940c79dd6ad7d732f7e9523847df707db07e62fc4596cff64253cca32",
+          "bytes": 5020
         },
         "validation": {
           "checksPassed": 9,
@@ -54,7 +54,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 496,
+      "durationMs": 515,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\Marius\\.minimax\\skills\\archify\\bin\\archify.mjs",
@@ -68,19 +68,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "2fd7e757-7256-465b-9268-ebac13f03bba",
+        "receiptId": "a3314abc-0372-4df7-b2d7-0c4b7429feeb",
         "ok": true,
         "command": "deliver",
         "type": "sequence",
         "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\sequence.json",
         "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-sequence-v2.html",
         "specification": {
-          "sha256": "3af75f290b89a64ec2a504dbd8dff4fed137bbd2dfa98ed127d4a9e642b02058",
-          "bytes": 3822
+          "sha256": "d4c21f9940c79dd6ad7d732f7e9523847df707db07e62fc4596cff64253cca32",
+          "bytes": 5020
         },
         "artifact": {
-          "sha256": "6ef63b2c9d9be23532a6739dab59b5911d80fd70ebd14c47c6f932cd76008bff",
-          "bytes": 942445
+          "sha256": "2ccf1b054993cd1c3a55b9a9784d7d3a55c73532879a0d893dd255d6bcb3ed74",
+          "bytes": 942439
         },
         "validation": {
           "checksPassed": 9,
@@ -106,7 +106,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 216,
+      "durationMs": 221,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\Marius\\.minimax\\skills\\archify\\bin\\archify.mjs",
@@ -118,8 +118,8 @@
         "ok": true,
         "file": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-sequence-v2.html",
         "artifact": {
-          "sha256": "6ef63b2c9d9be23532a6739dab59b5911d80fd70ebd14c47c6f932cd76008bff",
-          "bytes": 942445
+          "sha256": "2ccf1b054993cd1c3a55b9a9784d7d3a55c73532879a0d893dd255d6bcb3ed74",
+          "bytes": 942439
         },
         "checks": [
           {
@@ -248,13 +248,13 @@
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "2fd7e757-7256-465b-9268-ebac13f03bba"
+        "deliveryReceiptId": "a3314abc-0372-4df7-b2d7-0c4b7429feeb"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1926,
+      "durationMs": 2136,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\Marius\\.minimax\\skills\\archify\\bin\\archify.mjs",
@@ -272,11 +272,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "2fd7e757-7256-465b-9268-ebac13f03bba",
+        "deliveryReceiptId": "a3314abc-0372-4df7-b2d7-0c4b7429feeb",
         "artifact": {
           "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-sequence-v2.html",
-          "sha256": "6ef63b2c9d9be23532a6739dab59b5911d80fd70ebd14c47c6f932cd76008bff",
-          "bytes": 942445
+          "sha256": "2ccf1b054993cd1c3a55b9a9784d7d3a55c73532879a0d893dd255d6bcb3ed74",
+          "bytes": 942439
         },
         "state": {
           "detail": "read",
@@ -1022,8 +1022,8 @@
     "browserCheckReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-sequence-v2.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-11T19:38:05.406Z",
-  "durationMs": 3170,
+  "finishedAt": "2026-12-11T20:54:01.940Z",
+  "durationMs": 3437,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

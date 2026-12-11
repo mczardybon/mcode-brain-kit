@@ -4,42 +4,204 @@
   "meta": {
     "title": "MCode Brain Kit — Datenfluss",
     "output": "mcode-brain-kit-dataflow.html",
-    "viewBox": [1080, 560],
+    "viewBox": [
+      1080,
+      560
+    ],
     "quality_profile": "showcase"
   },
   "stages": [
-    { "label": "Eingabe" },
-    { "label": "Interception" },
-    { "label": "Kontext" },
-    { "label": "Aktion" },
-    { "label": "Persistenz" }
+    {
+      "label": "Eingabe"
+    },
+    {
+      "label": "Interception"
+    },
+    {
+      "label": "Kontext"
+    },
+    {
+      "label": "Aktion"
+    },
+    {
+      "label": "Persistenz"
+    }
   ],
   "nodes": [
-    { "id": "prompt", "type": "external", "label": "User Prompt", "sublabel": "natürliche Sprache", "stage": 0, "row": 1 },
-    { "id": "hooks", "type": "security", "label": "Hooks", "sublabel": "brain-gate + router-hook", "stage": 1, "row": 1, "tag": "intercept" },
-    { "id": "preflight", "type": "backend", "label": "Preflight", "sublabel": "brain-preflight.py", "stage": 1, "row": 0 },
-    { "id": "routers", "type": "backend", "label": "7 Routers", "sublabel": "Katalog + Matrix", "stage": 2, "row": 1 },
-    { "id": "search", "type": "backend", "label": "Brain-Search", "sublabel": "brain-search.py", "stage": 2, "row": 0 },
-    { "id": "agent", "type": "frontend", "label": "Agent", "sublabel": "Entscheidung + Tool", "stage": 3, "row": 1 },
-    { "id": "lock", "type": "security", "label": "Lock Protocol", "sublabel": "brain-lock.py", "stage": 3, "row": 0 },
-    { "id": "records", "type": "database", "label": "Records", "sublabel": "knowledge + sources", "stage": 4, "row": 1 },
-    { "id": "log", "type": "database", "label": "Log", "sublabel": "log.yaml", "stage": 4, "row": 0 },
-    { "id": "index", "type": "database", "label": "Index", "sublabel": "index.yaml", "stage": 4, "row": 2 }
+    {
+      "id": "prompt",
+      "type": "external",
+      "label": "User Prompt",
+      "sublabel": "natürliche Sprache",
+      "stage": 0,
+      "row": 1
+    },
+    {
+      "id": "hooks",
+      "type": "security",
+      "label": "Hooks",
+      "sublabel": "brain-gate + router-hook",
+      "stage": 1,
+      "row": 1,
+      "tag": "intercept"
+    },
+    {
+      "id": "preflight",
+      "type": "backend",
+      "label": "Preflight",
+      "sublabel": "brain-preflight.py",
+      "stage": 1,
+      "row": 0
+    },
+    {
+      "id": "routers",
+      "type": "backend",
+      "label": "7 Router",
+      "sublabel": "Katalog + Matrix",
+      "stage": 2,
+      "row": 1
+    },
+    {
+      "id": "search",
+      "type": "backend",
+      "label": "Brain-Search",
+      "sublabel": "brain-search.py",
+      "stage": 2,
+      "row": 0
+    },
+    {
+      "id": "agent",
+      "type": "frontend",
+      "label": "Agent",
+      "sublabel": "Entscheidung + Tool",
+      "stage": 3,
+      "row": 1
+    },
+    {
+      "id": "lock",
+      "type": "security",
+      "label": "Lock Protocol",
+      "sublabel": "brain-lock.py",
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "records",
+      "type": "database",
+      "label": "Records",
+      "sublabel": "knowledge + sources",
+      "stage": 4,
+      "row": 1
+    },
+    {
+      "id": "log",
+      "type": "database",
+      "label": "Log",
+      "sublabel": "log.yaml",
+      "stage": 4,
+      "row": 0
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "label": "Index",
+      "sublabel": "index.yaml",
+      "stage": 4,
+      "row": 2
+    }
   ],
   "flows": [
-    { "id": "f1", "from": "prompt", "to": "hooks", "label": "Prompt", "variant": "emphasis" },
-    { "id": "f2", "from": "hooks", "to": "preflight", "label": "Preflight-Check", "variant": "security" },
-    { "id": "f3", "from": "preflight", "to": "routers", "label": "PASS → Router", "variant": "default" },
-    { "id": "f4", "from": "routers", "to": "search", "label": "Kontext", "variant": "dashed" },
-    { "id": "f5", "from": "search", "to": "agent", "label": "Records + Evidenz", "variant": "default" },
-    { "id": "f6", "from": "agent", "to": "lock", "label": "Write-Request", "variant": "emphasis" },
-    { "id": "f7", "from": "lock", "to": "records", "label": "Record-Write", "variant": "security" },
-    { "id": "f8", "from": "lock", "to": "log", "label": "Log-Append", "variant": "dashed" },
-    { "id": "f9", "from": "records", "to": "index", "label": "Index-Update", "variant": "dashed", "labelDy": 30 }
+    {
+      "id": "f1",
+      "from": "prompt",
+      "to": "hooks",
+      "label": "Prompt",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f2",
+      "from": "hooks",
+      "to": "preflight",
+      "label": "Preflight-Check",
+      "variant": "security"
+    },
+    {
+      "id": "f3",
+      "from": "preflight",
+      "to": "routers",
+      "label": "PASS → Router",
+      "variant": "default"
+    },
+    {
+      "id": "f4",
+      "from": "routers",
+      "to": "search",
+      "label": "Kontext",
+      "variant": "dashed"
+    },
+    {
+      "id": "f5",
+      "from": "search",
+      "to": "agent",
+      "label": "Records + Evidenz",
+      "variant": "default"
+    },
+    {
+      "id": "f6",
+      "from": "agent",
+      "to": "lock",
+      "label": "Write-Request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f7",
+      "from": "lock",
+      "to": "records",
+      "label": "Record-Write",
+      "variant": "security"
+    },
+    {
+      "id": "f8",
+      "from": "lock",
+      "to": "log",
+      "label": "Log-Append",
+      "variant": "dashed",
+      "channelY": 128
+    },
+    {
+      "id": "f9",
+      "from": "records",
+      "to": "index",
+      "label": "Index-Update",
+      "variant": "dashed",
+      "labelDy": 30
+    }
   ],
   "cards": [
-    { "dot": "cyan", "title": "Primärpfad", "items": ["Prompt → Hooks → Preflight → Routers → Agent → Lock → Records", "Schreiben ausschließlich über Lock"] },
-    { "dot": "rose", "title": "Sicherheits-Grenzen", "items": ["Preflight blockiert ohne Token", "Lock exklusiv; fremde Locks abgelehnt"] },
-    { "dot": "emerald", "title": "Persistenz", "items": ["Records: knowledge + sources", "Log: append-only", "Index: Register aller IDs"] }
+    {
+      "dot": "cyan",
+      "title": "Primärpfad",
+      "items": [
+        "Prompt → Hooks → Preflight → Routers → Agent → Lock → Records",
+        "Schreiben ausschließlich über Lock"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Sicherheits-Grenzen",
+      "items": [
+        "Preflight blockiert ohne Token",
+        "Lock exklusiv; fremde Locks abgelehnt"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Persistenz",
+      "items": [
+        "Records: knowledge + sources",
+        "Log: append-only",
+        "Index: Register aller IDs"
+      ]
+    }
   ]
 }

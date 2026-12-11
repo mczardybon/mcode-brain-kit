@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "2fd7e757-7256-465b-9268-ebac13f03bba",
+  "deliveryReceiptId": "a3314abc-0372-4df7-b2d7-0c4b7429feeb",
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-sequence-v2.html",
-    "sha256": "6ef63b2c9d9be23532a6739dab59b5911d80fd70ebd14c47c6f932cd76008bff",
-    "bytes": 942445
+    "sha256": "2ccf1b054993cd1c3a55b9a9784d7d3a55c73532879a0d893dd255d6bcb3ed74",
+    "bytes": 942439
   },
   "state": {
     "detail": "read",

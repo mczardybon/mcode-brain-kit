@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "792d670a-5b5a-483a-a258-15d709c05a4f",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\erd.json",
+  "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-erd.html",
+  "specification": {
+    "sha256": "1dff0f9a6f5fb034cb0ba621332ac1a3cc7e38823099e09fc666278946b57470",
+    "bytes": 4565
+  },
+  "artifact": {
+    "sha256": "4e8798d8e587e1e78c1c5441aa706cab886b09570e64a2eca7e3a68b93f2aa5e",
+    "bytes": 960398
+  }
+}

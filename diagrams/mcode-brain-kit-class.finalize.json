@@ -4,17 +4,17 @@
   "command": "finalize",
   "status": "pass",
   "type": "class",
-  "quality": "showcase",
-  "startedAt": "2026-12-11T19:42:24.756Z",
+  "quality": "standard",
+  "startedAt": "2026-12-11T20:54:09.211Z",
   "specification": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\class.json",
-    "sha256": "049ca2564012c13b1062895fdb0b0d0f59e2e918d17767a000efb5f4c4e2f123",
-    "bytes": 5646
+    "sha256": "555d2f8da900798e91a3519584ed4be0c30e295692417e5cae25569a5eb8b1a9",
+    "bytes": 6887
   },
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-class.html",
-    "sha256": "3255404d1cb4e6811bcd0cb7074d3401195b08a30663a6b9f555d990b3ea9dad",
-    "bytes": 961370
+    "sha256": "79e59ac96117e7a15b35261ce01a9a53a1cc3d5af4f41a0d9e0923808a95648f",
+    "bytes": 961368
   },
   "stages": {
     "validate": {
@@ -30,7 +30,7 @@
         "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\class.json",
         "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-class.html",
         "--quality",
-        "showcase",
+        "standard",
         "--json"
       ],
       "receipt": {
@@ -38,13 +38,13 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "049ca2564012c13b1062895fdb0b0d0f59e2e918d17767a000efb5f4c4e2f123",
-          "bytes": 5646
+          "sha256": "555d2f8da900798e91a3519584ed4be0c30e295692417e5cae25569a5eb8b1a9",
+          "bytes": 6887
         },
         "validation": {
           "checksPassed": 9,
           "checkCount": 9,
-          "compositionProfile": "showcase",
+          "compositionProfile": "standard",
           "compositionStatus": "pass",
           "errors": 0,
           "warnings": 0
@@ -54,7 +54,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 519,
+      "durationMs": 530,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\Marius\\.minimax\\skills\\archify\\bin\\archify.mjs",
@@ -63,29 +63,29 @@
         "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\class.json",
         "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-class.html",
         "--quality",
-        "showcase",
+        "standard",
         "--json"
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "04de0da5-718b-4278-ab6e-dba5417551fd",
+        "receiptId": "b763c2a6-ce01-4192-860d-d16b2710c292",
         "ok": true,
         "command": "deliver",
         "type": "class",
         "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\class.json",
         "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-class.html",
         "specification": {
-          "sha256": "049ca2564012c13b1062895fdb0b0d0f59e2e918d17767a000efb5f4c4e2f123",
-          "bytes": 5646
+          "sha256": "555d2f8da900798e91a3519584ed4be0c30e295692417e5cae25569a5eb8b1a9",
+          "bytes": 6887
         },
         "artifact": {
-          "sha256": "3255404d1cb4e6811bcd0cb7074d3401195b08a30663a6b9f555d990b3ea9dad",
-          "bytes": 961370
+          "sha256": "79e59ac96117e7a15b35261ce01a9a53a1cc3d5af4f41a0d9e0923808a95648f",
+          "bytes": 961368
         },
         "validation": {
           "checksPassed": 9,
           "checkCount": 9,
-          "compositionProfile": "showcase",
+          "compositionProfile": "standard",
           "compositionStatus": "pass",
           "errors": 0,
           "warnings": 0
@@ -106,7 +106,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 231,
+      "durationMs": 218,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\Marius\\.minimax\\skills\\archify\\bin\\archify.mjs",
@@ -118,8 +118,8 @@
         "ok": true,
         "file": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-class.html",
         "artifact": {
-          "sha256": "3255404d1cb4e6811bcd0cb7074d3401195b08a30663a6b9f555d990b3ea9dad",
-          "bytes": 961370
+          "sha256": "79e59ac96117e7a15b35261ce01a9a53a1cc3d5af4f41a0d9e0923808a95648f",
+          "bytes": 961368
         },
         "checks": [
           {
@@ -172,7 +172,7 @@
         ],
         "composition": {
           "schemaVersion": 1,
-          "profile": "showcase",
+          "profile": "standard",
           "status": "pass",
           "summary": {
             "errors": 0,
@@ -238,13 +238,13 @@
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "04de0da5-718b-4278-ab6e-dba5417551fd"
+        "deliveryReceiptId": "b763c2a6-ce01-4192-860d-d16b2710c292"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 2096,
+      "durationMs": 2282,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\Marius\\.minimax\\skills\\archify\\bin\\archify.mjs",
@@ -262,11 +262,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "04de0da5-718b-4278-ab6e-dba5417551fd",
+        "deliveryReceiptId": "b763c2a6-ce01-4192-860d-d16b2710c292",
         "artifact": {
           "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-class.html",
-          "sha256": "3255404d1cb4e6811bcd0cb7074d3401195b08a30663a6b9f555d990b3ea9dad",
-          "bytes": 961370
+          "sha256": "79e59ac96117e7a15b35261ce01a9a53a1cc3d5af4f41a0d9e0923808a95648f",
+          "bytes": 961368
         },
         "state": {
           "detail": "read",
@@ -296,10 +296,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "class",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1084,
               "diagramWidth": 1054,
@@ -352,10 +348,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "class",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1134,
               "diagramWidth": 1104,
@@ -408,10 +400,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "class",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1251,
               "diagramWidth": 1221,
@@ -464,10 +452,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "class",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1595,
               "diagramWidth": 1545,
@@ -573,10 +557,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "class",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1084,
               "diagramWidth": 1054,
@@ -629,10 +609,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "class",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1134,
               "diagramWidth": 1104,
@@ -685,10 +661,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "class",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1251,
               "diagramWidth": 1221,
@@ -741,10 +713,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "class",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1595,
               "diagramWidth": 1545,
@@ -802,10 +770,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "class",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1084,
               "diagramWidth": 1054,
@@ -858,10 +822,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "class",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1134,
               "diagramWidth": 1104,
@@ -914,10 +874,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "class",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1251,
               "diagramWidth": 1221,
@@ -970,10 +926,6 @@
               "readerLayout": "adaptive",
               "readerOverflow": null,
               "readerFit": "intrinsic-height",
-              "diagramType": "class",
-              "qualityProfile": "showcase",
-              "primaryLabelCollisions": [],
-              "primaryLabelCheckStatus": "checked",
               "ok": true,
               "readerWidth": 1595,
               "diagramWidth": 1545,
@@ -1036,8 +988,8 @@
     "browserCheckReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-class.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-11T19:42:28.224Z",
-  "durationMs": 3467,
+  "finishedAt": "2026-12-11T20:54:12.828Z",
+  "durationMs": 3616,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

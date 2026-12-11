@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "d7a1f849-1ed5-487f-a908-3435b029c5d7",
+  "deliveryReceiptId": "a2e4aac7-b1a1-4094-ab39-ba19d15d17cd",
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-architecture.html",
-    "sha256": "6da165469e2e37f5ba8afab3fea49cfadc0f960acea0b5a348bb828f9349f475",
-    "bytes": 958919
+    "sha256": "a0d09fe8f1cb1727e8434cb35d51503bcf668a4a51c07e66a484eacb3eeb643a",
+    "bytes": 958094
   },
   "state": {
     "detail": "read",
@@ -45,8 +45,8 @@
         "primaryLabelCollisions": [],
         "primaryLabelCheckStatus": "checked",
         "ok": true,
-        "readerWidth": 993,
-        "diagramWidth": 963,
+        "readerWidth": 967,
+        "diagramWidth": 937,
         "pageComposition": {
           "bodyPaddingPx": 12,
           "headerPx": 52,
@@ -55,7 +55,7 @@
           "cardsPx": 0,
           "viewBoxHeight": 1426
         },
-        "viewBoxWidth": 963,
+        "viewBoxWidth": 937,
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
@@ -99,8 +99,8 @@
         "primaryLabelCollisions": [],
         "primaryLabelCheckStatus": "checked",
         "ok": true,
-        "readerWidth": 993,
-        "diagramWidth": 963,
+        "readerWidth": 967,
+        "diagramWidth": 937,
         "pageComposition": {
           "bodyPaddingPx": 64,
           "headerPx": 60,
@@ -109,7 +109,7 @@
           "cardsPx": 0,
           "viewBoxHeight": 1426
         },
-        "viewBoxWidth": 963,
+        "viewBoxWidth": 937,
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
@@ -153,8 +153,8 @@
         "primaryLabelCollisions": [],
         "primaryLabelCheckStatus": "checked",
         "ok": true,
-        "readerWidth": 993,
-        "diagramWidth": 963,
+        "readerWidth": 967,
+        "diagramWidth": 937,
         "pageComposition": {
           "bodyPaddingPx": 64,
           "headerPx": 60,
@@ -163,7 +163,7 @@
           "cardsPx": 0,
           "viewBoxHeight": 1426
         },
-        "viewBoxWidth": 963,
+        "viewBoxWidth": 937,
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
@@ -194,7 +194,7 @@
         "innerWidth": 2048,
         "innerHeight": 1320,
         "scrollWidth": 2048,
-        "scrollHeight": 1652,
+        "scrollHeight": 1653,
         "overflowX": false,
         "overflowY": true,
         "verticalScrollAccepted": true,
@@ -207,8 +207,8 @@
         "primaryLabelCollisions": [],
         "primaryLabelCheckStatus": "checked",
         "ok": true,
-        "readerWidth": 1013,
-        "diagramWidth": 963,
+        "readerWidth": 987,
+        "diagramWidth": 937,
         "pageComposition": {
           "bodyPaddingPx": 64,
           "headerPx": 68,
@@ -217,7 +217,7 @@
           "cardsPx": 0,
           "viewBoxHeight": 1426
         },
-        "viewBoxWidth": 963,
+        "viewBoxWidth": 937,
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
@@ -314,8 +314,8 @@
         "primaryLabelCollisions": [],
         "primaryLabelCheckStatus": "checked",
         "ok": true,
-        "readerWidth": 993,
-        "diagramWidth": 963,
+        "readerWidth": 967,
+        "diagramWidth": 937,
         "pageComposition": {
           "bodyPaddingPx": 12,
           "headerPx": 52,
@@ -324,7 +324,7 @@
           "cardsPx": 0,
           "viewBoxHeight": 1426
         },
-        "viewBoxWidth": 963,
+        "viewBoxWidth": 937,
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
@@ -368,8 +368,8 @@
         "primaryLabelCollisions": [],
         "primaryLabelCheckStatus": "checked",
         "ok": true,
-        "readerWidth": 993,
-        "diagramWidth": 963,
+        "readerWidth": 967,
+        "diagramWidth": 937,
         "pageComposition": {
           "bodyPaddingPx": 64,
           "headerPx": 60,
@@ -378,7 +378,7 @@
           "cardsPx": 0,
           "viewBoxHeight": 1426
         },
-        "viewBoxWidth": 963,
+        "viewBoxWidth": 937,
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
@@ -422,8 +422,8 @@
         "primaryLabelCollisions": [],
         "primaryLabelCheckStatus": "checked",
         "ok": true,
-        "readerWidth": 993,
-        "diagramWidth": 963,
+        "readerWidth": 967,
+        "diagramWidth": 937,
         "pageComposition": {
           "bodyPaddingPx": 64,
           "headerPx": 60,
@@ -432,7 +432,7 @@
           "cardsPx": 0,
           "viewBoxHeight": 1426
         },
-        "viewBoxWidth": 963,
+        "viewBoxWidth": 937,
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
@@ -463,7 +463,7 @@
         "innerWidth": 2048,
         "innerHeight": 1320,
         "scrollWidth": 2048,
-        "scrollHeight": 1652,
+        "scrollHeight": 1653,
         "overflowX": false,
         "overflowY": true,
         "verticalScrollAccepted": true,
@@ -476,8 +476,8 @@
         "primaryLabelCollisions": [],
         "primaryLabelCheckStatus": "checked",
         "ok": true,
-        "readerWidth": 1013,
-        "diagramWidth": 963,
+        "readerWidth": 987,
+        "diagramWidth": 937,
         "pageComposition": {
           "bodyPaddingPx": 64,
           "headerPx": 68,
@@ -486,7 +486,7 @@
           "cardsPx": 0,
           "viewBoxHeight": 1426
         },
-        "viewBoxWidth": 963,
+        "viewBoxWidth": 937,
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
@@ -535,8 +535,8 @@
         "primaryLabelCollisions": [],
         "primaryLabelCheckStatus": "checked",
         "ok": true,
-        "readerWidth": 993,
-        "diagramWidth": 963,
+        "readerWidth": 967,
+        "diagramWidth": 937,
         "pageComposition": {
           "bodyPaddingPx": 12,
           "headerPx": 52,
@@ -545,7 +545,7 @@
           "cardsPx": 0,
           "viewBoxHeight": 1426
         },
-        "viewBoxWidth": 963,
+        "viewBoxWidth": 937,
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
@@ -589,8 +589,8 @@
         "primaryLabelCollisions": [],
         "primaryLabelCheckStatus": "checked",
         "ok": true,
-        "readerWidth": 993,
-        "diagramWidth": 963,
+        "readerWidth": 967,
+        "diagramWidth": 937,
         "pageComposition": {
           "bodyPaddingPx": 64,
           "headerPx": 60,
@@ -599,7 +599,7 @@
           "cardsPx": 0,
           "viewBoxHeight": 1426
         },
-        "viewBoxWidth": 963,
+        "viewBoxWidth": 937,
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
@@ -643,8 +643,8 @@
         "primaryLabelCollisions": [],
         "primaryLabelCheckStatus": "checked",
         "ok": true,
-        "readerWidth": 993,
-        "diagramWidth": 963,
+        "readerWidth": 967,
+        "diagramWidth": 937,
         "pageComposition": {
           "bodyPaddingPx": 64,
           "headerPx": 60,
@@ -653,7 +653,7 @@
           "cardsPx": 0,
           "viewBoxHeight": 1426
         },
-        "viewBoxWidth": 963,
+        "viewBoxWidth": 937,
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
@@ -684,7 +684,7 @@
         "innerWidth": 2048,
         "innerHeight": 1320,
         "scrollWidth": 2048,
-        "scrollHeight": 1652,
+        "scrollHeight": 1653,
         "overflowX": false,
         "overflowY": true,
         "verticalScrollAccepted": true,
@@ -697,8 +697,8 @@
         "primaryLabelCollisions": [],
         "primaryLabelCheckStatus": "checked",
         "ok": true,
-        "readerWidth": 1013,
-        "diagramWidth": 963,
+        "readerWidth": 987,
+        "diagramWidth": 937,
         "pageComposition": {
           "bodyPaddingPx": 64,
           "headerPx": 68,
@@ -707,7 +707,7 @@
           "cardsPx": 0,
           "viewBoxHeight": 1426
         },
-        "viewBoxWidth": 963,
+        "viewBoxWidth": 937,
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,

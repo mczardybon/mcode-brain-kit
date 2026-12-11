@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\sequence.json",
-    "sha256": "3af75f290b89a64ec2a504dbd8dff4fed137bbd2dfa98ed127d4a9e642b02058",
-    "bytes": 3822
+    "sha256": "d4c21f9940c79dd6ad7d732f7e9523847df707db07e62fc4596cff64253cca32",
+    "bytes": 5020
   },
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-sequence-v2.html",
-    "sha256": "6ef63b2c9d9be23532a6739dab59b5911d80fd70ebd14c47c6f932cd76008bff",
-    "bytes": 942445
+    "sha256": "2ccf1b054993cd1c3a55b9a9784d7d3a55c73532879a0d893dd255d6bcb3ed74",
+    "bytes": 942439
   },
   "gates": {
     "validate": "pass",
@@ -43,7 +43,7 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 3170,
+  "durationMs": 3437,
   "browserCheck": {
     "requested": true,
     "ran": true

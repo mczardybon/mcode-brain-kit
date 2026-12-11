@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "04de0da5-718b-4278-ab6e-dba5417551fd",
+  "receiptId": "b763c2a6-ce01-4192-860d-d16b2710c292",
   "status": "current",
   "command": "deliver",
   "type": "class",
   "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\class.json",
   "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-class.html",
   "specification": {
-    "sha256": "049ca2564012c13b1062895fdb0b0d0f59e2e918d17767a000efb5f4c4e2f123",
-    "bytes": 5646
+    "sha256": "555d2f8da900798e91a3519584ed4be0c30e295692417e5cae25569a5eb8b1a9",
+    "bytes": 6887
   },
   "artifact": {
-    "sha256": "3255404d1cb4e6811bcd0cb7074d3401195b08a30663a6b9f555d990b3ea9dad",
-    "bytes": 961370
+    "sha256": "79e59ac96117e7a15b35261ce01a9a53a1cc3d5af4f41a0d9e0923808a95648f",
+    "bytes": 961368
   }
 }

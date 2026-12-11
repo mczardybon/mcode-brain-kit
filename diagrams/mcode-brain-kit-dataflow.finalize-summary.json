@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "dataflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\dataflow.json",
+    "sha256": "36e8a604501a56ea5c1370aa911e77d62304f63264d4eb7fa9ab9526c6c5fbc8",
+    "bytes": 3979
+  },
+  "artifact": {
+    "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-dataflow.html",
+    "sha256": "dfe8d8e9707472e70333f4302ea5383e513f4c30af488ce059802d7090502a75",
+    "bytes": 939052
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-dataflow.finalize.json",
+    "summaryReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-dataflow.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-dataflow.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-11T11:30:55.392Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3348,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

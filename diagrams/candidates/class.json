@@ -3,7 +3,7 @@
   "diagram_type": "class",
   "meta": {
     "title": "MCode Brain Kit — Python-Tools",
-    "subtitle": "Kern-Klassen: 4 Brain-Tools + alle 7 Routers (CapabilityRouter aggregiert 5 Dimensionen)",
+    "subtitle": "Kern-Klassen: 4 Brain-Tools + alle 7 Router (CapabilityRouter aggregiert 5 Dimensionen)",
     "output": "mcode-brain-kit-class.html",
     "quality_profile": "standard"
   },
@@ -19,9 +19,23 @@
       "row": 0,
       "col": 0,
       "methods": [
-        { "name": "check_template", "parameters": "root: str", "returns": "bool", "visibility": "public" },
-        { "name": "check_tools", "parameters": "root: str", "returns": "bool", "visibility": "public" },
-        { "name": "emit_token", "returns": "str", "visibility": "public" }
+        {
+          "name": "check_template",
+          "parameters": "root: str",
+          "returns": "bool",
+          "visibility": "public"
+        },
+        {
+          "name": "check_tools",
+          "parameters": "root: str",
+          "returns": "bool",
+          "visibility": "public"
+        },
+        {
+          "name": "emit_token",
+          "returns": "str",
+          "visibility": "public"
+        }
       ]
     },
     {
@@ -32,8 +46,18 @@
       "row": 0,
       "col": 1,
       "methods": [
-        { "name": "acquire", "parameters": "actor: str, force: bool", "returns": "bool", "visibility": "public" },
-        { "name": "release", "parameters": "actor: str", "returns": "bool", "visibility": "public" }
+        {
+          "name": "acquire",
+          "parameters": "actor: str, force: bool",
+          "returns": "bool",
+          "visibility": "public"
+        },
+        {
+          "name": "release",
+          "parameters": "actor: str",
+          "returns": "bool",
+          "visibility": "public"
+        }
       ]
     },
     {
@@ -44,8 +68,16 @@
       "row": 0,
       "col": 2,
       "methods": [
-        { "name": "validate_yaml", "returns": "list[Error]", "visibility": "public" },
-        { "name": "report", "returns": "str", "visibility": "public" }
+        {
+          "name": "validate_yaml",
+          "returns": "list[Error]",
+          "visibility": "public"
+        },
+        {
+          "name": "report",
+          "returns": "str",
+          "visibility": "public"
+        }
       ]
     },
     {
@@ -56,8 +88,18 @@
       "row": 1,
       "col": 0,
       "methods": [
-        { "name": "index_lookup", "parameters": "keyword: str", "returns": "list[Record]", "visibility": "public" },
-        { "name": "keyword_search", "parameters": "term: str, dir: str", "returns": "list[Hit]", "visibility": "public" }
+        {
+          "name": "index_lookup",
+          "parameters": "keyword: str",
+          "returns": "list[Record]",
+          "visibility": "public"
+        },
+        {
+          "name": "keyword_search",
+          "parameters": "term: str, dir: str",
+          "returns": "list[Hit]",
+          "visibility": "public"
+        }
       ]
     },
     {
@@ -68,8 +110,17 @@
       "row": 1,
       "col": 1,
       "methods": [
-        { "name": "recommend", "parameters": "task: str", "returns": "ModelRec", "visibility": "public" },
-        { "name": "probe_matrix", "returns": "Matrix", "visibility": "public" }
+        {
+          "name": "recommend",
+          "parameters": "task: str",
+          "returns": "ModelRec",
+          "visibility": "public"
+        },
+        {
+          "name": "probe_matrix",
+          "returns": "Matrix",
+          "visibility": "public"
+        }
       ]
     },
     {
@@ -80,8 +131,17 @@
       "row": 1,
       "col": 2,
       "methods": [
-        { "name": "recommend", "parameters": "task: str", "returns": "SkillRec", "visibility": "public" },
-        { "name": "list_catalog", "returns": "list[Skill]", "visibility": "public" }
+        {
+          "name": "recommend",
+          "parameters": "task: str",
+          "returns": "SkillRec",
+          "visibility": "public"
+        },
+        {
+          "name": "list_catalog",
+          "returns": "list[Skill]",
+          "visibility": "public"
+        }
       ]
     },
     {
@@ -92,8 +152,17 @@
       "row": 2,
       "col": 0,
       "methods": [
-        { "name": "recommend", "parameters": "task: str", "returns": "McpRec", "visibility": "public" },
-        { "name": "list_servers", "returns": "list[Server]", "visibility": "public" }
+        {
+          "name": "recommend",
+          "parameters": "task: str",
+          "returns": "McpRec",
+          "visibility": "public"
+        },
+        {
+          "name": "list_servers",
+          "returns": "list[Server]",
+          "visibility": "public"
+        }
       ]
     },
     {
@@ -104,8 +173,17 @@
       "row": 2,
       "col": 1,
       "methods": [
-        { "name": "recommend", "parameters": "task: str", "returns": "CapRec", "visibility": "public" },
-        { "name": "list_all", "returns": "list[Capability]", "visibility": "public" }
+        {
+          "name": "recommend",
+          "parameters": "task: str",
+          "returns": "CapRec",
+          "visibility": "public"
+        },
+        {
+          "name": "list_all",
+          "returns": "list[Capability]",
+          "visibility": "public"
+        }
       ]
     },
     {
@@ -116,8 +194,17 @@
       "row": 2,
       "col": 2,
       "methods": [
-        { "name": "recommend", "parameters": "task: str", "returns": "AgentRec", "visibility": "public" },
-        { "name": "list_catalog", "returns": "list[Agent]", "visibility": "public" }
+        {
+          "name": "recommend",
+          "parameters": "task: str",
+          "returns": "AgentRec",
+          "visibility": "public"
+        },
+        {
+          "name": "list_catalog",
+          "returns": "list[Agent]",
+          "visibility": "public"
+        }
       ]
     },
     {
@@ -128,8 +215,17 @@
       "row": 3,
       "col": 0,
       "methods": [
-        { "name": "recommend", "parameters": "task: str", "returns": "ProjectRec", "visibility": "public" },
-        { "name": "list_projects", "returns": "list[Project]", "visibility": "public" }
+        {
+          "name": "recommend",
+          "parameters": "task: str",
+          "returns": "ProjectRec",
+          "visibility": "public"
+        },
+        {
+          "name": "list_projects",
+          "returns": "list[Project]",
+          "visibility": "public"
+        }
       ]
     },
     {
@@ -140,18 +236,69 @@
       "row": 3,
       "col": 1,
       "methods": [
-        { "name": "recommend", "parameters": "task: str", "returns": "PluginRec", "visibility": "public" },
-        { "name": "list_plugins", "returns": "list[Plugin]", "visibility": "public" }
+        {
+          "name": "recommend",
+          "parameters": "task: str",
+          "returns": "PluginRec",
+          "visibility": "public"
+        },
+        {
+          "name": "list_plugins",
+          "returns": "list[Plugin]",
+          "visibility": "public"
+        }
       ]
     }
   ],
   "relationships": [
-    { "id": "r8", "from": "cap_router", "to": "model_router", "kind": "aggregation", "label": "aggregiert" },
-    { "id": "r9", "from": "cap_router", "to": "skill_router", "kind": "aggregation", "label": "aggregiert" },
-    { "id": "r10", "from": "cap_router", "to": "agent_router", "kind": "aggregation", "label": "aggregiert" },
-    { "id": "r11", "from": "cap_router", "to": "mcp_router", "kind": "aggregation", "label": "aggregiert" },
-    { "id": "r12", "from": "cap_router", "to": "plugin_router", "kind": "aggregation", "label": "aggregiert" },
-    { "id": "r13", "from": "preflight", "to": "lock", "kind": "dependency", "label": "prüft Lock-State" },
-    { "id": "r14", "from": "validator", "to": "search", "kind": "dependency", "label": "nutzt Index" }
+    {
+      "id": "r8",
+      "from": "cap_router",
+      "to": "model_router",
+      "kind": "aggregation",
+      "label": "aggregiert"
+    },
+    {
+      "id": "r9",
+      "from": "cap_router",
+      "to": "skill_router",
+      "kind": "aggregation",
+      "label": "aggregiert"
+    },
+    {
+      "id": "r10",
+      "from": "cap_router",
+      "to": "agent_router",
+      "kind": "aggregation",
+      "label": "aggregiert"
+    },
+    {
+      "id": "r11",
+      "from": "cap_router",
+      "to": "mcp_router",
+      "kind": "aggregation",
+      "label": "aggregiert"
+    },
+    {
+      "id": "r12",
+      "from": "cap_router",
+      "to": "plugin_router",
+      "kind": "aggregation",
+      "label": "aggregiert"
+    },
+    {
+      "id": "r13",
+      "from": "preflight",
+      "to": "lock",
+      "kind": "dependency",
+      "label": "prüft Lock-State"
+    },
+    {
+      "id": "r14",
+      "from": "validator",
+      "to": "search",
+      "kind": "dependency",
+      "label": "nutzt Index"
+    }
   ]
 }

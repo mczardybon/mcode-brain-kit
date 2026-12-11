@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "74a06e89-5125-4ce8-9701-878335d220dc",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\dataflow.json",
+  "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-dataflow.html",
+  "specification": {
+    "sha256": "36e8a604501a56ea5c1370aa911e77d62304f63264d4eb7fa9ab9526c6c5fbc8",
+    "bytes": 3979
+  },
+  "artifact": {
+    "sha256": "dfe8d8e9707472e70333f4302ea5383e513f4c30af488ce059802d7090502a75",
+    "bytes": 939052
+  }
+}

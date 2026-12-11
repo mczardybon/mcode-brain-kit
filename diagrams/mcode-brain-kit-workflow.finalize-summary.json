@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\workflow.json",
-    "sha256": "7df681b9ea5ab9215fb12adafc762fc212c451a27f6babc013ff1483a1e2f9bb",
-    "bytes": 3591
+    "sha256": "ea81f8737b42dcc55177e7f8114bb1a29e077be0a7a766175f38808dd0715fb3",
+    "bytes": 4667
   },
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-workflow.html",
-    "sha256": "a54b569b8bb0b839dc3bb632b72f7da710df3d8d696f1dacecbd0cdb9dff488b",
-    "bytes": 946388
+    "sha256": "89eb162bbbb72b3f420cd26b0b22096830c7f28cc60bec89aea38ab46852c588",
+    "bytes": 946380
   },
   "gates": {
     "validate": "pass",
@@ -43,7 +43,7 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 3312,
+  "durationMs": 3395,
   "browserCheck": {
     "requested": true,
     "ran": true

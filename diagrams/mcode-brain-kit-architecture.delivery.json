@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "d7a1f849-1ed5-487f-a908-3435b029c5d7",
+  "receiptId": "a2e4aac7-b1a1-4094-ab39-ba19d15d17cd",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
   "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\candidate.json",
   "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-architecture.html",
   "specification": {
-    "sha256": "dab592e2af28c55396ff0b1a5d5c5d13d0abfda7e89e99f3ef17cc580e5e7871",
-    "bytes": 4107
+    "sha256": "aacad9dc7f0f832350c7a06c7297c39de76cf9a145fe383424685555006029bb",
+    "bytes": 5216
   },
   "artifact": {
-    "sha256": "6da165469e2e37f5ba8afab3fea49cfadc0f960acea0b5a348bb828f9349f475",
-    "bytes": 958919
+    "sha256": "a0d09fe8f1cb1727e8434cb35d51503bcf668a4a51c07e66a484eacb3eeb643a",
+    "bytes": 958094
   }
 }

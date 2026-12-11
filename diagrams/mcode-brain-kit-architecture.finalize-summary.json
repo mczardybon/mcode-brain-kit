@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\candidate.json",
-    "sha256": "dab592e2af28c55396ff0b1a5d5c5d13d0abfda7e89e99f3ef17cc580e5e7871",
-    "bytes": 4107
+    "sha256": "aacad9dc7f0f832350c7a06c7297c39de76cf9a145fe383424685555006029bb",
+    "bytes": 5216
   },
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-architecture.html",
-    "sha256": "6da165469e2e37f5ba8afab3fea49cfadc0f960acea0b5a348bb828f9349f475",
-    "bytes": 958919
+    "sha256": "a0d09fe8f1cb1727e8434cb35d51503bcf668a4a51c07e66a484eacb3eeb643a",
+    "bytes": 958094
   },
   "gates": {
     "validate": "pass",
@@ -43,9 +43,48 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 6958,
+  "durationMs": 7374,
   "browserCheck": {
     "requested": true,
     "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "template-to-install",
+            "from": "template",
+            "to": "install",
+            "label": "Quelle",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "right": {
+            "id": "agent-to-preflight",
+            "from": "agent",
+            "to": "preflight",
+            "label": "SessionStart (deep) + Gate pro Prompt",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "point": [
+            327.4,
+            623.05
+          ]
+        }
+      ],
+      "detours": [],
+      "truncated": false
+    },
+    "hints": [
+      "template → install crosses agent → preflight: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
   }
 }

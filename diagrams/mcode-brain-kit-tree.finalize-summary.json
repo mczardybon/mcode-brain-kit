@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\tree.json",
-    "sha256": "a59a4454e3af357a3bc27df67770fb4684dd84e7a1670f937f7a2f4310df50e6",
-    "bytes": 2679
+    "sha256": "5bcbace3a4cc050f365020b1ba744b4e8ca390449556bbe2b7762218bcd267d9",
+    "bytes": 3289
   },
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-tree.html",
-    "sha256": "65d4f19d1d608ee50c7fb46ed131bfb52a3d00249d37f0adfaaf7d0c48ebcfd5",
-    "bytes": 965898
+    "sha256": "2c23d06526206b5a5ac117d15b8f1979797ba92cf51c57ff69ccd62cf119a630",
+    "bytes": 965839
   },
   "gates": {
     "validate": "pass",
@@ -43,7 +43,7 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 3723,
+  "durationMs": 3750,
   "browserCheck": {
     "requested": true,
     "ran": true

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "e2309fb3-cc90-47e9-92ab-533b427c8b19",
+  "receiptId": "142cf883-199c-452e-a1bd-196eb7528a7a",
   "status": "current",
   "command": "deliver",
   "type": "waterfall",
   "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\waterfall.json",
   "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-waterfall.html",
   "specification": {
-    "sha256": "7b6a8cc7b493f5a264a9204c164b0ed61ac97eddd43bca297d341f9114bff33c",
-    "bytes": 1919
+    "sha256": "c0e1ed097bb092355f64eea5c4c399dfec641a2731fffc6a6fbd76e5873f4ac2",
+    "bytes": 2281
   },
   "artifact": {
-    "sha256": "8ca189b65e0fa22fb7e8234a4abc5e9a48789a83aac2dc91af87749cd15a93e0",
+    "sha256": "ed1b7f04ae401ca3aa0452b7fc0c663358d5c14bd9c820e1adc6ec7eb9d00a71",
     "bytes": 938432
   }
 }

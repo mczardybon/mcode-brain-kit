@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\timeline.json",
-    "sha256": "b25883f1e29d17bab655502d264548dd1ea0533a64ee65ad96359e8b378ba177",
-    "bytes": 2739
+    "sha256": "ed5b569654b29bb52aa87a8e6fe58bed20d84079824b77179427af445adc3e67",
+    "bytes": 3281
   },
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-timeline.html",
-    "sha256": "b5075a1618319b7fe4bdc0cecca7004d44dea2b4cf7d49f7e67d64385ff676ad",
-    "bytes": 946621
+    "sha256": "0cc92afa4b10ed099e293b0c36631d51a4a77bb6900c23dfc60bd8dd2eb550a4",
+    "bytes": 946615
   },
   "gates": {
     "validate": "pass",
@@ -43,7 +43,7 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 3408,
+  "durationMs": 3570,
   "browserCheck": {
     "requested": true,
     "ran": true

@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "architecture",
   "quality": "showcase",
-  "startedAt": "2026-12-11T19:36:36.480Z",
+  "startedAt": "2026-12-11T20:53:39.429Z",
   "specification": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\candidate.json",
-    "sha256": "dab592e2af28c55396ff0b1a5d5c5d13d0abfda7e89e99f3ef17cc580e5e7871",
-    "bytes": 4107
+    "sha256": "aacad9dc7f0f832350c7a06c7297c39de76cf9a145fe383424685555006029bb",
+    "bytes": 5216
   },
   "artifact": {
     "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-architecture.html",
-    "sha256": "6da165469e2e37f5ba8afab3fea49cfadc0f960acea0b5a348bb828f9349f475",
-    "bytes": 958919
+    "sha256": "a0d09fe8f1cb1727e8434cb35d51503bcf668a4a51c07e66a484eacb3eeb643a",
+    "bytes": 958094
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "dab592e2af28c55396ff0b1a5d5c5d13d0abfda7e89e99f3ef17cc580e5e7871",
-          "bytes": 4107
+          "sha256": "aacad9dc7f0f832350c7a06c7297c39de76cf9a145fe383424685555006029bb",
+          "bytes": 5216
         },
         "validation": {
           "checksPassed": 9,
@@ -54,7 +54,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 3649,
+      "durationMs": 3924,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\Marius\\.minimax\\skills\\archify\\bin\\archify.mjs",
@@ -68,19 +68,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "d7a1f849-1ed5-487f-a908-3435b029c5d7",
+        "receiptId": "a2e4aac7-b1a1-4094-ab39-ba19d15d17cd",
         "ok": true,
         "command": "deliver",
         "type": "architecture",
         "input": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\candidates\\candidate.json",
         "output": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-architecture.html",
         "specification": {
-          "sha256": "dab592e2af28c55396ff0b1a5d5c5d13d0abfda7e89e99f3ef17cc580e5e7871",
-          "bytes": 4107
+          "sha256": "aacad9dc7f0f832350c7a06c7297c39de76cf9a145fe383424685555006029bb",
+          "bytes": 5216
         },
         "artifact": {
-          "sha256": "6da165469e2e37f5ba8afab3fea49cfadc0f960acea0b5a348bb828f9349f475",
-          "bytes": 958919
+          "sha256": "a0d09fe8f1cb1727e8434cb35d51503bcf668a4a51c07e66a484eacb3eeb643a",
+          "bytes": 958094
         },
         "validation": {
           "checksPassed": 9,
@@ -106,7 +106,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 304,
+      "durationMs": 250,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\Marius\\.minimax\\skills\\archify\\bin\\archify.mjs",
@@ -118,8 +118,8 @@
         "ok": true,
         "file": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-architecture.html",
         "artifact": {
-          "sha256": "6da165469e2e37f5ba8afab3fea49cfadc0f960acea0b5a348bb828f9349f475",
-          "bytes": 958919
+          "sha256": "a0d09fe8f1cb1727e8434cb35d51503bcf668a4a51c07e66a484eacb3eeb643a",
+          "bytes": 958094
         },
         "checks": [
           {
@@ -180,22 +180,22 @@
           },
           "metrics": {
             "properCrossings": 0,
-            "resolvedCrossovers": 0,
+            "resolvedCrossovers": 1,
             "ambiguousCorridors": 0,
             "arrowheadCollisions": 0,
             "containerBorderRuns": 0,
             "labelRouteClearanceIssues": 0,
             "labelCanvasOverflowIssues": 0,
-            "minLabelRouteClearance": 20.7,
+            "minLabelRouteClearance": 23.6,
             "desktopReadabilityIssues": 0,
             "viewportHeightIssues": 0,
-            "minProjectedNodeTextPx": 6.7601246105919,
+            "minProjectedNodeTextPx": 6.9477054429028815,
             "maxBends": 2,
             "routesOverSuggestedBends": 0,
-            "maxStretch": 1.092,
+            "maxStretch": 1.273,
             "routesOverSuggestedStretch": 0,
-            "minSegmentPx": 19,
-            "minInteriorSegmentPx": 520,
+            "minSegmentPx": 16,
+            "minInteriorSegmentPx": 339.9,
             "shortSegmentCount": 0,
             "shortEndpointSegmentCount": 0,
             "shortInteriorSegmentCount": 0,
@@ -208,7 +208,30 @@
             "microSegmentPx": 8
           },
           "routeReview": {
-            "crossings": [],
+            "crossings": [
+              {
+                "left": {
+                  "id": "template-to-install",
+                  "from": "template",
+                  "to": "install",
+                  "label": "Quelle",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "right": {
+                  "id": "agent-to-preflight",
+                  "from": "agent",
+                  "to": "preflight",
+                  "label": "SessionStart (deep) + Gate pro Prompt",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "point": [
+                  327.4,
+                  623.05
+                ]
+              }
+            ],
             "detours": []
           },
           "leadingSpace": {
@@ -236,19 +259,19 @@
               "id": "routers"
             },
             "minimumSourceTextPx": 7,
-            "minimumProjectedTextPx": 6.7601246105919,
+            "minimumProjectedTextPx": 6.9477054429028815,
             "semanticTextCount": 41
           },
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "d7a1f849-1ed5-487f-a908-3435b029c5d7"
+        "deliveryReceiptId": "a2e4aac7-b1a1-4094-ab39-ba19d15d17cd"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 2426,
+      "durationMs": 2516,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\Marius\\.minimax\\skills\\archify\\bin\\archify.mjs",
@@ -266,11 +289,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "d7a1f849-1ed5-487f-a908-3435b029c5d7",
+        "deliveryReceiptId": "a2e4aac7-b1a1-4094-ab39-ba19d15d17cd",
         "artifact": {
           "path": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-architecture.html",
-          "sha256": "6da165469e2e37f5ba8afab3fea49cfadc0f960acea0b5a348bb828f9349f475",
-          "bytes": 958919
+          "sha256": "a0d09fe8f1cb1727e8434cb35d51503bcf668a4a51c07e66a484eacb3eeb643a",
+          "bytes": 958094
         },
         "state": {
           "detail": "read",
@@ -305,8 +328,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 993,
-              "diagramWidth": 963,
+              "readerWidth": 967,
+              "diagramWidth": 937,
               "pageComposition": {
                 "bodyPaddingPx": 12,
                 "headerPx": 52,
@@ -315,7 +338,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 1426
               },
-              "viewBoxWidth": 963,
+              "viewBoxWidth": 937,
               "minimumProjectedNodeTextPx": 7,
               "minimumProjectedNonEdgeTextPx": 7,
               "minimumProjectedEdgeTextPx": 8,
@@ -359,8 +382,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 993,
-              "diagramWidth": 963,
+              "readerWidth": 967,
+              "diagramWidth": 937,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 60,
@@ -369,7 +392,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 1426
               },
-              "viewBoxWidth": 963,
+              "viewBoxWidth": 937,
               "minimumProjectedNodeTextPx": 7,
               "minimumProjectedNonEdgeTextPx": 7,
               "minimumProjectedEdgeTextPx": 8,
@@ -413,8 +436,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 993,
-              "diagramWidth": 963,
+              "readerWidth": 967,
+              "diagramWidth": 937,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 60,
@@ -423,7 +446,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 1426
               },
-              "viewBoxWidth": 963,
+              "viewBoxWidth": 937,
               "minimumProjectedNodeTextPx": 7,
               "minimumProjectedNonEdgeTextPx": 7,
               "minimumProjectedEdgeTextPx": 8,
@@ -454,7 +477,7 @@
               "innerWidth": 2048,
               "innerHeight": 1320,
               "scrollWidth": 2048,
-              "scrollHeight": 1652,
+              "scrollHeight": 1653,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -467,8 +490,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 1013,
-              "diagramWidth": 963,
+              "readerWidth": 987,
+              "diagramWidth": 937,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 68,
@@ -477,7 +500,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 1426
               },
-              "viewBoxWidth": 963,
+              "viewBoxWidth": 937,
               "minimumProjectedNodeTextPx": 7,
               "minimumProjectedNonEdgeTextPx": 7,
               "minimumProjectedEdgeTextPx": 8,
@@ -574,8 +597,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 993,
-              "diagramWidth": 963,
+              "readerWidth": 967,
+              "diagramWidth": 937,
               "pageComposition": {
                 "bodyPaddingPx": 12,
                 "headerPx": 52,
@@ -584,7 +607,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 1426
               },
-              "viewBoxWidth": 963,
+              "viewBoxWidth": 937,
               "minimumProjectedNodeTextPx": 7,
               "minimumProjectedNonEdgeTextPx": 7,
               "minimumProjectedEdgeTextPx": 8,
@@ -628,8 +651,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 993,
-              "diagramWidth": 963,
+              "readerWidth": 967,
+              "diagramWidth": 937,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 60,
@@ -638,7 +661,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 1426
               },
-              "viewBoxWidth": 963,
+              "viewBoxWidth": 937,
               "minimumProjectedNodeTextPx": 7,
               "minimumProjectedNonEdgeTextPx": 7,
               "minimumProjectedEdgeTextPx": 8,
@@ -682,8 +705,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 993,
-              "diagramWidth": 963,
+              "readerWidth": 967,
+              "diagramWidth": 937,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 60,
@@ -692,7 +715,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 1426
               },
-              "viewBoxWidth": 963,
+              "viewBoxWidth": 937,
               "minimumProjectedNodeTextPx": 7,
               "minimumProjectedNonEdgeTextPx": 7,
               "minimumProjectedEdgeTextPx": 8,
@@ -723,7 +746,7 @@
               "innerWidth": 2048,
               "innerHeight": 1320,
               "scrollWidth": 2048,
-              "scrollHeight": 1652,
+              "scrollHeight": 1653,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -736,8 +759,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 1013,
-              "diagramWidth": 963,
+              "readerWidth": 987,
+              "diagramWidth": 937,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 68,
@@ -746,7 +769,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 1426
               },
-              "viewBoxWidth": 963,
+              "viewBoxWidth": 937,
               "minimumProjectedNodeTextPx": 7,
               "minimumProjectedNonEdgeTextPx": 7,
               "minimumProjectedEdgeTextPx": 8,
@@ -795,8 +818,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 993,
-              "diagramWidth": 963,
+              "readerWidth": 967,
+              "diagramWidth": 937,
               "pageComposition": {
                 "bodyPaddingPx": 12,
                 "headerPx": 52,
@@ -805,7 +828,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 1426
               },
-              "viewBoxWidth": 963,
+              "viewBoxWidth": 937,
               "minimumProjectedNodeTextPx": 7,
               "minimumProjectedNonEdgeTextPx": 7,
               "minimumProjectedEdgeTextPx": 8,
@@ -849,8 +872,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 993,
-              "diagramWidth": 963,
+              "readerWidth": 967,
+              "diagramWidth": 937,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 60,
@@ -859,7 +882,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 1426
               },
-              "viewBoxWidth": 963,
+              "viewBoxWidth": 937,
               "minimumProjectedNodeTextPx": 7,
               "minimumProjectedNonEdgeTextPx": 7,
               "minimumProjectedEdgeTextPx": 8,
@@ -903,8 +926,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 993,
-              "diagramWidth": 963,
+              "readerWidth": 967,
+              "diagramWidth": 937,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 60,
@@ -913,7 +936,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 1426
               },
-              "viewBoxWidth": 963,
+              "viewBoxWidth": 937,
               "minimumProjectedNodeTextPx": 7,
               "minimumProjectedNonEdgeTextPx": 7,
               "minimumProjectedEdgeTextPx": 8,
@@ -944,7 +967,7 @@
               "innerWidth": 2048,
               "innerHeight": 1320,
               "scrollWidth": 2048,
-              "scrollHeight": 1652,
+              "scrollHeight": 1653,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -957,8 +980,8 @@
               "primaryLabelCollisions": [],
               "primaryLabelCheckStatus": "checked",
               "ok": true,
-              "readerWidth": 1013,
-              "diagramWidth": 963,
+              "readerWidth": 987,
+              "diagramWidth": 937,
               "pageComposition": {
                 "bodyPaddingPx": 64,
                 "headerPx": 68,
@@ -967,7 +990,7 @@
                 "cardsPx": 0,
                 "viewBoxHeight": 1426
               },
-              "viewBoxWidth": 963,
+              "viewBoxWidth": 937,
               "minimumProjectedNodeTextPx": 7,
               "minimumProjectedNonEdgeTextPx": 7,
               "minimumProjectedEdgeTextPx": 8,
@@ -1016,8 +1039,8 @@
     "browserCheckReceipt": "C:\\Users\\Marius\\mcode-test-brain\\diagrams\\mcode-brain-kit-architecture.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-11T19:36:43.439Z",
-  "durationMs": 6958,
+  "finishedAt": "2026-12-11T20:53:46.803Z",
+  "durationMs": 7374,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

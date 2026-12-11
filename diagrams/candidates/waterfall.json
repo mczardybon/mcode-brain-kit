@@ -10,13 +10,76 @@
     "quality_profile": "showcase"
   },
   "spans": [
-    { "id": "request", "name": "User-Prompt → Antwort", "service": "session", "start": 0, "end": 4655, "detail": "Gesamtdauer einer typischen projektrelevanten Antwort" },
-    { "id": "hooks_fire", "name": "Hooks (UserPromptSubmit)", "service": "hooks", "start": 0, "duration": 440, "parent": "request", "detail": "attribution 120 + router 120 + skill-router 110 + brain-gate 88 = 438 ms (gemessen)" },
-    { "id": "brain_search", "name": "brain-search", "service": "brain-search.py", "start": 440, "duration": 106, "parent": "request", "detail": "Index-first Lookup + Keyword-Suche (gemessen 106 ms)" },
-    { "id": "agent_reason", "name": "Agent-Reasoning", "service": "Modell", "start": 546, "duration": 2000, "parent": "request", "detail": "Kontext lesen, Plan aufstellen, Tool-Calls (illustrativ)" },
-    { "id": "tool_exec", "name": "Tool-Ausführung", "service": "MCode", "start": 2546, "duration": 800, "parent": "request", "detail": "bash / read / write / edit (illustrativ)" },
-    { "id": "lock_write", "name": "Lock + Record-Write", "service": "brain-lock.py", "start": 3346, "duration": 150, "parent": "request", "detail": "Exklusiv-Lock (mkdir gemessen 33 ms) + YAML-Write + Index + Log" },
-    { "id": "validate", "name": "Validator", "service": "brain-validate.py", "start": 3496, "duration": 859, "parent": "request", "detail": "FULL-Validierung (gemessen 859 ms)" },
-    { "id": "response", "name": "Antwort rendern", "service": "MCode UI", "start": 4355, "duration": 300, "parent": "request", "detail": "illustrativ" }
+    {
+      "id": "request",
+      "name": "User-Prompt → Antwort",
+      "service": "session",
+      "start": 0,
+      "end": 4655,
+      "detail": "Gesamtdauer einer typischen projektrelevanten Antwort"
+    },
+    {
+      "id": "hooks_fire",
+      "name": "Hooks (UserPromptSubmit)",
+      "service": "hooks",
+      "start": 0,
+      "duration": 440,
+      "parent": "request",
+      "detail": "attribution 228 + router 328 + skill-router 115 + brain-gate 94 = 765 ms (gemessen)"
+    },
+    {
+      "id": "brain_search",
+      "name": "brain-search",
+      "service": "brain-search.py",
+      "start": 440,
+      "duration": 106,
+      "parent": "request",
+      "detail": "Index-first Lookup + Keyword-Suche (gemessen 106 ms)"
+    },
+    {
+      "id": "agent_reason",
+      "name": "Agent-Reasoning",
+      "service": "Modell",
+      "start": 546,
+      "duration": 2000,
+      "parent": "request",
+      "detail": "Kontext lesen, Plan aufstellen, Tool-Calls (illustrativ)"
+    },
+    {
+      "id": "tool_exec",
+      "name": "Tool-Ausführung",
+      "service": "MCode",
+      "start": 2546,
+      "duration": 800,
+      "parent": "request",
+      "detail": "bash / read / write / edit (illustrativ)"
+    },
+    {
+      "id": "lock_write",
+      "name": "Lock + Record-Write",
+      "service": "brain-lock.py",
+      "start": 3346,
+      "duration": 150,
+      "parent": "request",
+      "detail": "Exklusiv-Lock (mkdir gemessen 33 ms) + YAML-Write + Index + Log"
+    },
+    {
+      "id": "validate",
+      "name": "Validator",
+      "service": "brain-validate.py",
+      "start": 3496,
+      "duration": 859,
+      "parent": "request",
+      "detail": "FULL-Validierung (gemessen 859 ms)"
+    },
+    {
+      "id": "response",
+      "name": "Antwort rendern",
+      "service": "MCode UI",
+      "start": 4355,
+      "duration": 300,
+      "parent": "request",
+      "detail": "illustrativ"
+    }
   ]
 }

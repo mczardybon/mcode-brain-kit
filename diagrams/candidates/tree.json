@@ -8,34 +8,143 @@
     "quality_profile": "showcase"
   },
   "nodes": [
-    { "id": "root", "label": "MCode Brain Kit", "sublabel": "Globale + Projekt-Ebene" },
-
-    { "id": "global", "label": "~/.minimax/", "parent": "root", "sublabel": "Globale Ebene (systemweit)" },
-    { "id": "project", "label": "Projekt/", "parent": "root", "sublabel": "Beliebiges Projekt" },
-
-    { "id": "brain_template", "label": "brain-template/", "parent": "global", "sublabel": "Single Source of Truth" },
-    { "id": "tools", "label": "tools/", "parent": "global", "sublabel": "38 Module" },
-    { "id": "hooks_json", "label": "hooks.json", "parent": "global", "sublabel": "Hook-Registry" },
-    { "id": "config", "label": "config.yaml", "parent": "global", "sublabel": "Modelle + Provider" },
-
-    { "id": "routers", "label": "7 Routers", "parent": "tools", "sublabel": "modell · agent · mcp · skill · project · plugin · capability" },
-    { "id": "routers_model", "label": "model-router.py", "parent": "routers" },
-    { "id": "routers_agent", "label": "agent-router.py", "parent": "routers" },
-    { "id": "routers_mcp", "label": "mcp-router.py", "parent": "routers" },
-    { "id": "routers_skill", "label": "skill-router.py", "parent": "routers" },
-    { "id": "routers_proj", "label": "project-router.py", "parent": "routers" },
-    { "id": "routers_plugin", "label": "plugin-router.py", "parent": "routers" },
-    { "id": "routers_cap", "label": "capability-router.py", "parent": "routers" },
-    { "id": "hooks_scripts", "label": "Hooks", "parent": "tools", "sublabel": "brain-gate · attribution · router · stop-guard" },
-    { "id": "brain_tools", "label": "Brain-Tools", "parent": "tools", "sublabel": "preflight · lock · validate · search · init" },
-
-    { "id": "projekt_brain", "label": ".projekt-brain/", "parent": "project", "sublabel": "pro Projekt genau 1x" },
-    { "id": "brain_yaml", "label": "brain.yaml", "parent": "projekt_brain" },
-    { "id": "index_yaml", "label": "index.yaml", "parent": "projekt_brain" },
-    { "id": "log_yaml", "label": "log.yaml", "parent": "projekt_brain" },
-    { "id": "knowledge", "label": "knowledge/", "parent": "projekt_brain", "sublabel": "Wissens-Records" },
-    { "id": "sources", "label": "sources/", "parent": "projekt_brain", "sublabel": "Quellen + raw (immutable)" },
-    { "id": "records", "label": "records/", "parent": "sources" },
-    { "id": "raw", "label": "raw/", "parent": "sources", "sublabel": "unveränderlich" }
+    {
+      "id": "root",
+      "label": "MCode Brain Kit",
+      "sublabel": "Globale + Projekt-Ebene"
+    },
+    {
+      "id": "global",
+      "label": "~/.minimax/",
+      "parent": "root",
+      "sublabel": "Globale Ebene (systemweit)"
+    },
+    {
+      "id": "project",
+      "label": "Projekt/",
+      "parent": "root",
+      "sublabel": "Beliebiges Projekt"
+    },
+    {
+      "id": "brain_template",
+      "label": "brain-template/",
+      "parent": "global",
+      "sublabel": "Single Source of Truth"
+    },
+    {
+      "id": "tools",
+      "label": "tools/",
+      "parent": "global",
+      "sublabel": "38 Module"
+    },
+    {
+      "id": "hooks_json",
+      "label": "hooks.json",
+      "parent": "global",
+      "sublabel": "Hook-Registry"
+    },
+    {
+      "id": "config",
+      "label": "config.yaml",
+      "parent": "global",
+      "sublabel": "Modelle + Provider"
+    },
+    {
+      "id": "routers",
+      "label": "7 Router",
+      "parent": "tools",
+      "sublabel": "modell · agent · mcp · skill · project · plugin · capability"
+    },
+    {
+      "id": "routers_model",
+      "label": "model-router.py",
+      "parent": "routers"
+    },
+    {
+      "id": "routers_agent",
+      "label": "agent-router.py",
+      "parent": "routers"
+    },
+    {
+      "id": "routers_mcp",
+      "label": "mcp-router.py",
+      "parent": "routers"
+    },
+    {
+      "id": "routers_skill",
+      "label": "skill-router.py",
+      "parent": "routers"
+    },
+    {
+      "id": "routers_proj",
+      "label": "project-router.py",
+      "parent": "routers"
+    },
+    {
+      "id": "routers_plugin",
+      "label": "plugin-router.py",
+      "parent": "routers"
+    },
+    {
+      "id": "routers_cap",
+      "label": "capability-router.py",
+      "parent": "routers"
+    },
+    {
+      "id": "hooks_scripts",
+      "label": "Hooks",
+      "parent": "tools",
+      "sublabel": "6 Hook-Skripte · 15 Registrierungen"
+    },
+    {
+      "id": "brain_tools",
+      "label": "Brain-Tools",
+      "parent": "tools",
+      "sublabel": "preflight · lock · validate · search · init"
+    },
+    {
+      "id": "projekt_brain",
+      "label": ".projekt-brain/",
+      "parent": "project",
+      "sublabel": "pro Projekt genau 1x"
+    },
+    {
+      "id": "brain_yaml",
+      "label": "brain.yaml",
+      "parent": "projekt_brain"
+    },
+    {
+      "id": "index_yaml",
+      "label": "index.yaml",
+      "parent": "projekt_brain"
+    },
+    {
+      "id": "log_yaml",
+      "label": "log.yaml",
+      "parent": "projekt_brain"
+    },
+    {
+      "id": "knowledge",
+      "label": "knowledge/",
+      "parent": "projekt_brain",
+      "sublabel": "Wissens-Records"
+    },
+    {
+      "id": "sources",
+      "label": "sources/",
+      "parent": "projekt_brain",
+      "sublabel": "Quellen + raw (immutable)"
+    },
+    {
+      "id": "records",
+      "label": "records/",
+      "parent": "sources"
+    },
+    {
+      "id": "raw",
+      "label": "raw/",
+      "parent": "sources",
+      "sublabel": "unveränderlich"
+    }
   ]
 }
