@@ -1,0 +1,83 @@
+format: project-brain-agent-protocol
+version: "1"
+identity:
+  name: Projekt-Brain
+  role: project_local_knowledge_base
+root_contract:
+  canonical_source: "The only brain source is project-root/.projekt-brain."
+  path_alias: "PROJECT_BRAIN_PATH may only alias the exact canonical root; external copies are invalid."
+  preflight: "python .projekt-brain/tools/brain-preflight.py --project-root ."
+  startup_order: "brain.yaml -> index.yaml -> schema.yaml -> agents/protocol.yaml -> last log event"
+  retrieval: "Perform an index-first search, then open the matching evidence YAML."
+  citation: "Answers name Knowledge-ID, Source-ID, and locator."
+  candidates: "Candidates are not citations until the evidence YAML is opened."
+  file_mode: "No provider, model, MCP, or network is required in file mode."
+concurrency:
+  model: cooperative_single_writer
+  lock: "atomically acquire .write-lock/"
+  contention: "If the lock exists, stop and report contention."
+  reread: "re-read every affected file after acquiring the lock"
+  owner: "Record actor, session, timestamp, and purpose."
+  order: "records -> index/inbox -> log last"
+  validate: "validate YAML, IDs, paths, evidence, privacy, and index coverage"
+  release: "remove only the lock owned by this writer"
+  failure: "Retain the lock and report partial state after an uncertain failure."
+  preflight_ttl_seconds: 60
+  retry_on_race: true
+  max_retries: 3
+  retry_backoff_seconds: 2
+query:
+  policy: "Queries are read-only."
+  citations: "Every brain-derived answer cites Knowledge-ID, Source-ID, and locator."
+sources:
+  raw_policy: "sources/raw/ is immutable."
+  records_policy: "Source metadata in sources/records/ may be updated under the controlled write protocol."
+git:
+  tracked: ".projekt-brain/ is Git-tracked."
+  delivery: "Commit it together and push to the GitHub upstream."
+  incomplete: "A missing remote or failed push is reported as incomplete."
+projections:
+  policy: "Projections are generated and synchronize only on explicit user request."
+  hand_edit: false
+autonomy:
+  enabled: true
+  triggers: [verified_fix, significant_decision, significant_source, recurring_pattern]
+  self_triggering: true
+  provider_required: false
+supplement:
+  enforced_by: "stop-guard.py rule 6 (Stop event, once per brain fingerprint)"
+  fingerprint: "SHA1 over log.yaml, index.yaml, inbox.yaml and knowledge/"
+  state_file: "~/.minimax/state/brain-supplement.json"
+  escape_marker: "[brain-aeuffellung] keine neuen Entscheidungen"
+  disable_env: "BRAIN_SUPPLEMENT=0"
+protocol:
+  brain_first: true
+  autonomy:
+    enabled: true
+    self_triggering: true
+
+wp15_systemfix:
+  regex_verification: "Jede RegEx-Regel wird vor dem Einsatz mit tools/regex-check.py verifiziert (compile + test + audit). Ein Verstoß ist ein Testfehler."
+  test_acceptance: "Jedes Testprojekt liefert ein pruefbares Artefakt: eine Report-Datei (reports/<projekt>-verify.md) UND eine dafuer erzeuge Chat-Session. Abnahme nur ueber nachweislich funktionierende Ergebnisse."
+  media_mcp_routing: "Media-Generierungsklassen (video/image/audio/music/media_edit) werden per MCP minimax-design geliefert, nie per Text-LLM und nie als 'kein Modell'. Generische Media-Router-Regeln haben niedrigste Kuratierten-Prioritaet."
+
+onboarding:
+  trigger: \"index.yaml has empty knowledge and sources lists"
+  order: [preflight, read_startup, brain_scan, seed_or_backfill, validate, commit_and_push, then_work]
+  new_project:
+    first: ask_the_human_about_goal_users_success_criteria_non_goals_constraints_and_research_consent
+    then: research_the_open_questions_and_capture_sources_then_fill_the_brain
+    work_starts_only_after: brain_validated_and_committed
+  existing_project:
+    first: run_brain_scan_and_read_docs_manifests_configs_and_git_history
+    then: capture_architecture_and_reconstruct_earlier_decisions_with_locators
+    work_starts_only_after: brain_validated_and_committed
+  never_invent: "undocumented rationale stays confidence low plus a question record"
+language_policy:
+  brain_content: de
+  code: en
+  enforcement: runner_check_t16
+  rule: >
+    Brain-Inhalt ist Deutsch, Code ist Englisch. YAML-Schluessel bleiben englisch
+    (Maschinenschnittstelle). Ausnahme: handoff/ bleibt in der Sprache des Besitzers.
+    Ein Verstoss ist ein Testfehler, keine Stilfrage.

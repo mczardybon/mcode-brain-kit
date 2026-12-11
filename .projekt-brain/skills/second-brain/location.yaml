@@ -1,0 +1,5 @@
+format: project-brain-location
+version: "1"
+root: ../..
+expected_format: project-brain
+expected_vault: .projekt-brain

@@ -1,0 +1,7 @@
+MCode-Kit: verschicktes Referenz-/Template-/Beispiel-/Test-Brain.
+Dies ist KEIN live-Projekt-Brain, sondern eine Referenz, die im MCode-Kit
+mitgeliefert wird. Der Preflight-Scanner (Invariante 'ein Brain pro Projekt')
+skippt markierte Referenz-Brains und faengt weiterhin UNMARKIERTE
+zweite Brains (versehentliche Duplikate) als FAIL.
+Loesung (online recherchiert, branchueublich): Marker-/Namenskonvention,
+vgl. knowledge-brain-reference-guard + source-research-brain-reference-guard.

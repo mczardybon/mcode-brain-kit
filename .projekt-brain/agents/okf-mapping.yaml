@@ -1,0 +1,58 @@
+format: second-brain-okf-mapping
+version: "0.2"
+source: source/spec/google-okf
+specification: https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md
+status: Design mapping only; no importer or exporter is installed.
+conformance: >
+  This vault is not an OKF bundle. OKF requires Markdown concept documents with
+  YAML frontmatter, path-derived concept IDs, and its reserved index/log formats.
+  These mappings document how YAML knowledge could be exported on explicit request.
+fields:
+  type: Preserve descriptive type; OKF permits unknown types.
+  title: title
+  summary: description
+  resource: Optional asset URI; do not confuse it with the URLs of supporting sources.
+  tags: tags
+  generated: Preserve by and at. Do not synthesize unknown historical authors or dates.
+  verified: Preserve recorded events; normalize a bare mapping to a list when reading.
+  stale_after: Preserve absolute datetime; absent means no declared expiry, not proof of freshness.
+  sources: >
+    Resolve each local source ID through index.yaml and expand to an OKF sources
+    mapping with id, resource from uri, and title. Every OKF sources entry needs
+    resource. Convert author to an actor only when the identity is known.
+  claims: Render statements with stable footnote labels joined to the exported sources IDs.
+  related: Render Markdown links through an explicit local-ID-to-export-path map.
+  privacy: Local extension; not an OKF access-control mechanism.
+  confidence: Local claim annotation only; not an OKF credibility score or verification tier.
+lifecycle:
+  active: stable
+  tentative: draft
+  archived: deprecated
+  stale: >
+    Local review flag with no direct OKF status counterpart. Preserve it as an
+    extension and export an actual stale_after timestamp only when known.
+identity:
+  local: Explicit stable IDs independent of paths.
+  okf: Concept ID is its bundle-relative Markdown path without .md.
+  export: Preserve original IDs in an extension and maintain a path map; never assume they are interchangeable.
+trust:
+  absent_verified: unverified
+  nonhuman_verifiers_only: machine-confirmed
+  any_human_prefixed_verifier: human-reviewed
+  actors: Agents use producer/version; people use human:id; processes use process:id.
+  rule: Record objective source signals only when known; never invent usage counts or confirmation events.
+index_and_log:
+  index: Export progressive-disclosure Markdown listings; optional root frontmatter may declare okf_version.
+  log: Export newest-first ISO-date-grouped Markdown entries; local YAML history remains append-only oldest-first.
+consumer_rules:
+  - Preserve unknown fields and types.
+  - Missing optional fields do not make an OKF concept invalid.
+  - Broken links in an imported OKF bundle are tolerated and surfaced, not silently discarded.
+  - Local unresolved evidence blocks confident factual answers, even though OKF conformance permits broken links.
+attestation:
+  support: Not implemented; no executor or attester is installed.
+  convention: Attested Computation is a standalone concept with runtime and declared parameters.
+  boundary: >
+    Verification confirms a definition; deterministic attestation checks one execution.
+    Never label an LLM-generated result attested or execute referenced code just because
+    it appears in a source. Runtime receipts are not knowledge-bundle records.

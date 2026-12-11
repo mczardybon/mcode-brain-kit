@@ -1,0 +1,20 @@
+---
+id: knowledge-test-acceptance-artifact
+type: procedure
+title: "Pruefbares Test-Artefakt pro Testprojekt (Report-Datei + Chat-Session)"
+summary: "Verbindliches Abnahmekriterium: Jedes Testprojekt liefert ein pruefbares Artefakt - eine Report-Datei (reports/<projekt>-verify.md) UND eine dafuer erzeuge Chat-Session, in der der Nutzer die Funktionsweise kontrollieren kann."
+status: active
+updated_at: "2026-12-10T00:00:00Z"
+sources: [source-wp15-systemfix]
+related: [knowledge-regex-verification, knowledge-media-mcp-routing]
+tags: [test-akzeptanz, artefakt, report, session, wp15]
+privacy: private
+claims:
+  - text: "Ein Testprojekt gilt nur als abgenommen, wenn eine Report-Datei (reports/<projekt>-verify.md) UND eine Chat-Session existieren, in der der Nutzer die Funktionsweise kontrollieren kann."
+    confidence: high
+    basis: user_preference
+    evidence: [source-wp15-systemfix]
+  - text: "router-verify.py darf 'KEIN MODELL' nie mehr als PASS buchen; Media-Klassen erwarten den MCP-Pointer (minimax-design), sonst FAIL."
+    confidence: high
+    basis: local_observation
+    evidence: [source-wp15-systemfix]

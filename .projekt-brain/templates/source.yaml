@@ -1,0 +1,16 @@
+# Kopieren nach sources/records/<slug>.yaml; Platzhalter ersetzen.
+# ID-Regel: Bindestrich-Slug ohne Schraegstrich, z. B. source-db-pool-config.
+id: source-article-replace-me
+type: article
+title: "Titel der Quelle ersetzen"
+uri: "sources/raw/replace-me.md"
+status: inbox
+captured_at: "REPLACE_WITH_ISO8601_TIMESTAMP"
+published_at: null
+privacy: private
+tags: []
+capture:
+  kind: snapshot
+  snapshot_path: null  # beim Kopieren auf den echten Pfad unter sources/raw/ setzen
+  completeness: full
+  notes: "Ersetzen: was tatsaechlich gelesen wurde."

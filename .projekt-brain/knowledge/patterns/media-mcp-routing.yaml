@@ -1,0 +1,24 @@
+---
+id: knowledge-media-mcp-routing
+type: pattern
+title: "Media-Generierungsklassen per MCP (minimax-design) routen"
+summary: "Media-Generierungsklassen (video/image/audio/music/media_edit) werden per MCP-Server minimax-design geliefert (generate_video/generate_image/generate_speech/generate_music/edit_media), NICHT per Text-LLM und nie als 'kein Modell'. Generische Media-Router-Regeln haben niedrigste Kuratierten-Prioritaet, damit domanenspezifische Regeln (cutline/openchatcut/retouch) gewinnen."
+status: active
+updated_at: "2026-12-10T00:00:00Z"
+sources: [source-wp15-systemfix]
+related: [knowledge-regex-verification, knowledge-test-acceptance-artifact]
+tags: [media, mcp, minimax-design, routing, wp15]
+privacy: private
+claims:
+  - text: "Media-Generierung wird per MCP-Server minimax-design geliefert; der model-router.py meldet 'Geliefert ueber MCP: minimax-design (Operation: generate_...)' statt 'kein Modell'."
+    confidence: high
+    basis: local_observation
+    evidence: [source-wp15-systemfix]
+  - text: "Generische Media-Regeln (video/audio/music/image) haben in den kuratierten Router-RegelListen die niedrigste Prioritaet; domanenspezifische Regeln (cutline, openchatcut, retouch-images) gewinnen bei Edit-, Retouch- und Track-Prompts."
+    confidence: high
+    basis: local_observation
+    evidence: [source-wp15-systemfix]
+  - text: "Ein Text-LLM wird nur als optionale Analyse vorhandener Medien genannt, nicht zur Generierung."
+    confidence: high
+    basis: local_observation
+    evidence: [source-wp15-systemfix]
