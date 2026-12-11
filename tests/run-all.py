@@ -65,6 +65,7 @@ def main():
         "test_capture_guard",
         "test_lock_v2",
         "test_migration",
+        "test_parallel",
     ]
 
     total_passed = 0
