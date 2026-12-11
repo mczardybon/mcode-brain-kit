@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "MCode Brain Kit — Datenmodell",
+    "output": "mcode-brain-kit-erd.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid",
+    "gapY": 40,
+    "gapX": 80
+  },
+  "entities": [
+    {
+      "id": "knowledge",
+      "label": "knowledge",
+      "tag": "Records",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "string", "key": "pk" },
+        { "name": "type", "type": "enum" },
+        { "name": "title", "type": "string" },
+        { "name": "summary", "type": "text" },
+        { "name": "status", "type": "enum" },
+        { "name": "updated_at", "type": "datetime" },
+        { "name": "sources", "type": "string[]", "key": "fk", "references": "source.id" },
+        { "name": "related", "type": "string[]" }
+      ]
+    },
+    {
+      "id": "source",
+      "label": "source",
+      "tag": "Records",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "string", "key": "pk" },
+        { "name": "type", "type": "enum" },
+        { "name": "title", "type": "string" },
+        { "name": "uri", "type": "string" },
+        { "name": "status", "type": "enum" },
+        { "name": "captured_at", "type": "datetime" },
+        { "name": "capture.kind", "type": "enum" },
+        { "name": "capture.completeness", "type": "enum" }
+      ]
+    },
+    {
+      "id": "index",
+      "label": "index",
+      "tag": "Register",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        { "name": "format", "type": "string", "key": "pk" },
+        { "name": "version", "type": "int" },
+        { "name": "updated_at", "type": "datetime" },
+        { "name": "knowledge", "type": "string[]" },
+        { "name": "sources", "type": "string[]" }
+      ]
+    },
+    {
+      "id": "log",
+      "label": "log",
+      "tag": "Register",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        { "name": "version", "type": "int", "key": "pk" },
+        { "name": "events[].id", "type": "string", "key": "pk" },
+        { "name": "events[].type", "type": "enum" },
+        { "name": "events[].actor", "type": "string" },
+        { "name": "events[].timestamp", "type": "datetime" },
+        { "name": "knowledge_refs", "type": "string[]", "key": "fk", "references": "knowledge.id" },
+        { "name": "source_refs", "type": "string[]", "key": "fk", "references": "source.id" }
+      ]
+    },
+    {
+      "id": "brain",
+      "label": "brain",
+      "tag": "Konfiguration",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "string", "key": "pk" },
+        { "name": "name", "type": "string" },
+        { "name": "version", "type": "string" },
+        { "name": "created_at", "type": "datetime" },
+        { "name": "schema_version", "type": "string" }
+      ]
+    },
+    {
+      "id": "schema",
+      "label": "schema",
+      "tag": "Konfiguration",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        { "name": "format", "type": "string", "key": "pk" },
+        { "name": "required_fields", "type": "map" },
+        { "name": "enums", "type": "map" },
+        { "name": "language_rules", "type": "object" }
+      ]
+    }
+  ],
+  "relationships": [
+    { "id": "r1", "from": "knowledge", "to": "source", "label": "zitiert", "fromCardinality": "many", "toCardinality": "many" },
+    { "id": "r2", "from": "index", "to": "knowledge", "label": "listet auf", "fromCardinality": "one", "toCardinality": "many" },
+    { "id": "r3", "from": "index", "to": "source", "label": "listet auf", "fromCardinality": "one", "toCardinality": "many" },
+    { "id": "r4", "from": "log", "to": "knowledge", "label": "referenziert", "fromCardinality": "many", "toCardinality": "many" },
+    { "id": "r5", "from": "log", "to": "source", "label": "referenziert", "fromCardinality": "many", "toCardinality": "many" },
+    { "id": "r6", "from": "brain", "to": "schema", "label": "definiert", "fromCardinality": "one", "toCardinality": "one" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Kern-Modelle", "items": ["knowledge + source = die zwei Record-Typen", "index ist das Register aller IDs", "log ist append-only"] },
+    { "dot": "emerald", "title": "Beziehungen", "items": ["knowledge referenziert sources (Beweis)", "log referenziert knowledge + sources", "index listet alle aktiven + archived IDs"] },
+    { "dot": "rose", "title": "Invarianten", "items": ["sources/raw/ unveränderlich", "Schreiben nur über Lock", "Validator prüft Orphans + Dangling-Refs"] }
+  ]
+}

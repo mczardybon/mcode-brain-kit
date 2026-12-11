@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "MCode Brain Kit — Installation & Nutzung",
+    "quality_profile": "showcase",
+    "output": "mcode-brain-kit-workflow.html"
+  },
+  "lanes": [
+    { "id": "setup", "label": "Installation" },
+    { "id": "runtime", "label": "Session-Runtime" },
+    { "id": "policy", "label": "Brain-Discipline" },
+    { "id": "distribution", "label": "Distribution" }
+  ],
+  "phases": [
+    { "id": "install", "label": "Einmal-Setup", "fromCol": 0, "toCol": 2 },
+    { "id": "session", "label": "Pro Session", "fromCol": 3, "toCol": 4, "variant": "emphasis" },
+    { "id": "ship", "label": "Ship", "fromCol": 5, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["zip", "ps", "verify", "preflight", "routers", "lock", "validate", "git"],
+  "nodes": [
+    { "id": "zip", "lane": "setup", "col": 0, "type": "external", "label": "ZIP / GitHub", "sublabel": "Download" },
+    { "id": "ps", "lane": "setup", "col": 1, "type": "backend", "label": "Install Script", "sublabel": "ps1 / sh" },
+    { "id": "verify", "lane": "setup", "col": 2, "type": "backend", "label": "Verify", "sublabel": "pyyaml + node" },
+
+    { "id": "preflight", "lane": "runtime", "col": 3, "type": "backend", "label": "Preflight", "sublabel": "vor jeder Antwort" },
+    { "id": "routers", "lane": "runtime", "col": 4, "type": "backend", "label": "7 Routers", "sublabel": "Empfehlung" },
+    { "id": "tools", "lane": "runtime", "col": 5, "type": "messagebus", "label": "Tool-Calls", "sublabel": "read / write / exec" },
+
+    { "id": "lock", "lane": "policy", "col": 4, "type": "security", "label": "Lock Protocol", "sublabel": "brain-lock.py" },
+    { "id": "validate", "lane": "policy", "col": 5, "type": "security", "label": "Validator", "sublabel": "FULL PASS?" },
+    { "id": "blocked", "lane": "policy", "col": 3, "type": "security", "label": "Blockiert", "sublabel": "Preflight FAIL" },
+
+    { "id": "git", "lane": "distribution", "col": 5, "type": "cloud", "label": "Git + Push", "sublabel": ".projekt-brain/ → GitHub" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "zip", "to": "ps", "label": "entpacken" },
+    { "id": "e2", "from": "ps", "to": "verify", "label": "kopiert + registriert" },
+    { "id": "e3", "from": "verify", "to": "preflight", "label": "bereit" },
+    { "id": "e4", "from": "preflight", "to": "routers", "label": "PASS" },
+    { "id": "preflight-fail", "from": "preflight", "to": "blocked", "label": "FAIL", "variant": "security", "role": "error" },
+    { "id": "e5", "from": "routers", "to": "lock", "label": "empfohlen" },
+    { "id": "e5b", "from": "routers", "to": "tools", "label": "Tool-Call" },
+    { "id": "e6", "from": "tools", "to": "lock", "label": "schreibt Record" },
+    { "id": "e7", "from": "lock", "to": "validate", "label": "Release" },
+    { "id": "val-fail", "from": "validate", "to": "lock", "label": "re-Work", "variant": "security", "role": "error" },
+    { "id": "e8", "from": "validate", "to": "git", "label": "FULL PASS" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Installation", "items": ["ZIP oder GitHub-Clone", "install.ps1 / install.sh kopiert Template + Tools", "verify-install.py prüft PyYAML + Node"] },
+    { "dot": "emerald", "title": "Runtime", "items": ["Preflight vor jeder projektrelevanten Antwort", "7 Routers empfehlen pro Nachricht", "Schreiben nur über Lock-Protokoll"] },
+    { "dot": "rose", "title": "Distribution", "items": ["Validator muss FULL PASS liefern", "Commit + Push .projekt-brain/ nach GitHub"] }
+  ]
+}

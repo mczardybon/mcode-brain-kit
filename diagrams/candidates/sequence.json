@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "MCode Brain Kit — Session-Interaktion (korrigiert)",
+    "output": "mcode-brain-kit-sequence-v2.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "user", "type": "external", "label": "User", "sublabel": "Marius" },
+    { "id": "agent", "type": "frontend", "label": "Agent", "sublabel": "Session-Modell" },
+    { "id": "hooks", "type": "security", "label": "Hooks", "sublabel": "brain-gate + router-hook" },
+    { "id": "preflight", "type": "backend", "label": "Preflight", "sublabel": "brain-preflight.py" },
+    { "id": "routers", "type": "backend", "label": "7 Routers", "sublabel": "Empfehlungen" },
+    { "id": "brain", "type": "database", "label": "Brain", "sublabel": ".projekt-brain/" },
+    { "id": "tools", "type": "messagebus", "label": "Tools", "sublabel": "read / write / exec" }
+  ],
+  "segments": [
+    { "from": 180, "to": 375, "label": "Prompt + Routing" },
+    { "from": 380, "to": 525, "label": "Kontext + Aktion" },
+    { "from": 530, "to": 680, "label": "Write + Validate" },
+    { "from": 690, "to": 760, "label": "Antwort" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "user", "to": "agent", "y": 190, "label": "Prompt", "variant": "emphasis" },
+    { "id": "m2", "from": "agent", "to": "hooks", "y": 220, "label": "UserPromptSubmit" },
+    { "id": "m3", "from": "hooks", "to": "preflight", "y": 250, "label": "Preflight" },
+    { "id": "m4", "from": "preflight", "to": "hooks", "y": 280, "label": "PASS", "variant": "return" },
+    { "id": "m5", "from": "hooks", "to": "routers", "y": 310, "label": "7 Routers" },
+    { "id": "m6", "from": "routers", "to": "hooks", "y": 340, "label": "Ergebnisse", "variant": "return" },
+    { "id": "m7", "from": "hooks", "to": "agent", "y": 370, "label": "Routing-Kontext injiziert", "variant": "emphasis" },
+    { "id": "m8", "from": "agent", "to": "brain", "y": 400, "label": "brain-search" },
+    { "id": "m9", "from": "brain", "to": "agent", "y": 430, "label": "Records + Evidenz", "variant": "return" },
+    { "id": "m10", "from": "agent", "to": "tools", "y": 460, "label": "Tool-Call", "variant": "emphasis" },
+    { "id": "m11", "from": "tools", "to": "agent", "y": 490, "label": "Result", "variant": "return" },
+    { "id": "m12", "from": "agent", "to": "brain", "y": 520, "label": "Lock + Write", "variant": "security" },
+    { "id": "m13", "from": "brain", "to": "agent", "y": 550, "label": "Release", "variant": "return" },
+    { "id": "m14", "from": "agent", "to": "brain", "y": 580, "label": "Validate" },
+    { "id": "m15", "from": "brain", "to": "agent", "y": 610, "label": "FULL PASS", "variant": "return" },
+    { "id": "m16", "from": "agent", "to": "user", "y": 650, "label": "Antwort + Evidenz", "variant": "emphasis" }
+  ],
+  "activations": [
+    { "participant": "agent", "from": 185, "to": 655, "type": "frontend" },
+    { "participant": "hooks", "from": 215, "to": 375, "type": "security" },
+    { "participant": "preflight", "from": 245, "to": 285, "type": "backend" },
+    { "participant": "routers", "from": 305, "to": 345, "type": "backend" },
+    { "participant": "brain", "from": 395, "to": 615, "type": "database" },
+    { "participant": "tools", "from": 455, "to": 495, "type": "messagebus" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Korrigierter Pfad", "items": ["Hooks injizieren Routing-Kontext in den Agent-Prompt", "Agent sieht [MODELL-ROUTING], [SKILL-ROUTING] etc. direkt"] },
+    { "dot": "rose", "title": "Sicherheits-Grenzen", "items": ["Schreiben nur über Lock", "Validator muss FULL PASS liefern"] },
+    { "dot": "emerald", "title": "Evidenz", "items": ["Records: Knowledge-ID + Source-ID + Locator", "Git commit + Push"] }
+  ]
+}

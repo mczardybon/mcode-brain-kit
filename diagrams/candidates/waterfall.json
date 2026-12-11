@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "diagram_type": "waterfall",
+  "meta": {
+    "title": "MCode Brain Kit — Request-Timing",
+    "subtitle": "Eine typische Session-Interaktion: Hooks, Preflight, Routers, Tools, Brain-Write",
+    "output": "mcode-brain-kit-waterfall.html",
+    "evidence": "illustrative",
+    "unit": "ms",
+    "quality_profile": "showcase"
+  },
+  "spans": [
+    { "id": "request", "name": "User-Prompt → Antwort", "service": "session", "start": 0, "end": 5000, "detail": "Gesamtdauer einer typischen projektrelevanten Antwort" },
+    { "id": "hooks_fire", "name": "Hooks (SessionStart)", "service": "hooks", "start": 0, "duration": 200, "parent": "request", "detail": "brain-gate + router-hook + stop-guard + attribution" },
+    { "id": "preflight", "name": "Preflight-Check", "service": "brain-preflight.py", "start": 200, "duration": 500, "parent": "request", "detail": "Template-Integrität, Tools, Hooks, Records prüfen" },
+    { "id": "routers", "name": "7 Router-Aufrufe", "service": "~/.minimax/tools/", "start": 700, "duration": 300, "parent": "request", "detail": "model + agent + mcp + skill + project + plugin + capability" },
+    { "id": "brain_search", "name": "brain-search", "service": "brain-search.py", "start": 1000, "duration": 200, "parent": "request", "detail": "Index-first Lookup + Keyword-Suche" },
+    { "id": "agent_reason", "name": "Agent-Reasoning", "service": "Modell", "start": 1200, "duration": 2000, "parent": "request", "detail": "Kontext lesen, Plan aufstellen, Tool-Calls" },
+    { "id": "tool_exec", "name": "Tool-Ausführung", "service": "MCode", "start": 3200, "duration": 800, "parent": "request", "detail": "bash / read / write / edit" },
+    { "id": "lock_write", "name": "Lock + Record-Write", "service": "brain-lock.py", "start": 4000, "duration": 300, "parent": "request", "detail": "Exklusiv-Lock, YAML-Write, Index-Update" },
+    { "id": "validate", "name": "Validator", "service": "brain-validate.py", "start": 4300, "duration": 400, "parent": "request", "detail": "FULL-Validierung (pyyaml)" },
+    { "id": "response", "name": "Antwort rendern", "service": "MCode UI", "start": 4700, "duration": 300, "parent": "request" }
+  ]
+}

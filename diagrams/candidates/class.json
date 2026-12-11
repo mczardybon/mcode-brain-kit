@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "MCode Brain Kit — Python-Tools",
+    "subtitle": "Kern-Klassen der Brain- und Router-Tools",
+    "output": "mcode-brain-kit-class.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "types": [
+    {
+      "id": "preflight",
+      "label": "BrainPreflight",
+      "kind": "class",
+      "sublabel": "Integritäts-Check vor jeder Antwort",
+      "row": 0,
+      "col": 0,
+      "methods": [
+        { "name": "check_template", "parameters": "root: str", "returns": "bool", "visibility": "public" },
+        { "name": "check_tools", "parameters": "root: str", "returns": "bool", "visibility": "public" },
+        { "name": "check_hooks", "parameters": "root: str", "returns": "bool", "visibility": "public" },
+        { "name": "emit_token", "returns": "str", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "lock",
+      "label": "BrainLock",
+      "kind": "class",
+      "sublabel": "Exklusiver Schreib-Zugriff",
+      "row": 0,
+      "col": 1,
+      "methods": [
+        { "name": "acquire", "parameters": "actor: str, force: bool", "returns": "bool", "visibility": "public" },
+        { "name": "release", "parameters": "actor: str", "returns": "bool", "visibility": "public" },
+        { "name": "check_stale", "returns": "bool", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "validator",
+      "label": "BrainValidator",
+      "kind": "class",
+      "sublabel": "FULL-Validierung des Brain-Zustands",
+      "row": 0,
+      "col": 2,
+      "methods": [
+        { "name": "validate_yaml", "returns": "list[Error]", "visibility": "public" },
+        { "name": "check_index_coverage", "returns": "bool", "visibility": "public" },
+        { "name": "check_references", "returns": "list[Orphan]", "visibility": "public" },
+        { "name": "report", "returns": "str", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "search",
+      "label": "BrainSearch",
+      "kind": "class",
+      "sublabel": "Index-first + Keyword-Suche",
+      "row": 1,
+      "col": 0,
+      "methods": [
+        { "name": "index_lookup", "parameters": "keyword: str", "returns": "list[Record]", "visibility": "public" },
+        { "name": "keyword_search", "parameters": "term: str, dir: str", "returns": "list[Hit]", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "router_base",
+      "label": "RouterBase",
+      "kind": "interface",
+      "sublabel": "Abstrakte Router-Schnittstelle",
+      "row": 1,
+      "col": 1,
+      "methods": [
+        { "name": "recommend", "parameters": "task: str", "returns": "Recommendation", "visibility": "public", "abstract": true },
+        { "name": "list_capabilities", "returns": "list[str]", "visibility": "public", "abstract": true }
+      ]
+    },
+    {
+      "id": "model_router",
+      "label": "ModelRouter",
+      "kind": "class",
+      "sublabel": "Modell-Empfehlung via Matrix",
+      "row": 2,
+      "col": 0,
+      "methods": [
+        { "name": "recommend", "parameters": "task: str", "returns": "ModelRec", "visibility": "public" },
+        { "name": "probe_matrix", "returns": "Matrix", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "skill_router",
+      "label": "SkillRouter",
+      "kind": "class",
+      "sublabel": "Skill-Empfehlung via Katalog",
+      "row": 2,
+      "col": 1,
+      "methods": [
+        { "name": "recommend", "parameters": "task: str", "returns": "SkillRec", "visibility": "public" },
+        { "name": "list_catalog", "returns": "list[Skill]", "visibility": "public" }
+      ]
+    },
+    {
+      "id": "cap_router",
+      "label": "CapabilityRouter",
+      "kind": "class",
+      "sublabel": "5-Dimensionen-Empfehlung",
+      "row": 2,
+      "col": 2,
+      "methods": [
+        { "name": "recommend", "parameters": "task: str", "returns": "CapRec", "visibility": "public" },
+        { "name": "list_all", "returns": "list[Capability]", "visibility": "public" }
+      ]
+    }
+  ],
+  "relationships": [
+    { "id": "r1", "from": "model_router", "to": "router_base", "kind": "realization", "label": "implementiert" },
+    { "id": "r2", "from": "skill_router", "to": "router_base", "kind": "realization", "label": "implementiert" },
+    { "id": "r3", "from": "cap_router", "to": "router_base", "kind": "realization", "label": "implementiert" },
+    { "id": "r4", "from": "preflight", "to": "lock", "kind": "dependency", "label": "prüft Lock-State" },
+    { "id": "r5", "from": "validator", "to": "search", "kind": "dependency", "label": "nutzt Index" },
+    { "id": "r6", "from": "cap_router", "to": "model_router", "kind": "composition", "label": "aggregiert" },
+    { "id": "r7", "from": "cap_router", "to": "skill_router", "kind": "composition", "label": "aggregiert" }
+  ]
+}

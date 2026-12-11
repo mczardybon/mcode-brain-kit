@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "MCode Brain Kit — Record Lifecycle",
+    "output": "mcode-brain-kit-lifecycle.html",
+    "quality_profile": "standard"
+  },
+  "mainPath": ["draft", "locked", "written", "validated", "shipped"],
+  "states": [
+    { "id": "draft", "type": "start", "label": "Draft", "sublabel": "Record-Def", "step": "01" },
+    { "id": "locked", "type": "active", "label": "Locked", "sublabel": "exklusiv", "step": "02" },
+    { "id": "written", "type": "active", "label": "Written", "sublabel": "atomar", "step": "03" },
+    { "id": "validated", "type": "decision", "label": "Validated", "sublabel": "FULL PASS?", "step": "04" },
+    { "id": "shipped", "type": "success", "label": "Shipped", "sublabel": "commit + push", "step": "05" },
+    { "id": "rejected", "type": "failure", "label": "Rejected", "sublabel": "Validator FAIL", "tag": "terminal" },
+    { "id": "conflict", "type": "waiting", "label": "Lock Conflict", "sublabel": "fremde Lock" },
+    { "id": "archived", "type": "neutral", "label": "Archived", "sublabel": "historisch" }
+  ],
+  "transitions": [
+    { "id": "t1", "from": "draft", "to": "locked", "label": "lock" },
+    { "id": "t2", "from": "locked", "to": "written", "label": "write" },
+    { "id": "t3", "from": "written", "to": "validated", "label": "validate" },
+    { "id": "t4", "from": "validated", "to": "shipped", "label": "git push" },
+    { "id": "t5", "from": "validated", "to": "rejected", "label": "FAIL" },
+    { "id": "t6", "from": "draft", "to": "conflict", "label": "belegt" },
+    { "id": "t7", "from": "conflict", "to": "locked", "label": "frei" },
+    { "id": "t8", "from": "shipped", "to": "archived", "label": "archive" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Hauptpfad", "items": ["Draft → Lock → Write → Validate → Ship", "Jeder Schritt ein Gate"] },
+    { "dot": "rose", "title": "Fehlerpfade", "items": ["Validator FAIL → verworfen", "Lock-Conflict → warten"] },
+    { "dot": "emerald", "title": "Terminal", "items": ["Shipped = synchron", "Archived = historisch"] }
+  ]
+}
