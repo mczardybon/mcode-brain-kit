@@ -151,8 +151,8 @@ def main() -> int:
     args = parser.parse_args()
 
     if (args.brain_root / ".write-lock").exists():
-        print("brain is being written (.write-lock present); retry after commit.")
-        return 3
+        # Reads stay available: record writes are atomic, so a lock only delays writes.
+        print("[BRAIN-SEARCH] A write lock is active; results may lag by one commit.")
 
     query = str(args.query)
     engine = load_engine()

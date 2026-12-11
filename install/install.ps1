@@ -38,6 +38,9 @@ Get-ChildItem -Path $srcTools -Filter "*.json" -File | ForEach-Object {
 # 3. Copy brain-template
 Write-Host "Copying brain-template..."
 $srcTemplate = Join-Path $here "..\brain-template"
+# Resolve once: Get-ChildItem returns resolved paths, so the prefix must be
+# resolved too - otherwise Substring() is longer than the child path.
+$srcTemplate = (Resolve-Path -LiteralPath $srcTemplate).Path
 Get-ChildItem -Path $srcTemplate -Recurse | ForEach-Object {
     $rel = $_.FullName.Substring($srcTemplate.Length).TrimStart("\")
     $dest = Join-Path $templateDir $rel

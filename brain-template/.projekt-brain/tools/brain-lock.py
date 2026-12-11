@@ -23,6 +23,7 @@ import os
 import re
 import shutil
 import socket
+import time
 import subprocess
 import sys
 from pathlib import Path
@@ -73,6 +74,68 @@ def holder_id(fields: dict) -> str:
     return str(fields.get("session") or fields.get("actor") or "(unknown)")
 
 
+def remove_lock(lock: Path, attempts: int = 40) -> tuple[bool, str]:
+    """Remove a lock directory, tolerating Windows sharing violations.
+
+    A concurrent reader keeps owner.yaml open; Windows then refuses the delete
+    with PermissionError. Retrying with a short backoff closes that race instead
+    of leaving a lock behind.
+    """
+    last = ""
+    for attempt in range(attempts):
+        try:
+            if not lock.exists():
+                return True, ""
+            owner_file = lock / "owner.yaml"
+            if owner_file.is_file():
+                owner_file.unlink()
+            for child in lock.iterdir():
+                if child.is_dir():
+                    shutil.rmtree(child, ignore_errors=True)
+                else:
+                    child.unlink()
+            lock.rmdir()
+            return True, ""
+        except FileNotFoundError:
+            return True, ""
+        except OSError as exc:
+            last = type(exc).__name__
+            time.sleep(0.01 + 0.005 * (attempt % 8))
+    return False, last or "unknown"
+
+
+def lock_age(fields: dict):
+    """Minutes since the lock was acquired, or None when unknown."""
+    stamp = str(fields.get("acquired_at") or "")
+    if not stamp:
+        return None
+    try:
+        when = dt.datetime.fromisoformat(stamp)
+    except ValueError:
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=dt.timezone.utc)
+    delta = dt.datetime.now(dt.timezone.utc) - when
+    return int(delta.total_seconds() // 60)
+
+
+def pid_alive(pid: str) -> bool:
+    """True when the recorded process still exists (platform tolerant)."""
+    try:
+        number = int(pid)
+    except ValueError:
+        return False
+    try:
+        if os.name == "nt":
+            done = subprocess.run(["tasklist", "/FI", "PID eq " + str(number), "/NH"],
+                                  capture_output=True, text=True, timeout=10)
+            return str(number) in (done.stdout or "")
+        os.kill(number, 0)
+        return True
+    except Exception:
+        return False
+
+
 def acquire(brain: Path, session: str, task: str = "") -> int:
     lock = brain / ".write-lock"
     if lock.is_dir():
@@ -117,7 +180,8 @@ def acquire(brain: Path, session: str, task: str = "") -> int:
 def validate(brain: Path, session: str) -> tuple[bool, str]:
     script = brain / "tools" / "brain-validate.py"
     if not script.is_file():
-        return True, "no validator in this brain"
+        # Fail-closed: no release without a proven FULL PASS.
+        return False, "no validator in this brain - repair tools/ before releasing"
     try:
         done = subprocess.run(
             [sys.executable, str(script), "--brain-root", str(brain),
@@ -125,7 +189,8 @@ def validate(brain: Path, session: str) -> tuple[bool, str]:
             capture_output=True, text=True, timeout=60,
         )
     except Exception as exc:
-        return True, "validator unavailable (" + type(exc).__name__ + ")"
+        # Fail-closed: an unrunnable validator must not release a write lock.
+        return False, "validator unavailable (" + type(exc).__name__ + ") - lock kept"
     output = ((done.stdout or "") + (done.stderr or "")).strip()
     return done.returncode == 0, output
 
@@ -146,16 +211,17 @@ def release(brain: Path, session: str) -> int:
         print(REWORK)
         print(output[-800:])
         return 2
+    owner = lock / "owner.yaml"
     try:
-        owner = lock / "owner.yaml"
         if owner.is_file():
             owner.write_text(text + "released_at: \"" + now_iso() + "\"\n",
                              encoding="utf-8", newline="\n")
-        for child in lock.iterdir():
-            child.unlink()
-        lock.rmdir()
-    except OSError as exc:
-        print("LOCK: release failed (" + type(exc).__name__ + ")")
+    except OSError:
+        pass
+    removed, reason = remove_lock(lock)
+    if not removed:
+        print("LOCK: release could not remove the lock (" + reason + "); "
+              "retry, or recover --confirm \"" + holder + "\"")
         return 2
     print("LOCK: released after FULL PASS (" + (sid or "unknown session") + ")")
     return 0
@@ -208,10 +274,9 @@ def recover(brain: Path, confirm: str, reason: str = "") -> int:
         print("FAIL: --confirm must name the recorded owner exactly (" + holder + ")",
               file=sys.stderr)
         return 2
-    try:
-        shutil.rmtree(lock)
-    except OSError as exc:
-        print("LOCK: recovery failed (" + type(exc).__name__ + ")")
+    removed, reason = remove_lock(lock)
+    if not removed:
+        print("LOCK: recovery failed (" + reason + ")")
         return 2
     append_event(brain, "brain-lock", "stuck lock released (owner " + holder + ")"
                  + (": " + reason if reason else ""))
@@ -232,6 +297,14 @@ def status(brain: Path) -> int:
     print("owner: " + holder_id(fields))
     if text.strip():
         print(text.strip())
+    age = lock_age(fields)
+    if age is not None:
+        print("age: " + str(age) + " min")
+    pid = str(fields.get("pid") or "")
+    if pid:
+        print("process: pid " + pid + " " + ("alive" if pid_alive(pid) else "not running"))
+    print("reads are not blocked: recall, core context and normal work continue; "
+          "only brain writes wait.")
     print("ACTION: none (read-only). Release with: release --session <id>; "
           "a stuck lock with: recover --confirm \"" + holder_id(fields) + "\"")
     return 0

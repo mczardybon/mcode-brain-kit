@@ -148,15 +148,15 @@ def run(ctx: dict):
             errors.append("--semantic did not report")
             print("  [FAIL] " + errors[-1])
 
-        # --- 6: a lock refuses the search ---
+        # --- 6: a standing lock does not block reads, it warns ---
         (brain / ".write-lock").mkdir(exist_ok=True)
-        rc, _, _ = run_search(brain, "lokomotiv")
-        if rc == 3:
+        rc, out, _ = run_search(brain, "lokomotiv")
+        if rc == 0 and "write lock is active" in out and "knowledge-tag-hit" in out:
             passed += 1
-            print("  [PASS] active lock refuses search (rc=3)")
+            print("  [PASS] active lock warns but still answers the search")
         else:
             failed += 1
-            errors.append("lock did not refuse search (rc=" + str(rc) + ")")
+            errors.append("lock handling wrong (rc=" + str(rc) + ")")
             print("  [FAIL] " + errors[-1])
     finally:
         shutil.rmtree(str(tmpdir), ignore_errors=True)

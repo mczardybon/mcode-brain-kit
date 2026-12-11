@@ -81,6 +81,10 @@ def layout(tools):
         ],
         "PostToolUse": [
             handler(tools, "Brain Validator (nach Schreiben)", "brain-gate.py", ["post-tool"], 8, "write|edit|bash"),
+            handler(tools, "Auto Init-Chat (nach project_create)", "brain-gate.py",
+                    ["post-project-create"], 10, "project_create"),
+            handler(tools, "Sichtbarkeits-Pruefung (nach session_create)", "brain-gate.py",
+                    ["post-session-create"], 10, "session_create"),
         ],
         "Stop": [
             handler(tools, "Stop-Guard (Luecke, Brain, Signatur)", "stop-guard.py", [], 8),
