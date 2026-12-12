@@ -64,6 +64,7 @@ def save(path: Path, data: dict) -> None:
 def plan(brain: Path) -> dict:
     """Collect every change without writing it."""
     report = {"index_added": [], "index_mirrored": [], "locators_added": [],
+              "claims_derived": [], "claims_underivable": [],
               "trust_marked": [], "core": False, "log_event": False}
     index_path = brain / "index.yaml"
     index = load(index_path) if index_path.is_file() else {}
@@ -124,6 +125,43 @@ def plan(brain: Path) -> dict:
     for path in record_files(brain, "knowledge"):
         data = load(path)
         claims = data.get("claims")
+
+        # Records without a single claim get exactly one, derived verbatim from
+        # the record itself - no new wording, no raised confidence.
+        if not claims:
+            body = ""
+            for field in ("summary", "description", "title"):
+                value = data.get(field)
+                if isinstance(value, str) and value.strip():
+                    body = value.strip()
+                    break
+            source_id = ""
+            locator = ""
+            for reference in data.get("sources") or []:
+                candidate = sources.get(str(reference)) or {}
+                uri = str(candidate.get("uri") or "")
+                if not uri.startswith(("chat:", "file:", "http")):
+                    record_path = brain / "sources" / "records" / (str(reference) + ".yaml")
+                    if record_path.is_file():
+                        uri = record_path.relative_to(brain).as_posix()
+                if uri:
+                    source_id, locator = str(reference), uri
+                    break
+            if body and source_id and locator:
+                data["claims"] = [{
+                    "text": body,
+                    "confidence": "low",
+                    "basis": "source_statement",
+                    "evidence": [source_id],
+                    "locators": [{"evidence": source_id, "locator": locator}],
+                    "derived_by": "migration",
+                }]
+                report["claims_derived"].append(str(data.get("id")))
+                save(path, data)
+                continue
+            if not body or not locator:
+                report["claims_underivable"].append(str(data.get("id")))
+                continue
         if not isinstance(claims, list):
             continue
         changed = False
@@ -219,6 +257,10 @@ def main() -> int:
         print("  index entries added : " + str(len(report["index_added"])))
         print("  index mirrored      : " + str(len(report["index_mirrored"])))
         print("  locators added      : " + str(len(report["locators_added"])))
+        print("  claims derived      : " + str(len(report["claims_derived"])))
+        print("  claims underivable  : " + str(len(report["claims_underivable"]))
+              + (" (" + ", ".join(report["claims_underivable"][:5]) + ")"
+                 if report["claims_underivable"] else ""))
         print("  trust levels marked : " + str(len(report["trust_marked"])))
         print("  core block          : " + ("pending" if report["core"] else "present"))
         print("  log event           : " + ("pending" if report["log_event"] else "present"))
