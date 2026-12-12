@@ -106,9 +106,12 @@ def plan(brain: Path) -> dict:
                 changed = False
                 for field in ("title", "summary"):
                     value = data.get(field)
-                    if isinstance(value, str) and value and entry.get(field) != value:
-                        entry[field] = value
-                        changed = True
+                    if not isinstance(value, str) or not value:
+                        continue
+                    if entry.get(field):
+                        continue  # never overwrite existing index content
+                    entry[field] = value
+                    changed = True
                 if changed:
                     report["index_mirrored"].append(ident)
 
@@ -130,7 +133,12 @@ def plan(brain: Path) -> dict:
             for reference in claim.get("evidence") or []:
                 source = sources.get(str(reference)) or {}
                 uri = str(source.get("uri") or "")
-                if uri.startswith(("chat:", "file:", "http")):
+                if not uri.startswith(("chat:", "file:", "http")):
+                    # No uri: the source record itself is the finding place.
+                    candidate = brain / "sources" / "records" / (str(reference) + ".yaml")
+                    if candidate.is_file():
+                        uri = candidate.relative_to(brain).as_posix()
+                if uri:
                     claim["locators"] = [{"evidence": reference, "locator": uri}]
                     report["locators_added"].append(str(data.get("id")))
                     changed = True
