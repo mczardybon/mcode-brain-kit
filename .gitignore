@@ -37,3 +37,4 @@ test_hook_standalone.py
 
 # One-time setup
 create-github-repo.py
+.write-lock/

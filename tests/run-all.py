@@ -67,6 +67,7 @@ def main():
         "test_migration",
         "test_parallel",
         "test_old_brain",
+        "test_git_status_clean",
     ]
 
     total_passed = 0
