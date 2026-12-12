@@ -11,16 +11,35 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_git_status_clean():
+def run(ctx: dict):
+    passed = 0
+    failed = 0
+    skipped = 0
+    errors = []
+
     result = subprocess.run(
         ["git", "status", "--porcelain"],
         cwd=REPO_ROOT, capture_output=True, text=True,
     )
-    assert result.returncode == 0, "git status failed: " + result.stderr
-    dirty = [line for line in result.stdout.splitlines() if line.strip()]
-    assert not dirty, "git status not clean after suite run: " + "; ".join(dirty)
-    print("PASS git-status-clean: working tree clean")
+    if result.returncode != 0:
+        errors.append("git status failed: " + result.stderr)
+        failed = 1
+    else:
+        dirty = [line for line in result.stdout.splitlines() if line.strip()]
+        if dirty:
+            errors.append("git status not clean after suite run: " + "; ".join(dirty))
+            failed = 1
+        else:
+            passed = 1
+            print("  [PASS] git-status-clean: working tree clean")
+
+    return passed, failed, skipped, errors
 
 
 if __name__ == "__main__":
-    test_git_status_clean()
+    import sys
+    ctx = {}
+    p, f, s, e = run(ctx)
+    if f:
+        sys.exit(1)
+    sys.exit(0)
