@@ -68,6 +68,7 @@ def main():
         "test_parallel",
         "test_old_brain",
         "test_git_status_clean",
+        "test_core_refresh",
     ]
 
     total_passed = 0
